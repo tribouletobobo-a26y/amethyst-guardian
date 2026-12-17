@@ -168,5 +168,9 @@
   "block.amethystguardian.amethyst_brick_wall": "Amethyst Brick Wall",
   "block.amethystguardian.polished_amethyst_pillar": "Polished Amethyst Pillar",
   "block.amethystguardian.crystal_lamp": "Crystal Lamp",
-  "block.amethystguardian.amethyst_bookshelf": "Amethyst Bookshelf"
+  "block.amethystguardian.amethyst_bookshelf": "Amethyst Bookshelf",
+  "item.amethystguardian.amethyst_skeleton_spawn_egg": "Amethyst Skeleton Spawn Egg",
+  "item.amethystguardian.geode_golem_spawn_egg": "Geode Guardian Spawn Egg",
+  "item.amethystguardian.crystal_spider_spawn_egg": "Crystal Spider Spawn Egg",
+  "item.amethystguardian.phantom_sentinel_spawn_egg": "Phantom Sentinel Spawn Egg"
 }

@@ -41,6 +41,16 @@ public final class SanctuaryCreatures {
                 net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.monster.Monster::checkAnyLightMonsterSpawnRules);
     }
 
+    // ovos de geração (1.8.9)
+    private static net.minecraft.world.item.Item ovo(String nome, EntityType<?> tipo) {
+        ResourceKey<net.minecraft.world.item.Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AmethystGuardianFabric.MOD_ID, nome + "_spawn_egg"));
+        return Registry.register(BuiltInRegistries.ITEM, key,
+                new net.minecraft.world.item.SpawnEggItem(new net.minecraft.world.item.Item.Properties().setId(key).spawnEgg(tipo)));
+    }
+    public static final net.minecraft.world.item.Item[] OVOS = {
+            ovo("amethyst_skeleton", AMETHYST_SKELETON), ovo("geode_golem", GEODE_GOLEM),
+            ovo("crystal_spider", CRYSTAL_SPIDER), ovo("phantom_sentinel", PHANTOM_SENTINEL)};
+
     public static void init() {
         regrasDeNascimento();
         FabricDefaultAttributeRegistry.register(AMETHYST_SKELETON, AmethystSkeletonEntity.createAttributes());

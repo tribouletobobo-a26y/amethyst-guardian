@@ -21,3 +21,7 @@ if __name__ == '__main__':
     json.dump({'parent': 'minecraft:item/generated', 'textures': {'layer0': 'amethystguardian:item/amethyst_scythe_icon'}},
               open(os.path.join(ASSETS, 'models/item/amethyst_scythe_icon.json'), 'w'), indent=2)
     print(len(MAPA), 'ícones da imagem +', len(faltam), 'de v3 (+ amethyst_tome mantido) ->', TEX)
+
+# quadros do arco e da besta por cima do desenho do autor
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, os.path.join(AQUI, 'arcos.py')], check=True)

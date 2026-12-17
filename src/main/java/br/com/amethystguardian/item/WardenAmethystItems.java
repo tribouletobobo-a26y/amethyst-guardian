@@ -245,6 +245,7 @@ public final class WardenAmethystItems {
                         }
                         output.accept(AmethystScytheItem.AMETHYST_SCYTHE);
                         for (Item i : WardenAmethystBlocks.ITEMS) output.accept(i);
+                        for (Item i : br.com.amethystguardian.criatura.SanctuaryCreatures.OVOS) output.accept(i);
                     })
                     .build());
 
