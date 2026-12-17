@@ -2,11 +2,13 @@
 # - Roda sozinho a cada envio para a branch main.
 # - Botão "Run workflow" (aba Actions) para rodar quando quiser; marque "Publicar versão" para criar
 #   uma versão em Releases com o .jar e o texto daquela versão do CHANGELOG.md.
+# - Enviar uma tag "v<versão>" (ex.: v1.7.0-alpha) também compila e publica a versão automaticamente.
 name: Build
 
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -51,7 +53,7 @@ jobs:
           path: dist/*.jar
 
       - name: Texto da versão (CHANGELOG.md)
-        if: github.event_name == 'workflow_dispatch' && inputs.publicar
+        if: (github.event_name == 'workflow_dispatch' && inputs.publicar) || startsWith(github.ref, 'refs/tags/v')
         run: |
           V="${{ steps.jar.outputs.version }}"
           awk -v v="## [$V]" 'index($0, v) == 1 {p=1; next} /^## / && p {exit} p' CHANGELOG.md > notas.md
@@ -59,10 +61,10 @@ jobs:
           cat notas.md
 
       - name: Publicar versão
-        if: github.event_name == 'workflow_dispatch' && inputs.publicar
+        if: (github.event_name == 'workflow_dispatch' && inputs.publicar) || startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.jar.outputs.version }}
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.jar.outputs.version) }}
           name: oBobo_kk ${{ steps.jar.outputs.version }}
           body_path: notas.md
           prerelease: ${{ contains(steps.jar.outputs.version, 'alpha') || contains(steps.jar.outputs.version, 'beta') }}

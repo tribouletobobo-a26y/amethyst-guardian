@@ -42,6 +42,14 @@
 
 ---
 
+## ⬇️ Downloads
+
+Baixe o `.jar` em **[Releases](https://github.com/tribouletobobo-a26y/amethyst-guardian/releases)**, ou na aba
+**[Downloads do site](https://tribouletobobo-a26y.github.io/amethyst-guardian/#downloads)**, que lista todas as versões compiladas.
+Cada versão é compilada e publicada automaticamente pelo GitHub Actions.
+
+---
+
 ## 📦 Instalação
 
 1. Instale o **[Fabric Loader](https://fabricmc.net/use/)** para **Minecraft 26.3** (Loader 0.20.1 ou mais novo).

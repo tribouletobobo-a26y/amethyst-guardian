@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>oBobo_kk — Amethyst Guardian</title>
-<meta name="claude:search" content="Página oficial do mod de Minecraft Amethyst Guardian (oBobo_kk) para Fabric 26.3. Mostra o companheiro dragão de cristal, o chefe Colosso de Ametista com sua foice, o Santuário do Geodo e mais de 60 itens, com tutorial, teclas, comandos, versões e perguntas frequentes. Visual noturno de geodo, roxo escuro com ametista e títulos em fonte pixelada.">
+<meta name="claude:search" content="Página oficial do mod de Minecraft Amethyst Guardian (oBobo_kk) para Fabric 26.3, com uma aba de downloads que lista as versões .jar publicadas. Mostra o companheiro dragão de cristal, o chefe Colosso de Ametista com sua foice, o Santuário do Geodo e mais de 60 itens, com tutorial, teclas, comandos, versões e perguntas frequentes. Visual noturno de geodo, roxo escuro com ametista e títulos em fonte pixelada.">
 <meta name="description" content="Mod Fabric para Minecraft 26.3: companheiro de cristal, chefe Colosso de Ametista, Santuário do Geodo e mais de 60 itens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ nav a{color:var(--dim);text-decoration:none;padding:10px 10px;border-radius:8px;
 nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--card);outline:none}
 </style>
 <nav><div class="in"><b>oBobo_kk</b>
-<a href="#instalar">Instalar</a><a href="#tutorial">Tutorial</a><a href="#guardiao">Guardião</a><a href="#colosso">Colosso</a><a href="#foice">Foice</a><a href="#santuario">Santuário</a><a href="#itens">Itens</a><a href="#teclas">Teclas</a><a href="#versoes">Versões</a><a href="#faq">FAQ</a><a href="https://github.com/tribouletobobo-a26y/amethyst-guardian">GitHub</a>
+<a href="#downloads">Downloads</a><a href="#instalar">Instalar</a><a href="#tutorial">Tutorial</a><a href="#guardiao">Guardião</a><a href="#colosso">Colosso</a><a href="#foice">Foice</a><a href="#santuario">Santuário</a><a href="#itens">Itens</a><a href="#teclas">Teclas</a><a href="#versoes">Versões</a><a href="#faq">FAQ</a><a href="https://github.com/tribouletobobo-a26y/amethyst-guardian">GitHub</a>
 </div></nav>
 
 <style>
@@ -57,9 +57,32 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--card);outline:
 <p>oBobo_kk — Amethyst Guardian é um mod Fabric para Minecraft 26.3. Invoque um dragão de cristal que evolui com você, enfrente o Colosso de Ametista e explore o Santuário do Geodo, com mais de 60 itens de ametista.</p>
 <div class="tags"><span>Minecraft 26.3</span><span>Fabric Loader 0.20.1+</span><span>GeckoLib 5.5.7+</span><span>Java 25</span><span>v1.7.0-alpha</span></div>
 </div>
-<div class="cta"><a class="btn p" href="https://github.com/tribouletobobo-a26y/amethyst-guardian/releases">Baixar</a><a class="btn s" href="#instalar">Como instalar</a><a class="btn s" href="https://github.com/tribouletobobo-a26y/amethyst-guardian">Código no GitHub</a></div>
+<div class="cta"><a class="btn p" href="#downloads">Baixar</a><a class="btn s" href="#instalar">Como instalar</a><a class="btn s" href="https://github.com/tribouletobobo-a26y/amethyst-guardian">Código no GitHub</a></div>
 </div>
 </div></header>
+
+<style>
+.dl{display:grid;gap:12px;margin-top:10px}
+.rel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+.rel:first-child{border-color:var(--ame)}
+.rel h3{margin:0;font-size:23px}
+.rel .meta{color:var(--dim);font-size:14px}
+.rel .tag{display:inline-block;font-size:13px;border-radius:999px;padding:2px 10px;margin-left:8px;background:var(--deep);color:#fff;vertical-align:middle}
+.rel .files{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.rel .files a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ame);color:#1a1029;font-weight:700;text-decoration:none}
+.rel .files a small{font-weight:400;opacity:.8}
+.rel details{grid-column:1/-1;color:var(--dim);font-size:15px}
+.rel details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--ame)}
+.rel pre{white-space:pre-wrap;font-family:Inter,sans-serif;font-size:14px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:20px}
+@media(max-width:600px){.rel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="downloads"><div class="in">
+<h2>Downloads</h2>
+<p>As versões compiladas aparecem aqui sozinhas, lidas direto da aba Releases do GitHub. A mais recente fica no topo. Para instalar, coloque o <code>.jar</code> na pasta <code>mods</code> junto com a Fabric API e o GeckoLib (veja Instalação, logo abaixo).</p>
+<div class="dl" id="dl"><div class="empty">Carregando as versões…</div></div>
+<p style="margin-top:14px;font-size:15px;color:var(--dim)">Todas as versões também estão em <a href="https://github.com/tribouletobobo-a26y/amethyst-guardian/releases">github.com/tribouletobobo-a26y/amethyst-guardian/releases</a>.</p>
+</div></section>
 
 <style>
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
@@ -299,6 +322,24 @@ footer b{color:var(--ink)}
 <script>
 {
 const $=i=>document.getElementById(i);
+const REPO="tribouletobobo-a26y/amethyst-guardian";
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mb=b=>(b/1048576).toFixed(b>1048576?1:2).replace(".",",")+" MB";
+const day=d=>new Date(d).toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});
+const dl=$("dl");
+const vazio=`<div class="empty">Ainda não há versões publicadas. Quando a compilação no GitHub terminar, a versão aparece aqui. Acompanhe em <a href="https://github.com/${REPO}/actions">Actions</a> e <a href="https://github.com/${REPO}/releases">Releases</a>.</div>`;
+fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(rs=>{
+  rs=rs.filter(r=>!r.draft);
+  if(!rs.length){dl.innerHTML=vazio;return}
+  dl.innerHTML=rs.map((r,i)=>{
+    const jars=(r.assets||[]).filter(a=>a.name.endsWith(".jar"));
+    const files=jars.length?jars.map(a=>`<a href="${esc(a.browser_download_url)}">Baixar ${esc(a.name)} <small>${mb(a.size)} · ${a.download_count} downloads</small></a>`).join(""):`<span class="meta">Sem .jar anexado nesta versão.</span>`;
+    const tag=i===0?`<span class="tag">mais recente</span>`:(r.prerelease?`<span class="tag" style="background:var(--line)">alpha</span>`:"");
+    return `<div class="rel"><div><h3>${esc(r.name||r.tag_name)}${tag}</h3><div class="meta">${esc(r.tag_name)} · ${day(r.published_at)}</div></div>
+<a href="${esc(r.html_url)}" class="meta">Ver no GitHub</a><div class="files">${files}</div>
+${r.body?`<details><summary>O que mudou</summary><pre>${esc(r.body)}</pre></details>`:""}</div>`}).join("");
+}).catch(()=>{dl.innerHTML=`<div class="empty">Não deu para carregar a lista agora. Veja as versões em <a href="https://github.com/${REPO}/releases">Releases</a>.</div>`});
+
 const feat=[["Guardião de Ametista","Companheiro dragão de cristal com 7 habilidades, IA por ameaça, mochila e nível até 50."],
 ["Colosso de Ametista","Chefe em 3 fases, com rosto expressivo, 16 animações e 5 golpes diferentes."],
 ["Foice de Ametista","Item 3D animado, com anéis, gema e estilhaços em órbita, que cai para o jogador."],
