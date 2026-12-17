@@ -211,7 +211,7 @@ ITENS = {
 }
 
 # ícone usado no catálogo/infobox quando o id do item não tem textura própria
-ICONE = {'crystal_essence': 'crystal_essence_icon'}
+ICONE = {'crystal_essence': 'crystal_essence_icon', 'amethyst_scythe': 'amethyst_scythe_icon'}
 
 # ------------------------------------------------------------------ criaturas
 ENTIDADES = {

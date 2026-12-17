@@ -2,7 +2,7 @@
 titulo: Foice de Ametista
 grupo: Chefe e mundo
 ordem: 2
-icone: amethyst_blade
+icone: amethyst_scythe_icon
 resumo: A arma do Colosso: item 3D animado, atributos, a habilidade Ceifa de Cristal e as animações.
 ---
 <div class="two" markdown="1">

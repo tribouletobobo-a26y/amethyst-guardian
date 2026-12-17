@@ -1,9 +1,26 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "amethystguardian:item/amethyst_scythe",
-    "model": {
-      "type": "geckolib:geckolib"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "amethystguardian:item/amethyst_scythe_icon"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "amethystguardian:item/amethyst_scythe",
+      "model": {
+        "type": "geckolib:geckolib"
+      }
     }
   }
 }
