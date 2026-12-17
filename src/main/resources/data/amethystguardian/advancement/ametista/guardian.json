@@ -20,7 +20,11 @@
       "trigger": "minecraft:tame_animal",
       "conditions": {
         "entity": {
-          "type": "amethystguardian:amethyst_guardian"
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "amethystguardian:amethyst_guardian"
+          }
         }
       }
     }

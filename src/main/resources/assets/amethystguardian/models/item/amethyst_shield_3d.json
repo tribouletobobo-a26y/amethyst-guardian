@@ -3,7 +3,7 @@
   "textures": {
     "bone": "amethystguardian:item/amethyst_shield_bone",
     "face": "amethystguardian:item/amethyst_shield_face",
-    "crystal": "amethystguardian:block/amethyst_crystal_block",
+    "crystal": "amethystguardian:item/amethyst_shield_crystal",
     "particle": "amethystguardian:item/amethyst_shield_face"
   },
   "elements": [

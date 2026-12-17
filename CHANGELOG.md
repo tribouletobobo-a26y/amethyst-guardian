@@ -5,6 +5,15 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 
 ---
 
+## [1.7.2-alpha] — Mundo volta a carregar
+### Corrigido
+- **"Erros nos pacotes de dados" ao criar ou abrir um mundo.** O Minecraft 26.3 mudou o formato dos arquivos de dados, e o mod foi atualizado:
+  - Conquistas *Santuário*, *Quebrador de Cristais*, *Laço de Cristal* e *Santuário do Geodo* no formato novo de condições.
+  - Todas as tabelas de saque (baús do santuário, drops do Colosso, blocos e recompensa do Grimório) no formato novo. Sem isso, as quantidades e a chance de 50% da Foice seriam ignoradas.
+- **Escudo de Ametista 3D** não aparecia na mão: o modelo misturava texturas de bloco e de item.
+### Para desenvolvedores
+- Novo script `tools/dados/converter_26_3.py`, que converte tabelas de saque para o formato do 26.3.
+
 ## [1.7.1-alpha] — Compila e abre no Minecraft 26.3
 ### Corrigido
 - **O mod não compilava no Minecraft 26.3** (29 erros). Ajustado para as mudanças do jogo:
