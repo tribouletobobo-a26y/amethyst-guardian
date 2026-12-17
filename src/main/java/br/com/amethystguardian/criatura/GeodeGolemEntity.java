@@ -164,7 +164,7 @@ public class GeodeGolemEntity extends SanctuaryMob {
             alvo.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), 5.0F);
             Vec3 d = alvo.position().subtract(position()).multiply(1, 0, 1).normalize().scale(1.6D);
             alvo.push(d.x, 0.45D, d.z);
-            alvo.hurtMarked = true;
+            sincronizar(alvo);
             playSound(SoundEvents.AMETHYST_BLOCK_HIT, 1.5F, 0.5F);
         }
 
@@ -183,9 +183,15 @@ public class GeodeGolemEntity extends SanctuaryMob {
                 Vec3 d = e.position().subtract(c).multiply(1, 0, 1);
                 if (d.lengthSqr() > 1.0E-4) d = d.normalize().scale(0.6D);
                 e.push(d.x, 0.65D, d.z);
-                e.hurtMarked = true;
+                sincronizar(e);
             }
         }
+    }
+
+    /** jogadores só veem o empurrão se o servidor mandar a velocidade nova */
+    private static void sincronizar(LivingEntity e) {
+        if (e instanceof net.minecraft.server.level.ServerPlayer sp)
+            sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(sp));
     }
 
     @Override public boolean isPushable() { return false; }
