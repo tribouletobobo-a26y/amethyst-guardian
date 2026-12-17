@@ -111,6 +111,8 @@ def recipe_html(rid):
     if not d: return f'<p class="warn">Receita “{html.escape(rid)}” não encontrada.</p>'
     pat = d.get('pattern', []); key = {k: ing_id(v) for k, v in d.get('key', {}).items()}
     res = d['result']; rfull = res.get('id') or res.get('item'); cnt = res.get('count', 1)
+    if not pat and 'ingredient' in d:                       # fornalha: ingrediente -> resultado
+        pat = [' X ']; key = {'X': ing_id(d['ingredient'])}
     w = max(len(r) for r in pat); rows = [r.ljust(w) for r in pat]
     while len(rows) < 3: rows.append(' ' * w)
     cells = ''

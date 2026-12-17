@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escudo de Ametista · Wiki oBobo_kk</title>
+<meta name="description" content="Escudo de ametista com modelo 3D na mão.">
+<link rel="icon" href="icones/crystal_essence_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#150f20;--side:#120c1c;--card:#221935;--line:#3a2c58;--ink:#eee6fb;--dim:#b6a8d0;--ame:#c79bff;--deep:#7a4fd0;--calc:#f4f1e8;--ok:#7df0a0;--bad:#ff8f8f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:78px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ame)}img{max-width:100%}
+code{font:14px ui-monospace,Consolas,monospace;background:#0d0916;border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:#0d0916;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.5 ui-monospace,Consolas,monospace}
+pre code{border:0;padding:0;background:none}
+kbd{font:600 13px Inter,sans-serif;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;height:62px;padding:0 max(2vw,14px);background:#0f0a17f2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--calc);font:700 22px "Pixelify Sans",Inter,sans-serif;flex:none}
+.brand img{image-rendering:pixelated}.brand em{font-style:normal;color:var(--ame)}
+.menu{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.search{position:relative;flex:1;max-width:460px;margin-left:auto}
+.search input{width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:#0d0916;color:var(--ink);padding:0 14px;font:16px Inter,sans-serif}
+.search input:focus{outline:2px solid var(--ame);outline-offset:1px}
+.results{position:absolute;top:48px;left:0;right:0;max-height:70vh;overflow:auto;background:#1a1229;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0008;padding:6px}
+.results a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.results a:hover,.results a:focus{background:var(--card);outline:none}
+.results small{display:block;color:var(--dim);font-size:13px}
+.results mark{background:none;color:var(--ame);font-weight:700}
+.ext{display:flex;gap:4px;flex:none}
+.ext a{color:var(--dim);text-decoration:none;padding:10px;border-radius:8px;font-size:15px}
+.ext a:hover{color:var(--ink);background:var(--card)}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 62px)}
+.side{position:sticky;top:62px;align-self:start;height:calc(100vh - 62px);overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 12px 40px}
+.grp{margin-bottom:18px}
+.grp b{display:block;font:700 15px "Pixelify Sans",Inter,sans-serif;color:var(--ame);letter-spacing:.02em;padding:0 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;min-height:38px;padding:6px 10px;border-radius:8px;color:var(--dim);text-decoration:none;font-size:15px}
+.side a img{image-rendering:pixelated;flex:none}
+.side a:hover{background:var(--card);color:var(--ink)}
+.side a[aria-current]{background:var(--deep);color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:36px;padding:28px max(3vw,18px) 60px;max-width:1280px}
+article{max-width:860px}
+.toc{position:sticky;top:86px;align-self:start;font-size:14px;border-left:1px solid var(--line);padding-left:16px}
+.toc b{display:block;color:var(--calc);margin-bottom:8px}
+.toc a{display:block;color:var(--dim);text-decoration:none;padding:4px 0}
+.toc a.sub{padding-left:12px;font-size:13px}
+.toc a:hover{color:var(--ame)}
+@media(max-width:1180px){main{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.menu{display:block}.ext{display:none}
+ .side{position:fixed;top:62px;left:0;width:min(300px,86vw);z-index:15;transform:translateX(-102%);transition:transform .2s;box-shadow:8px 0 30px #0009}
+ .side.open{transform:none}.brand span{display:none}}
+
+/* texto */
+.crumb{margin:0 0 4px;color:var(--ame);font:600 14px Inter,sans-serif}
+h1,h2,h3{font-family:"Pixelify Sans",Inter,sans-serif;color:var(--calc);line-height:1.1}
+h1{font-size:clamp(34px,4.5vw,48px);margin:0 0 18px}
+h2{font-size:30px;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:22px;margin:30px 0 10px}
+p,li{max-width:72ch}
+blockquote{margin:18px 0;padding:12px 18px;border-left:4px solid var(--ame);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink)}
+blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ame);font-weight:700;background:#1b1329}
+tr:hover td{background:#1b13294d}
+.scroll{overflow-x:auto}
+article img.shot{display:block;border-radius:12px;border:1px solid var(--line);margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}
+.cards a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--dim);font-size:14px}
+.cards a b{display:block;color:var(--calc);font:700 18px "Pixelify Sans",Inter,sans-serif;margin-bottom:4px}
+.cards a:hover{border-color:var(--ame)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--calc);font-weight:600}
+.pn small{display:block;color:var(--dim);font-weight:400}
+.pn.next{text-align:right}.pn:hover{border-color:var(--ame)}
+.edit{margin-top:22px;color:var(--dim);font-size:14px}
+
+/* ícones, itens, receitas */
+.ic{display:inline-block;vertical-align:middle;image-rendering:pixelated}
+.ic.sm{width:20px;height:20px}
+.van{display:inline-grid;place-items:center;border-radius:5px;background:var(--c);color:#0008;font:800 11px Inter,sans-serif;box-shadow:inset 0 -3px 0 #0003,inset 0 0 0 1px #0004;text-shadow:0 1px 0 #fff4}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+.item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;font-size:14px;color:var(--ink);text-decoration:none}
+a.item:hover{border-color:var(--ame)}
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
+.recipe{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.recipe:target{border-color:var(--ame);box-shadow:0 0 0 2px var(--ame)}
+.recipe figcaption{font-weight:700;color:var(--calc);margin-bottom:10px}
+.recipe figcaption small{color:var(--dim);font-weight:400}
+.craft{display:flex;align-items:center;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(3,44px);gap:4px;padding:6px;background:#8b8b8b;border:2px solid #373737;border-right-color:#fff;border-bottom-color:#fff;border-radius:4px}
+.cell{width:44px;height:44px;display:grid;place-items:center;background:#8b8b8b;border:2px solid #373737;border-right-color:#ffffff;border-bottom-color:#ffffff;position:relative}
+.cell.res{width:58px;height:58px}
+.cell.res b{position:absolute;right:3px;bottom:0;font:700 14px Inter,sans-serif;color:#fff;text-shadow:1px 1px 0 #3f3f3f}
+.arrow{font-size:28px;color:var(--dim)}
+.legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--dim)}
+.legend li{display:flex;align-items:center;gap:6px}
+.cat td:first-child{width:48px}
+.warn{color:var(--bad)}
+.skillrow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.skillrow img{width:48px;height:48px;image-rendering:pixelated}
+.skillrow h3{margin:0 0 4px;font-size:20px}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tagline span{font-size:13px;background:#120c1c;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--dim)}
+
+/* links de itens e fichas */
+a.ilink{display:inline-block;line-height:0;border-radius:6px;transition:transform .12s,box-shadow .12s}
+a.ilink:hover,a.ilink:focus-visible{transform:scale(1.12);box-shadow:0 0 0 2px var(--ame)}
+a.ilink.nm{line-height:inherit;color:var(--ink);text-decoration:none}
+a.ilink.nm:hover{transform:none;box-shadow:none;color:var(--ame);text-decoration:underline}
+.cell a.ilink{display:grid;place-items:center;width:100%;height:100%}
+.ic.big{width:96px;height:96px}
+.infobox{float:right;width:min(300px,100%);margin:0 0 18px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.ibimg{display:grid;place-items:center;height:120px;background:radial-gradient(#3b2a5e,#160f22 70%);border-radius:10px;margin-bottom:10px}
+.ibname{display:block;font:700 20px "Pixelify Sans",Inter,sans-serif;color:var(--calc)}
+.ibcat{display:inline-block;margin:6px 0;font-size:13px;color:var(--ame);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.ibid{margin:4px 0 10px}.ibid code{font-size:12px}
+.infobox table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;margin:0}
+.infobox th,.infobox td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+.infobox th{color:var(--dim);font-weight:600;width:48%}
+.item small{color:var(--dim);font-size:12px}
+.cat small{color:var(--dim)}
+@media (max-width:760px){.infobox{float:none;margin:0 0 18px;width:100%}}
+article h2{clear:none}
+</style>
+</head>
+<body>
+<header class="top">
+<button class="menu" id="menu" aria-label="Abrir o menu" aria-expanded="false">☰</button>
+<a class="brand" href="index.html"><img src="icones/crystal_essence_icon.png" alt="" width="28" height="28"><span>oBobo_kk <em>Wiki</em></span></a>
+<div class="search"><input id="q" type="search" placeholder="Buscar na wiki…" autocomplete="off" aria-label="Buscar na wiki"><div id="res" class="results" hidden></div></div>
+<nav class="ext"><a href="../index.html">Site</a><a href="https://github.com/tribouletobobo-a26y/amethyst-guardian/releases">Downloads</a><a href="https://github.com/tribouletobobo-a26y/amethyst-guardian">GitHub</a></nav>
+</header>
+<div class="wrap">
+<aside class="side" id="side"><div class="grp"><b>Começando</b><a href="index.html"><img src="icones/crystal_essence_icon.png" alt="" width="20" height="20"><span>Bem-vindo à Wiki</span></a><a href="instalacao.html"><img src="icones/geode_seal.png" alt="" width="20" height="20"><span>Instalação</span></a><a href="primeiros-passos.html"><img src="icones/amethyst_grimoire.png" alt="" width="20" height="20"><span>Primeiros passos</span></a><a href="ritual-de-invocacao.html"><img src="icones/crystal_essence_icon.png" alt="" width="20" height="20"><span>Ritual de invocação</span></a></div><div class="grp"><b>Guardião</b><a href="guardiao.html"><img src="icones/crystal_essence_icon.png" alt="" width="20" height="20"><span>Guardião de Ametista</span></a><a href="habilidades.html"><img src="icones/arcane_crystal.png" alt="" width="20" height="20"><span>Habilidades</span></a><a href="progressao.html"><img src="icones/amethyst_fragment.png" alt="" width="20" height="20"><span>Progressão e XP</span></a><a href="menu.html"><img src="icones/amethyst_tome.png" alt="" width="20" height="20"><span>Menu e configurações</span></a></div><div class="grp"><b>Chefe e mundo</b><a href="colosso.html"><img src="icones/amethyst_heart.png" alt="" width="20" height="20"><span>Colosso de Ametista</span></a><a href="foice.html"><img src="icones/amethyst_scythe_icon.png" alt="" width="20" height="20"><span>Foice de Ametista</span></a><a href="santuario.html"><img src="icones/amethyst_altar.png" alt="" width="20" height="20"><span>Santuário do Geodo</span></a><a href="criaturas.html"><img src="icones/amethyst_fragment.png" alt="" width="20" height="20"><span>Criaturas</span></a></div><div class="grp"><b>Itens</b><a href="armaduras.html"><img src="icones/amethyst_chestplate.png" alt="" width="20" height="20"><span>Armaduras</span></a><a href="regalia.html"><img src="icones/regalia_helmet.png" alt="" width="20" height="20"><span>Regalia de Ametista</span></a><a href="armas.html"><img src="icones/crystal_katana.png" alt="" width="20" height="20"><span>Armas</span></a><a href="magia.html"><img src="icones/arcane_staff.png" alt="" width="20" height="20"><span>Magia e ferramentas</span></a><a href="acessorios.html"><img src="icones/amethyst_ring.png" alt="" width="20" height="20"><span>Acessórios</span></a><a href="consumiveis.html"><img src="icones/amethyst_apple.png" alt="" width="20" height="20"><span>Consumíveis e materiais</span></a><a href="blocos.html"><img src="icones/amethyst_brazier.png" alt="" width="20" height="20"><span>Blocos</span></a><a href="receitas.html"><img src="icones/crystal_essence_icon.png" alt="" width="20" height="20"><span>Receitas</span></a><a href="catalogo.html" aria-current="page"><img src="icones/amethyst_totem.png" alt="" width="20" height="20"><span>Catálogo de itens</span></a></div><div class="grp"><b>Referência</b><a href="teclas-e-comandos.html"><img src="icones/amethyst_wand.png" alt="" width="20" height="20"><span>Teclas e comandos</span></a><a href="conquistas.html"><img src="icones/amethyst_tome.png" alt="" width="20" height="20"><span>Grimório e conquistas</span></a><a href="versoes.html"><img src="icones/geode_seal.png" alt="" width="20" height="20"><span>Versões e downloads</span></a><a href="faq.html"><img src="icones/amethyst_orb.png" alt="" width="20" height="20"><span>Perguntas frequentes</span></a><a href="desenvolvedores.html"><img src="icones/refined_amethyst_ingot.png" alt="" width="20" height="20"><span>Para desenvolvedores</span></a></div></aside>
+<main>
+<article>
+<p class="crumb"><a href="catalogo.html">Itens</a> › <a href="catalogo.html#cat-defesa">Defesa</a></p>
+<h1>Escudo de Ametista</h1>
+<aside class="infobox"><div class="ibimg"><img class="ic big" src="icones/amethyst_shield.png" alt="Escudo de Ametista" title="Escudo de Ametista" width="96" height="96" loading="lazy"></div><b class="ibname">Escudo de Ametista</b><span class="ibcat">Defesa</span><p class="ibid"><code>amethystguardian:amethyst_shield</code></p><table><tr><th>Bloqueio</th><td>Igual ao escudo normal</td></tr><tr><th>Dano refletido</th><td>2</td></tr><tr><th>Durabilidade</th><td>820</td></tr><tr><th>Empilha</th><td>Não</td></tr></table></aside><p>Escudo de ametista com modelo 3D na mão.</p>
+<h2 id="efeitos-e-uso">Efeitos e uso</h2>
+<p>Ao <strong>bloquear</strong> um golpe corpo a corpo, devolve <strong>2 de dano</strong> ao atacante, empurra ele para trás e solta estilhaços.</p>
+<h2 id="como-obter">Como obter</h2>
+<p>Fabricado na <strong>bancada de trabalho</strong>:</p>
+<div class="recipes" markdown="0"><figure class="recipe" id="r-amethyst_shield"><figcaption>Escudo de Ametista</figcaption><div class="craft"><div class="grid"><span class="cell"><a class="ilink" href="https://pt.minecraft.wiki/w/Especial:Pesquisar?search=Osso" target="_blank" rel="noopener"><span class="ic van" style="--c:#ece6cf;width:32px;height:32px" title="Osso">O</span></a></span><span class="cell"><a class="ilink" href="item-refined_amethyst_ingot.html"><img class="ic" src="icones/refined_amethyst_ingot.png" alt="Barra de Ametista Refinada" title="Barra de Ametista Refinada" width="32" height="32" loading="lazy"></a></span><span class="cell"><a class="ilink" href="https://pt.minecraft.wiki/w/Especial:Pesquisar?search=Osso" target="_blank" rel="noopener"><span class="ic van" style="--c:#ece6cf;width:32px;height:32px" title="Osso">O</span></a></span><span class="cell"><a class="ilink" href="item-refined_amethyst_ingot.html"><img class="ic" src="icones/refined_amethyst_ingot.png" alt="Barra de Ametista Refinada" title="Barra de Ametista Refinada" width="32" height="32" loading="lazy"></a></span><span class="cell"><a class="ilink" href="item-arcane_crystal.html"><img class="ic" src="icones/arcane_crystal.png" alt="Cristal Arcano" title="Cristal Arcano" width="32" height="32" loading="lazy"></a></span><span class="cell"><a class="ilink" href="item-refined_amethyst_ingot.html"><img class="ic" src="icones/refined_amethyst_ingot.png" alt="Barra de Ametista Refinada" title="Barra de Ametista Refinada" width="32" height="32" loading="lazy"></a></span><span class="cell"></span><span class="cell"><a class="ilink" href="https://pt.minecraft.wiki/w/Especial:Pesquisar?search=Osso" target="_blank" rel="noopener"><span class="ic van" style="--c:#ece6cf;width:32px;height:32px" title="Osso">O</span></a></span><span class="cell"></span></div><span class="arrow">➜</span><span class="cell res"><a class="ilink" href="item-amethyst_shield.html"><img class="ic" src="icones/amethyst_shield.png" alt="Escudo de Ametista" title="Escudo de Ametista" width="40" height="40" loading="lazy"></a></span></div><ul class="legend"><li><a class="ilink nm" href="https://pt.minecraft.wiki/w/Especial:Pesquisar?search=Osso" target="_blank" rel="noopener"><span class="ic sm van" style="--c:#ece6cf;width:20px;height:20px" title="Osso">O</span> Osso</a></li><li><a class="ilink nm" href="item-refined_amethyst_ingot.html"><img class="ic sm" src="icones/refined_amethyst_ingot.png" alt="Barra de Ametista Refinada" title="Barra de Ametista Refinada" width="20" height="20" loading="lazy"> Barra de Ametista Refinada</a></li><li><a class="ilink nm" href="item-arcane_crystal.html"><img class="ic sm" src="icones/arcane_crystal.png" alt="Cristal Arcano" title="Cristal Arcano" width="20" height="20" loading="lazy"> Cristal Arcano</a></li></ul></figure></div>
+
+<h2 id="comando">Comando</h2>
+<pre><code>/give @s amethystguardian:amethyst_shield
+</code></pre>
+<h2 id="veja-tambem">Veja também</h2>
+<ul>
+<li><a href="magia.html">Magia e ferramentas</a></li>
+</ul>
+<nav class="pager"><a class="pn prev" href="item-amethyst_hoe.html"><small>Anterior</small>Enxada de Ametista</a><a class="pn next" href="item-amethyst_totem.html"><small>Próxima</small>Totem de Ametista</a></nav>
+
+</article>
+<aside class="toc"><b>Nesta página</b><a href="#efeitos-e-uso">Efeitos e uso</a><a href="#como-obter">Como obter</a><a href="#comando">Comando</a><a href="#veja-tambem">Veja também</a></aside>
+</main>
+</div>
+<script>{
+  // menu lateral no celular
+  const side = document.getElementById('side'), btn = document.getElementById('menu');
+  btn.addEventListener('click', () => { const o = side.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', e => { if (side.classList.contains('open') && !side.contains(e.target) && e.target !== btn) { side.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+
+  // busca (índice gerado em busca.json)
+  const q = document.getElementById('q'), res = document.getElementById('res');
+  let idx = null;
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const load = () => idx ? Promise.resolve(idx) : fetch('busca.json').then(r => r.json()).then(d => (idx = d.map(e => ({...e, n: norm(e.t + ' ' + (e.p || '')), b: norm(e.x)}))));
+  const snippet = (x, w) => {
+    const n = norm(x), i = n.indexOf(w); if (i < 0) return esc(x.slice(0, 120)) + '…';
+    const a = Math.max(0, i - 50), s = x.slice(a, i + w.length + 70);
+    return (a ? '…' : '') + esc(s).replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i'), '<mark>$1</mark>') + '…';
+  };
+  const run = () => {
+    const t = norm(q.value.trim());
+    if (t.length < 2) { res.hidden = true; return; }
+    load().then(d => {
+      const words = t.split(/\s+/);
+      const hits = d.map(e => {
+        let sc = 0;
+        for (const w of words) { if (e.n.includes(w)) sc += 10; else if (e.b.includes(w)) sc += 2; else return null; }
+        return {e, sc: sc + (e.p ? 0 : 3)};
+      }).filter(Boolean).sort((a, b) => b.sc - a.sc).slice(0, 12);
+      res.innerHTML = hits.length ? hits.map(({e}) => `<a href="${esc(e.u)}">${esc(e.t)}<small>${esc(e.p ? e.p + ' · ' : '')}${esc(e.g)} — ${snippet(e.x, words[0])}</small></a>`).join('')
+        : '<a>Nada encontrado.<small>Tente outra palavra, como “escudo”, “receita” ou “santuário”.</small></a>';
+      res.hidden = false;
+    }).catch(() => { res.innerHTML = '<a>A busca não carregou.<small>Abra a wiki pelo endereço do GitHub Pages.</small></a>'; res.hidden = false; });
+  };
+  q.addEventListener('input', run);
+  q.addEventListener('focus', run);
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = res.querySelector('a[href]'); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { res.hidden = true; q.blur(); }
+  });
+  document.addEventListener('click', e => { if (!res.contains(e.target) && e.target !== q) res.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+}
+</script>
+</body>
+</html>
