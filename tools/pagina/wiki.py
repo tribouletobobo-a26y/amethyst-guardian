@@ -20,13 +20,17 @@ import markdown
 
 ROOT = os.getcwd()
 SRC = os.path.join(ROOT, 'tools/pagina/wiki')
-OUT = os.path.join(ROOT, 'docs/wiki')
+OUT = os.environ.get('WIKI_OUT') or os.path.join(ROOT, 'docs/wiki')
+# PUBLICO=1: versão para o site público (sem links para o código-fonte, sem a página de desenvolvedores).
+PUBLICO = os.environ.get('PUBLICO') == '1'
 RES = os.path.join(ROOT, 'src/main/resources')
 REC = os.path.join(RES, 'data/amethystguardian/recipe')
 TEX = os.path.join(RES, 'assets/amethystguardian/textures/item')
 GUI = os.path.join(RES, 'assets/amethystguardian/textures/gui/skill')
 LANG = json.load(open(os.path.join(RES, 'assets/amethystguardian/lang/pt_br.json'), encoding='utf-8'))
-REPO = 'https://github.com/tribouletobobo-a26y/amethyst-guardian'
+REPO_FONTE = 'https://github.com/tribouletobobo-a26y/amethyst-guardian'
+REPO_PUBLICO = 'https://github.com/tribouletobobo-a26y/amethyst-guardian-wiki'
+REPO = REPO_PUBLICO if PUBLICO else REPO_FONTE
 GROUPS = ['Começando', 'Guardião', 'Chefe e mundo', 'Itens', 'Referência']
 
 # ingredientes do jogo base: nome em português e cor da plaquinha
@@ -175,6 +179,8 @@ def build():
         if not f.endswith('_glowmask.png'): shutil.copy(f, os.path.join(OUT, 'icones'))
     for f in glob.glob(os.path.join(GUI, '*.png')): shutil.copy(f, os.path.join(OUT, 'icones'))
     pages = [parse(p) for p in sorted(glob.glob(os.path.join(SRC, '*.md')))]
+    if PUBLICO:
+        pages = [(m, re.sub(re.escape(REPO_FONTE) + r'(?![\w-])', REPO_PUBLICO, re.sub(r'<!--fonte-->.*?<!--/fonte-->\n?', '', b, flags=re.S))) for m, b in pages if m['arquivo'] != 'desenvolvedores.html']
     pages.sort(key=lambda p: (GROUPS.index(p[0]['grupo']) if p[0]['grupo'] in GROUPS else 99, p[0]['ordem']))
     order = [p[0] for p in pages]
     index = []
@@ -216,7 +222,7 @@ def build():
 <button class="menu" id="menu" aria-label="Abrir o menu" aria-expanded="false">☰</button>
 <a class="brand" href="index.html"><img src="icones/crystal_essence_icon.png" alt="" width="28" height="28"><span>oBobo_kk <em>Wiki</em></span></a>
 <div class="search"><input id="q" type="search" placeholder="Buscar na wiki…" autocomplete="off" aria-label="Buscar na wiki"><div id="res" class="results" hidden></div></div>
-<nav class="ext"><a href="../index.html">Site</a><a href="{REPO}/releases">Downloads</a><a href="{REPO}">GitHub</a></nav>
+<nav class="ext"><a href="../index.html">Site</a><a href="{'../index.html#downloads' if PUBLICO else REPO + '/releases'}">Downloads</a>{'' if PUBLICO else f'<a href="{REPO}">GitHub</a>'}</nav>
 </header>
 <div class="wrap">
 <aside class="side" id="side">{nav}</aside>
@@ -226,7 +232,7 @@ def build():
 <h1>{html.escape(title)}</h1>
 {content}
 <nav class="pager">{pn}</nav>
-<p class="edit"><a href="{REPO}/edit/main/tools/pagina/wiki/{meta['arquivo'][:-5]}.md">Editar esta página no GitHub</a> · gerada por <code>tools/pagina/wiki.py</code></p>
+{'' if PUBLICO else f'<p class="edit"><a href="{REPO}/edit/main/tools/pagina/wiki/{meta["arquivo"][:-5]}.md">Editar esta página no GitHub</a> · gerada por <code>tools/pagina/wiki.py</code></p>'}
 </article>
 {f'<aside class="toc"><b>Nesta página</b>{toc}</aside>' if toc else ''}
 </main>

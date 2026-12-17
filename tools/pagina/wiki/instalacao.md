@@ -17,6 +17,7 @@ resumo: Como instalar o mod: Fabric Loader, Fabric API, GeckoLib, Java 25 e o .j
 
 > Se o jogo fechar ao abrir, quase sempre falta a Fabric API ou o GeckoLib, ou um deles está numa versão errada.
 
+<!--fonte-->
 ## Compilar a partir do código
 
 Com o **JDK 25** instalado, abra a pasta do projeto e rode no PowerShell:
@@ -26,6 +27,7 @@ Com o **JDK 25** instalado, abra a pasta do projeto e rode no PowerShell:
 ```
 
 O `.jar` fica em `build/libs/`. Quem tem acesso ao repositório também pode compilar pelo GitHub: aba **Actions → Build → Run workflow**.
+<!--/fonte-->
 
 ## Servidores
 
