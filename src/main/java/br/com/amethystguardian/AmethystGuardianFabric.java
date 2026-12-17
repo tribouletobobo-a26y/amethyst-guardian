@@ -229,6 +229,7 @@ public final class AmethystGuardianFabric implements ModInitializer {
         br.com.amethystguardian.item.AccessorySlots.init();
         br.com.amethystguardian.boss.ColossusBoss.init();
         br.com.amethystguardian.criatura.SanctuaryCreatures.init();
+        br.com.amethystguardian.criatura.SanctuaryTest.init();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(br.com.amethystguardian.block.SummonCeremony::tickAll);
 
         // Escudo de Ametista: duas cargas bloqueiam dois golpes completos no dono.

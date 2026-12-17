@@ -1,0 +1,40 @@
+package br.com.amethystguardian.criatura;
+
+import br.com.amethystguardian.boss.ColossusBoss;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * Teste automático do Santuário do Geodo, usado só pelo servidor de teste do GitHub (variável AG_TESTE_SANTUARIO=1).
+ * Coloca 3 santuários com /place structure e conta o que nasceu: Colosso (arena) e criaturas. O GitHub lê o registro
+ * e não publica a versão se algum santuário vier sem a arena.
+ */
+public final class SanctuaryTest {
+    private SanctuaryTest() {}
+
+    public static void init() {
+        if (System.getenv("AG_TESTE_SANTUARIO") == null) return;
+        ServerLifecycleEvents.SERVER_STARTED.register(SanctuaryTest::rodar);
+    }
+
+    private static void rodar(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        int[][] lugares = {{2000, 2000}, {-3000, 1500}, {800, -2500}};
+        for (int i = 0; i < lugares.length; i++) {
+            int x = lugares[i][0], z = lugares[i][1];
+            int r = server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+                    "place structure amethystguardian:geode_sanctuary " + x + " 0 " + z) == null ? 0 : 1;
+            AABB area = new AABB(x - 160, -64, z - 160, x + 160, 120, z + 160);
+            int colossos = level.getEntities(ColossusBoss.AMETHYST_COLOSSUS, area, e -> true).size();
+            int esqueletos = level.getEntities(SanctuaryCreatures.AMETHYST_SKELETON, area, e -> true).size();
+            int guardioes = level.getEntities(SanctuaryCreatures.GEODE_GOLEM, area, e -> true).size();
+            int aranhas = level.getEntities(SanctuaryCreatures.CRYSTAL_SPIDER, area, e -> true).size();
+            int sentinelas = level.getEntities(SanctuaryCreatures.PHANTOM_SENTINEL, area, e -> true).size();
+            System.out.println("[TESTE SANTUARIO] lugar " + (i + 1) + " colossos=" + colossos + " esqueletos=" + esqueletos
+                    + " guardioes=" + guardioes + " aranhas=" + aranhas + " sentinelas=" + sentinelas);
+        }
+        System.out.println("[TESTE SANTUARIO] fim");
+    }
+}

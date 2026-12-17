@@ -9,6 +9,10 @@ NS = 'amethystguardian'
 DATA_VERSION = 3955        # 1.21.1 — o jogo atualiza as peças para a versão atual ao carregar (DataFixer)
 POOL = NS + ':geode_sanctuary/'
 DOOR = NS + ':sanctuary_door'
+# (1.8.6) a entrada e as saídas têm nomes diferentes: o jogo só liga uma peça nova pela ENTRADA dela. Antes todas as
+# portas tinham o mesmo nome e o jogo podia encaixar uma peça por uma saída — aí escadas subiam em vez de descer,
+# o caminho principal se perdia e a arena (com o Colosso) e os andares de baixo não eram gerados.
+ENTRADA = NS + ':sanctuary_entrada'; SAIDA = NS + ':sanctuary_saida'
 LOOT = NS + ':chests/geode_sanctuary'
 LOOT_RICH = NS + ':chests/geode_sanctuary_treasury'
 SPIRIT_NAME = '{"translate":"entity.amethystguardian.amethyst_spirit"}'
@@ -54,7 +58,7 @@ class Piece:
                 if facing in ('north', 'south'): self.set(x + d, y, z, 'minecraft:air')
                 else: self.set(x, y, z + d, 'minecraft:air')
         self.set(x, y0, z, 'minecraft:jigsaw', {'orientation': facing + '_up'},
-                 {'id': 'minecraft:jigsaw', 'name': DOOR, 'target': 'minecraft:empty' if entry else DOOR,
+                 {'id': 'minecraft:jigsaw', 'name': ENTRADA if entry else SAIDA, 'target': 'minecraft:empty' if entry else ENTRADA,
                   'pool': 'minecraft:empty' if entry else POOL + pool, 'final_state': 'minecraft:air', 'joint': 'aligned',
                   'placement_priority': prio, 'selection_priority': prio})
     def chest(self, x, y, z, facing, loot=LOOT):

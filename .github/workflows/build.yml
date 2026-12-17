@@ -80,10 +80,10 @@ jobs:
         run: |
           mkdir -p run && echo "eula=true" > run/eula.txt
           printf 'level-seed=740192381\nonline-mode=false\nspawn-protection=0\n' > run/server.properties
-          (./gradlew runServer --no-daemon > server.log 2>&1 &)
-          for i in $(seq 1 120); do
+          (AG_TESTE_SANTUARIO=1 ./gradlew runServer --no-daemon > server.log 2>&1 &)
+          for i in $(seq 1 180); do
             sleep 5
-            if grep -qE 'Done \(|Failed to load datapacks|Errors in currently selected data packs|Exception in server tick loop|Crash report' server.log; then break; fi
+            if grep -qE 'TESTE SANTUARIO\] fim|Failed to load datapacks|Errors in currently selected data packs|Exception in server tick loop|Crash report' server.log; then break; fi
           done
           sleep 5; pkill -f 'net.fabricmc' || true; pkill -f GradleWorkerMain || true; sleep 3
           tail -n 40 server.log
@@ -95,6 +95,12 @@ jobs:
               if re.search(r'(/ERROR\]|/WARN\].*(amethystguardian|Couldn|Failed|parse|Unknown|Invalid|No key)|Exception|Errors in currently|Failed to load datapacks)', l) and not re.search(r'Ambiguity between|Unable to load the|realms|Narrator|OpenAL|joystick|Authentication', l):
                   ruins.append('\n'.join(L[i:i + 4]))
           ok = any('Done (' in l for l in L)
+          testes = [l for l in L if '[TESTE SANTUARIO] lugar' in l]
+          for t in testes: print(t)
+          sem_arena = [t for t in testes if 'colossos=0' in t]
+          if not testes: ruins.append('ERROR: o teste do santuário não rodou')
+          for t in sem_arena: ruins.append('ERROR: santuário sem a arena do Colosso -> ' + t)
+          if testes: print('::notice title=Teste do santuário::' + '%0A'.join(testes))
           print('mundo criado:', ok, '| avisos/erros:', len(ruins))
           for k in range(0, min(len(ruins), 100), 10):
               msg = '\n\n'.join(ruins[k:k + 10])[:9000].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
