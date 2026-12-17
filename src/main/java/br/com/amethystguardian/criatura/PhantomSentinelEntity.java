@@ -33,6 +33,8 @@ public class PhantomSentinelEntity extends SanctuaryMob {
                 .add(Attributes.MOVEMENT_SPEED, 0.25D).add(Attributes.FOLLOW_RANGE, 24.0D);
     }
 
+    @Override protected boolean animaGolpe() { return false; }
+
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 12.0F));

@@ -22,9 +22,9 @@ public final class SanctuaryCreatures {
     public static final EntityType<AmethystSkeletonEntity> AMETHYST_SKELETON = registrar("amethyst_skeleton",
             EntityType.Builder.<AmethystSkeletonEntity>of(AmethystSkeletonEntity::new, MobCategory.MONSTER).sized(0.6F, 2.0F).clientTrackingRange(8));
     public static final EntityType<GeodeGolemEntity> GEODE_GOLEM = registrar("geode_golem",
-            EntityType.Builder.<GeodeGolemEntity>of(GeodeGolemEntity::new, MobCategory.MONSTER).sized(1.4F, 2.6F).clientTrackingRange(10));
+            EntityType.Builder.<GeodeGolemEntity>of(GeodeGolemEntity::new, MobCategory.MONSTER).sized(1.8F, 2.7F).clientTrackingRange(10));
     public static final EntityType<CrystalSpiderEntity> CRYSTAL_SPIDER = registrar("crystal_spider",
-            EntityType.Builder.<CrystalSpiderEntity>of(CrystalSpiderEntity::new, MobCategory.MONSTER).sized(1.3F, 0.8F).clientTrackingRange(8));
+            EntityType.Builder.<CrystalSpiderEntity>of(CrystalSpiderEntity::new, MobCategory.MONSTER).sized(1.5F, 1.0F).clientTrackingRange(8));
     public static final EntityType<PhantomSentinelEntity> PHANTOM_SENTINEL = registrar("phantom_sentinel",
             EntityType.Builder.<PhantomSentinelEntity>of(PhantomSentinelEntity::new, MobCategory.MONSTER).sized(0.8F, 2.0F).clientTrackingRange(8));
 

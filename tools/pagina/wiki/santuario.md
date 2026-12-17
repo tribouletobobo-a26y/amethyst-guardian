@@ -35,7 +35,7 @@ O **Santuário do Geodo** é uma estrutura **subterrânea** gerada com o mundo, 
 | **Escadarias e escadas em caracol** | Ligam os corredores de um andar ao andar de cima ou de baixo; as em caracol giram em volta de um pilar de ametista |
 | **Arena** (andar de baixo, 25×14×25) | Cúpula de ladrilhos de ardósia, anel de calcita, pilares com braseiros, cristais gigantes, **lustres de corrente longa**, tapete até o **Altar de Ametista**, o **Colosso adormecido** e estandartes |
 | **Corredor** | Piso polido, cristais nas paredes, lustre no meio; às vezes teias, caveiras e um Esqueleto |
-| **Encruzilhada** | **Estrela de ametista** no piso, quatro colunas, braseiro, 2 lustres, um **Espírito** e às vezes um **Golem de Geodo**; abre três caminhos |
+| **Encruzilhada** | **Estrela de ametista** no piso, quatro colunas, braseiro, 2 lustres, um **Espírito** e às vezes um **Guardião de Geodo**; abre três caminhos |
 
 As salas agora têm **19×19 blocos e 11 de altura**, com colunas nos cantos e arandelas nas paredes.
 
@@ -43,7 +43,7 @@ As salas agora têm **19×19 blocos e 11 de altura**, com colunas nos cantos e a
 |---|---|---|
 | **Prisão** | Cela central com um **cristal selado**, celas pequenas nas paredes com correntes, ossos e caveiras, baú, atril e barril | 1 a 2 Esqueletos |
 | **Biblioteca** | Paredes de estantes (com estantes entalhadas), estantes centrais com velas, mesas de leitura com bancos, mesa de encantamento, atril e 2 baús | 1 a 2 Sentinelas |
-| **Tesouraria** | Pedestal com o **baú rico**, montes de ouro, potes decorados, trono, estandartes, 4 lustres e 2 baús | 1 Golem e às vezes 1 Esqueleto |
+| **Tesouraria** | Pedestal com o **baú rico**, montes de ouro, potes decorados, trono, estandartes, 4 lustres e 2 baús | 1 Guardião de Geodo e às vezes 1 Esqueleto |
 | **Jardim de Cristal** | Musgo, azaleias, flor de esporos, **laguinho** com borda de geodo, brotos e aglomerados de ametista e cristal gigante no centro | 1 a 2 Aranhas |
 | **Capela** | Fileiras de **bancos**, tapete até o altar, presbitério entalhado com velas e estandartes, **vitrais roxos** e lustres | 1 a 2 Sentinelas |
 | **Cripta** | 4 **sarcófagos** de ametista com velas, nichos com caveiras e ossos, teias, lustre e baú | 2 a 3 Aranhas e 1 Esqueleto |
@@ -70,7 +70,7 @@ Guardam bibliotecas, tesourarias, criptas, encruzilhadas e o caminho principal. 
 
 | Criatura | Vida | Onde fica |
 |---|:-:|---|
-| {{entidade:amethyst_skeleton}} | 26 | Prisões, refeitórios, caminho principal, escadarias e corredores |
+| {{entidade:amethyst_skeleton}} | 24 | Prisões, refeitórios, caminho principal, escadarias e corredores |
 | {{entidade:geode_golem}} | 90 | Tesourarias e encruzilhadas |
 | {{entidade:crystal_spider}} | 20 | Criptas, jardins e laboratórios |
 | {{entidade:phantom_sentinel}} | 22 | Bibliotecas, capelas e laboratórios |

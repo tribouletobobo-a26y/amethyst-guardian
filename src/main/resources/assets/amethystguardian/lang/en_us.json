@@ -160,7 +160,7 @@
   "block.amethystguardian.geode_amethyst": "Geode Block",
   "block.amethystguardian.amethyst_lantern": "Amethyst Lantern",
   "entity.amethystguardian.amethyst_skeleton": "Amethyst Skeleton",
-  "entity.amethystguardian.geode_golem": "Geode Golem",
+  "entity.amethystguardian.geode_golem": "Geode Guardian",
   "entity.amethystguardian.crystal_spider": "Crystal Spider",
   "entity.amethystguardian.phantom_sentinel": "Phantom Sentinel"
 }

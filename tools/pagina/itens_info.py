@@ -285,33 +285,33 @@ São rápidos, mas têm pouca vida. Fique de costas para uma parede para não se
     # criaturas do santuário (1.8.0)
     'amethyst_skeleton': dict(
         nome='Esqueleto de Ametista', cat='Monstro', icone='amethyst_skeleton_icon', img='../img/criatura_amethyst_skeleton.png',
-        desc='Esqueleto com ossos lilás, coroa de cristal e uma **espada de cristal**. Guarda as prisões, refeitórios, escadarias e corredores.',
-        attrs=[('Vida', 26), ('Dano', 6), ('Armadura', 4), ('Morto-vivo', 'Sim (Julgamento funciona)')],
+        desc='Esqueleto arqueiro de ossos lilás, com **coroa de cristais**, olhos roxos acesos e um **arco de cristal**. Atira flechas de ametista de longe.',
+        attrs=[('Vida', 24), ('Dano da flecha', 5), ('Alcance', 'Uns 12 a 16 blocos'), ('Morto-vivo', 'Sim (Julgamento funciona)')],
         corpo='''## Onde aparece
 Em todos os andares do [Santuário do Geodo](santuario.html): nas **prisões** e **refeitórios** (1 a 2), no **caminho principal**, às vezes nos **corredores** e no topo das **escadarias**.
 
 ## Como lidar
-Bate forte, mas é lento para virar. Um escudo segura bem os golpes da espada. Machados e o encantamento **Julgamento** rendem mais.
+Ele puxa o arco antes de atirar: quando ele mirar, saia da frente ou levante o escudo. Chegue perto por trás de colunas e estantes, que cortam a mira dele.
 
 ## O que solta
 0 a 2 ossos, 0 a 2 fragmentos de ametista e, às vezes, um [Fragmento de Ametista](item-amethyst_fragment.html).''',
         ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
     'geode_golem': dict(
-        nome='Golem de Geodo', cat='Monstro', icone='geode_golem_icon', img='../img/criatura_geode_golem.png',
-        desc='Gigante de basalto e calcita com um **geodo aberto no peito** e cristais nas costas. Lento, mas cada soco joga você longe.',
+        nome='Guardião de Geodo', cat='Monstro', icone='geode_golem_icon', img='../img/criatura_geode_golem.png',
+        desc='Fera de pedra com **chifres de calcita**, um **núcleo de ametista** brilhando no peito e cristais nas costas, nos ombros, nos punhos e nos pés. Lenta, mas cada golpe joga você longe.',
         attrs=[('Vida', 90), ('Dano', 11), ('Armadura', 10), ('Empurrão', 'Forte'), ('Resistência a empurrão', 'Total')],
         corpo='''## Onde aparece
 Protege as **tesourarias** e às vezes as **encruzilhadas** do [Santuário do Geodo](santuario.html).
 
 ## Como lidar
-Ele é lento: ataque e recue. Lute longe de buracos e de lava, porque o soco empurra muito. Arcos e magia funcionam bem.
+Ele ergue os dois punhos antes de esmagar o chão: recue nessa hora e ataque logo depois. Lute longe de buracos e de lava, porque o golpe empurra muito. Arcos e magia funcionam bem.
 
 ## O que solta
 2 a 5 fragmentos de ametista, 1 a 3 calcitas, 1 a 2 [Fragmentos de Ametista](item-amethyst_fragment.html) e, às vezes, uma [Barra de Ametista Refinada](item-refined_amethyst_ingot.html).''',
         ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
     'crystal_spider': dict(
         nome='Aranha de Cristal', cat='Monstro', icone='crystal_spider_icon', img='../img/criatura_crystal_spider.png',
-        desc='Aranha escura com cristais crescendo no abdômen. **Rápida**, pula em você e **sobe paredes**.',
+        desc='Aranha de pedra escura com **pernas de cristal** e um aglomerado de cristais nas costas. **Rápida**, pula em você e **sobe paredes**.',
         attrs=[('Vida', 20), ('Dano', 4), ('Velocidade', 'Alta'), ('Sobe paredes', 'Sim'), ('Artrópode', 'Sim (Ruína dos Artrópodes funciona)')],
         corpo='''## Onde aparece
 Nas **criptas** (2 a 3), nos **jardins de cristal** e nos **laboratórios** do [Santuário do Geodo](santuario.html).
@@ -324,7 +324,7 @@ Não fuja em linha reta: ela é mais rápida que você. Fique num canto e golpei
         ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
     'phantom_sentinel': dict(
         nome='Sentinela Fantasma', cat='Monstro', icone='phantom_sentinel_icon', img='../img/criatura_phantom_sentinel.png',
-        desc='Espírito encapuzado que **flutua** com cristais girando à sua volta e dispara **rajadas de ametista** de longe.',
+        desc='Espírito de **capuz e manto**, com olhos acesos, cristais nos ombros e na cabeça e uma barra rasgada que pinga cristais. **Flutua** e dispara **rajadas de ametista** de longe.',
         attrs=[('Vida', 22), ('Dano da rajada', 5), ('Voa', 'Sim (não atravessa paredes)'), ('Distância', 'Fica a uns 6 blocos')],
         corpo='''## Onde aparece
 Nas **bibliotecas** e **capelas** e às vezes nos **laboratórios** do [Santuário do Geodo](santuario.html).

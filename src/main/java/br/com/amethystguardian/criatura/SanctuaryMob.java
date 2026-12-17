@@ -4,6 +4,8 @@ import com.geckolib.animatable.GeoEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.util.GeckoLibUtil;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
@@ -20,13 +22,24 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
 
     private int ultimoGolpe;
 
+    /** false para quem ataca de longe e dispara a animação na hora do tiro (esqueleto, sentinela). */
+    protected boolean animaGolpe() { return true; }
+
+    /** Ao levar dano, toca a animação "hit" (recuo). */
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        boolean ferido = super.hurtServer(level, source, amount);
+        if (ferido && this.isAlive()) this.triggerAnim("attack", "hit");
+        return ferido;
+    }
+
     /** Cada golpe corpo a corpo que acerta toca a animação de ataque; a GeckoLib sincroniza com o cliente. */
     @Override
     public void tick() {
         super.tick();
         if (!this.level().isClientSide()) {
             int golpe = this.getLastHurtMobTimestamp();
-            if (golpe != ultimoGolpe && golpe > 0) this.triggerAnim("attack", "attack");
+            if (golpe != ultimoGolpe && golpe > 0 && animaGolpe()) this.triggerAnim("attack", "attack");
             if (golpe != ultimoGolpe) ultimoGolpe = golpe;
         }
     }

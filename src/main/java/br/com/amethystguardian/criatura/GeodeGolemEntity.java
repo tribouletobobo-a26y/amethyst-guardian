@@ -17,7 +17,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Golem de Geodo: lento e muito forte, de basalto, calcita e cristal; protege as tesourarias e encruzilhadas. */
+/** Guardião de Geodo: fera de pedra com chifres de calcita, núcleo de ametista no peito e cristais nas costas; lento e muito forte. */
 public class GeodeGolemEntity extends SanctuaryMob {
     public GeodeGolemEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level, "geode_golem");
