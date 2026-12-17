@@ -153,8 +153,7 @@ public final class WardenAmethystBlocks {
     public static final Block CHISELED = register("chiseled_amethyst", Block::new, pedra());
     public static final Block GEODE = register("geode_amethyst", Block::new, pedra());
     public static final Block LANTERN = register("amethyst_lantern", net.minecraft.world.level.block.LanternBlock::new,
-            BlockBehaviour.Properties.of().strength(3.5F).sound(SoundType.LANTERN).lightLevel(s -> 15).noOcclusion()
-                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+            BlockBehaviour.Properties.of().strength(3.5F).sound(SoundType.LANTERN).lightLevel(s -> 15).noOcclusion());
 
     // ------------------------------------------------------------------ VFX/SFX contínuos (cliente)
     static void decorParticles(Fx fx, Level level, BlockPos pos, RandomSource r) {
