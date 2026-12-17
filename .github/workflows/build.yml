@@ -96,6 +96,8 @@ jobs:
                   ruins.append('\n'.join(L[i:i + 4]))
           ok = any('Done (' in l for l in L)
           testes = [l for l in L if '[TESTE SANTUARIO] lugar' in l]
+          for l in L:
+              if re.search(r'(?i)place|structure|not loaded|TESTE SANTUARIO', l) and 'STDOUT' not in l: print('::notice title=Comando::' + l[:900])
           for t in testes: print(t)
           sem_arena = [t for t in testes if 'colossos=0' in t]
           if not testes: ruins.append('ERROR: o teste do santuário não rodou')
