@@ -114,13 +114,17 @@ public final class AmethystArmorRenderLayer<M extends EntityModel<AvatarRenderSt
     private static void emit(VertexConsumer buffer, PoseStack.Pose pose, ArmorModels.Face f, int light, float k) {
         float[][] uv = {{f.u0, f.v0}, {f.u1, f.v0}, {f.u1, f.v1}, {f.u0, f.v1}};
         int c = Math.min(255, (int) (255 * k));
-        for (int i = 0; i < 4; i++) {
-            buffer.addVertex(pose, f.v[i * 3] / 16.0F, f.v[i * 3 + 1] / 16.0F, f.v[i * 3 + 2] / 16.0F)
-                    .setColor(c, c, c, 255)
-                    .setUv(uv[i][0], uv[i][1])
-                    .setOverlay(OverlayTexture.NO_OVERLAY)
-                    .setLight(light)
-                    .setNormal(pose, f.nx, f.ny, f.nz);
+        for (int side = 0; side < 2; side++) {                        // dupla face: aparece de qualquer lado
+            float s = side == 0 ? 1.0F : -1.0F;
+            for (int j = 0; j < 4; j++) {
+                int i = side == 0 ? j : 3 - j;
+                buffer.addVertex(pose, f.v[i * 3] / 16.0F, f.v[i * 3 + 1] / 16.0F, f.v[i * 3 + 2] / 16.0F)
+                        .setColor(c, c, c, 255)
+                        .setUv(uv[i][0], uv[i][1])
+                        .setOverlay(OverlayTexture.NO_OVERLAY)
+                        .setLight(light)
+                        .setNormal(pose, f.nx * s, f.ny * s, f.nz * s);
+            }
         }
     }
 }

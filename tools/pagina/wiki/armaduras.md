@@ -5,7 +5,9 @@ ordem: 1
 icone: amethyst_chestplate
 resumo: Os 4 conjuntos de armadura (Ametista, Prismática, Abissal e Regalia), atributos, bônus de conjunto e receitas.
 ---
-O mod tem **4 conjuntos de armadura**, todos com **peças 3D**: chifres, ombreiras, cristais, capas que balançam e asas. Os capacetes deixam o rosto à mostra. Usar o **conjunto completo** dá um bônus contínuo e partículas.
+O mod tem **4 conjuntos de armadura**, todos **modelados em 3D** (desde a 1.8.8) com textura detalhada: coroas, leques de lâminas, ombreiras com cristais, tabardo, capa e manto. Os capacetes deixam o rosto à mostra, os cristais e as gemas brilham no escuro e cada peça solta o seu VFX (faíscas do capacete, brilho dos ombros, lascas de cristal das botas). Usar o **conjunto completo** dá um bônus contínuo e mais partículas.
+
+<img class="shot" src="../img/armaduras_3d.png" alt="As 4 armaduras em 3D: Ametista, Prismática, Abissal e Régia">
 
 | Conjunto | Defesa (elmo/peito/calça/bota) | Resistência | Durabilidade | Bônus com o conjunto completo |
 |---|---|:-:|---|---|

@@ -407,5 +407,6 @@ def previa(m, titulo, saida):
 if __name__ == '__main__':
     for nome in CONJUNTOS:
         m = montar(nome); n = exportar(m, nome)
+        m.exportar('/tmp/armaduras_tmp', os.path.join(RAIZ, 'blockbench/armaduras'))   # projeto do Blockbench (com o manequim)
         previa(m, 'Armadura %s — frente, costas e 3/4' % ('de ' + CONJUNTOS[nome]['nome'] if nome == 'amethyst' else CONJUNTOS[nome]['nome']), os.path.join(RAIZ, 'docs/img/armadura_%s.png' % nome))
         print(nome, n, 'faces')
