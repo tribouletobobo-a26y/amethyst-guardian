@@ -18,15 +18,16 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
         this.nome = nome;
     }
 
-    private boolean balancava;
+    private int ultimoGolpe;
 
-    /** O golpe corpo a corpo (início do "swing") toca a animação de ataque; a GeckoLib sincroniza com o cliente. */
+    /** Cada golpe corpo a corpo que acerta toca a animação de ataque; a GeckoLib sincroniza com o cliente. */
     @Override
     public void tick() {
         super.tick();
         if (!this.level().isClientSide()) {
-            if (this.swinging && !balancava) this.triggerAnim("attack", "attack");
-            balancava = this.swinging;
+            int golpe = this.getLastHurtMobTimestamp();
+            if (golpe != ultimoGolpe && ultimoGolpe != 0) this.triggerAnim("attack", "attack");
+            if (golpe != ultimoGolpe) ultimoGolpe = golpe;
         }
     }
 
