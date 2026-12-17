@@ -75,7 +75,7 @@ Guardam bibliotecas, tesourarias, criptas, encruzilhadas e o caminho principal. 
 | {{entidade:crystal_spider}} | 20 | Criptas, jardins e laboratórios |
 | {{entidade:phantom_sentinel}} | 22 | Bibliotecas, capelas e laboratórios |
 
-Elas nascem com o santuário e **não somem** sozinhas.
+Elas nascem com o santuário e **não somem** sozinhas. Depois de mortas, **outras voltam a nascer** dentro das salas, corredores e escadas (desde a 1.8.7), mesmo com as salas iluminadas e só perto de um jogador. Essas que renascem somem quando você vai para longe, e dentro do santuário não nascem os monstros comuns do jogo. O Colosso não renasce: use o Selo do Geodo no altar.
 
 ## Saque
 
