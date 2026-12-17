@@ -1,25 +1,69 @@
-# Compila o mod a cada push e pull request e guarda o .jar como artefato da execução.
+# Compila o oBobo_kk.
+# - Roda sozinho a cada envio para a branch main.
+# - Botão "Run workflow" (aba Actions) para rodar quando quiser; marque "Publicar versão" para criar
+#   uma versão em Releases com o .jar e o texto daquela versão do CHANGELOG.md.
 name: Build
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar versão em Releases com o .jar (usa mod_version do gradle.properties)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 25
+
       - uses: gradle/actions/setup-gradle@v4
+
       - name: Compilar
         run: |
           chmod +x ./gradlew
-          ./gradlew build
+          ./gradlew build --stacktrace
+
+      - name: Separar o .jar do mod
+        id: jar
+        run: |
+          VERSION=$(grep '^mod_version=' gradle.properties | cut -d= -f2 | tr -d '\r')
+          mkdir -p dist
+          find build/libs -name '*.jar' ! -name '*-sources.jar' -exec cp {} dist/ \;
+          ls -la dist
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: oBobo_kk-jar
-          path: build/libs/*.jar
+          name: oBobo_kk-${{ steps.jar.outputs.version }}
+          path: dist/*.jar
+
+      - name: Texto da versão (CHANGELOG.md)
+        if: github.event_name == 'workflow_dispatch' && inputs.publicar
+        run: |
+          V="${{ steps.jar.outputs.version }}"
+          awk -v v="## [$V]" 'index($0, v) == 1 {p=1; next} /^## / && p {exit} p' CHANGELOG.md > notas.md
+          printf '\n---\n**Requisitos:** Minecraft 26.3 · Fabric Loader 0.20.1+ · Fabric API · GeckoLib 5.5.7+ · Java 25\n' >> notas.md
+          cat notas.md
+
+      - name: Publicar versão
+        if: github.event_name == 'workflow_dispatch' && inputs.publicar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.jar.outputs.version }}
+          name: oBobo_kk ${{ steps.jar.outputs.version }}
+          body_path: notas.md
+          prerelease: ${{ contains(steps.jar.outputs.version, 'alpha') || contains(steps.jar.outputs.version, 'beta') }}
+          files: dist/*.jar
