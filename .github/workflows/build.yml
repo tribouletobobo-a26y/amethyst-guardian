@@ -79,7 +79,7 @@ jobs:
       - name: Testar o mundo (servidor de teste)
         run: |
           mkdir -p run && echo "eula=true" > run/eula.txt
-          printf 'level-seed=740192381\nonline-mode=false\nspawn-protection=0\n' > run/server.properties
+          printf 'level-seed=740192381\nonline-mode=false\nspawn-protection=0\nmax-tick-time=-1\n' > run/server.properties
           (AG_TESTE_SANTUARIO=1 ./gradlew runServer --no-daemon > server.log 2>&1 &)
           for i in $(seq 1 180); do
             sleep 5
