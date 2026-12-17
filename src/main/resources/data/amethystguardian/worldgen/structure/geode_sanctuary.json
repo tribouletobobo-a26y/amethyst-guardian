@@ -5,7 +5,7 @@
   "spawn_overrides": {},
   "terrain_adaptation": "bury",
   "start_pool": "amethystguardian:geode_sanctuary/start",
-  "size": 12,
+  "size": 16,
   "start_height": {
     "type": "minecraft:uniform",
     "min_inclusive": {

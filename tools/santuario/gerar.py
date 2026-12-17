@@ -215,10 +215,12 @@ def coluna(p, x, z, h, base=ENTALHADA):
     for y in range(2, 1 + h): p.set(x, y, z, POLIDA if y % 3 else ENTALHADA)
 
 # ======================================================================= VESTÍBULO (peça inicial)
-CAMINHO_PASSOS = 4          # quantos trechos do caminho principal até a arena
+CAMINHO_PASSOS = 3          # quantos trechos do caminho principal até a arena
 # caminho principal com 3 andares: A (vestíbulo, trechos 1-2) -> escadaria -> B (trecho 3) -> escadaria -> C (trecho 4 e arena)
-ANDAR_DO_CAMINHO = {1: 'a', 2: 'a', 3: 'b', 4: 'c'}
-PROXIMO = {1: 'caminho_2', 2: 'escadaria_1', 3: 'escadaria_2', 4: 'arena'}
+# (1.8.4) o jogo só aceita peças até 116 blocos do centro: o caminho desce por ESCADAS EM CARACOL, que dobram 90° e ocupam
+# só 7x7 blocos, então o caminho se dobra em vez de seguir reto e a arena sempre cabe.
+ANDAR_DO_CAMINHO = {1: 'a', 2: 'b', 3: 'c'}
+PROXIMO = {1: 'escadaria_1', 2: 'escadaria_2', 3: 'arena'}
 DESNIVEL = 14               # diferença de altura entre andares
 
 def vestibulo():
@@ -572,7 +574,7 @@ def escada_reta(nome, de_cima, para, prio=0, seed=7):
     return p.save()
 
 ANEL = [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (4, 5), (3, 5), (2, 5), (1, 5), (1, 4), (1, 3), (1, 2)]
-def escada_caracol(nome, de_cima, para, seed=9):
+def escada_caracol(nome, de_cima, para, seed=9, prio=0):
     """escada em caracol num poço de 7 x 21 x 7: uma volta em torno de um pilar de ametista, de y=0 até y=14"""
     H = DESNIVEL + 7; p = Piece(nome, 7, H, 7, seed); w = walls(p.rng)
     for x in range(7):
@@ -597,7 +599,7 @@ def escada_caracol(nome, de_cima, para, seed=9):
     baixo = dict(x=1, z=0, facing='north', y0=1); topo = dict(x=0, z=2, facing='west', y0=DESNIVEL + 1)
     entrada, saida = (topo, baixo) if de_cima else (baixo, topo)
     p.door(entrada['x'], entrada['z'], entrada['facing'], w=1, entry=True, y0=entrada['y0'])
-    p.door(saida['x'], saida['z'], saida['facing'], w=1, pool=para, y0=saida['y0'])
+    p.door(saida['x'], saida['z'], saida['facing'], w=1, pool=para, y0=saida['y0'], prio=prio)
     return p.save()
 
 # ======================================================================= montagem das peças de todos os andares
@@ -615,7 +617,7 @@ ANDAR = 'c'; PIECES.append(arena())
 for ANDAR in 'abc':
     PIECES.append(corridor())
     for n, _ in SALAS[ANDAR]: PIECES.append(FUNCOES[n]())
-PIECES += [escada_reta('stairs_main_1', True, 'caminho_3', prio=10, seed=201), escada_reta('stairs_main_2', True, 'caminho_4', prio=10, seed=202)]
+PIECES += [escada_caracol('stairs_main_1', True, 'caminho_2', prio=10, seed=201), escada_caracol('stairs_main_2', True, 'caminho_3', prio=10, seed=202)]
 DESCE = {'a': 'b', 'b': 'c'}; SOBE = {'b': 'a', 'c': 'b'}
 for de, para in DESCE.items():
     PIECES += [escada_reta('stairs_down_%s%s' % (de, para), True, 'corridors_' + para, seed=210 + ord(de)),
@@ -651,7 +653,7 @@ for velho in ('corridors', 'rooms'):
 # max_distance_from_center: 116 + 12 do 'bury' = 128, o máximo que o jogo aceita
 wj('worldgen/structure/geode_sanctuary.json', {
     'type': 'minecraft:jigsaw', 'biomes': '#' + NS + ':has_geode_sanctuary', 'step': 'underground_structures',
-    'spawn_overrides': {}, 'terrain_adaptation': 'bury', 'start_pool': POOL + 'start', 'size': 12,
+    'spawn_overrides': {}, 'terrain_adaptation': 'bury', 'start_pool': POOL + 'start', 'size': 16,
     'start_height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': -12}, 'max_inclusive': {'absolute': 4}},
     'max_distance_from_center': 116, 'use_expansion_hack': False})
 wj('worldgen/structure_set/geode_sanctuary.json', {

@@ -28,9 +28,13 @@ def rsize(size, r): return (size[2], size[1], size[0]) if r % 2 else size
 def assemble(seed, depth_max=_ST['size']):
     rng = random.Random(seed)
     placed = []; boxes = []; queue = []
+    MAXD = _ST['max_distance_from_center']; centro = []
     def place(name, r, origin, depth):
         t, jig = PIECES[name]; sz = rsize(tuple(t['size']), r)
         box = (origin[0], origin[1], origin[2], origin[0] + sz[0] - 1, origin[1] + sz[1] - 1, origin[2] + sz[2] - 1)
+        if not centro: centro.append((origin[0] + sz[0] // 2, origin[2] + sz[2] // 2))
+        cx, cz = centro[0]                                   # o jogo recusa peças fora de centro ± max_distance_from_center
+        if box[0] < cx - MAXD or box[3] > cx + MAXD or box[2] < cz - MAXD or box[5] > cz + MAXD: return False
         for b in boxes:
             if not (box[3] < b[0] or box[0] > b[3] or box[5] < b[2] or box[2] > b[5] or box[4] < b[1] or box[1] > b[4]): return False
         boxes.append(box); placed.append((name, r, origin))

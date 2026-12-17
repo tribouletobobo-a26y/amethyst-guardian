@@ -12,12 +12,12 @@ O **Santuário do Geodo** é uma estrutura **subterrânea** gerada com o mundo, 
 ## Onde aparece
 - **Profundidade:** o santuário tem **3 andares**. O de cima fica entre **y −12 e 4**, o do meio **14 blocos abaixo** e o de baixo mais 14 abaixo (até uns y −40).
 - **Frequência:** um santuário a cada **~44 chunks**, ou uns 700 blocos, em qualquer bioma da superfície.
-- **Montagem:** o jogo monta cada um peça por peça, então **nenhum é igual**. É um **labirinto grande** como uma fortaleza: de **15 a 38 salas** (média de 25), com uns 140 trechos entre salas, corredores, encruzilhadas e escadarias.
+- **Montagem:** o jogo monta cada um peça por peça, então **nenhum é igual**. É um **labirinto grande** como uma fortaleza: de **18 a 48 salas** (média de 32), com uns 180 trechos entre salas, corredores, encruzilhadas e escadas, sempre nos 3 andares.
 - **Andares:** os corredores de cada andar levam a **escadarias retas** e **escadas em caracol** que sobem ou descem para os outros andares. Cada andar tem as suas salas:
   - **Andar de cima:** biblioteca, capela, refeitório e jardim.
   - **Andar do meio:** prisão, laboratório, tesouraria, biblioteca e refeitório.
   - **Andar de baixo:** cripta, prisão, tesouraria, jardim, capela e a **arena do Colosso**.
-- **A arena fica no fundo:** tudo começa num **vestíbulo** no andar de cima. O **caminho principal** atravessa o andar de cima, desce uma **grande escadaria**, cruza o andar do meio, desce outra escadaria e chega à arena, no andar de baixo. Cada trecho abre um desvio para o labirinto.
+- **A arena fica no fundo:** tudo começa num **vestíbulo** no andar de cima. O **caminho principal** atravessa o andar de cima, desce uma **escada em caracol**, cruza o andar do meio, desce outra escada em caracol e chega à arena, no andar de baixo. As escadas fazem o caminho dobrar, para o santuário caber no limite de tamanho do jogo. Cada trecho abre um desvio para o labirinto.
 - **Mundos antigos:** ele só aparece em **chunks novos**. Num mundo já existente, explore áreas que você ainda não visitou.
 
 **Para achar rápido:**
@@ -30,8 +30,8 @@ O **Santuário do Geodo** é uma estrutura **subterrânea** gerada com o mundo, 
 | Sala | O que tem |
 |---|---|
 | **Vestíbulo** (início, andar de cima) | Piso em xadrez, 4 colunas entalhadas, **fonte de geodo** com lustre, baú, barril, estandartes e arandelas; dá no caminho principal e em três corredores |
-| **Caminho principal** | 4 trechos longos com **passadeira roxa**, colunas, arandelas, lustres e cristais, um **Esqueleto** de guarda e às vezes um Espírito; cada um tem um desvio para o labirinto |
-| **Grande escadaria** | 2 escadarias largas que levam o caminho principal de um andar para o de baixo |
+| **Caminho principal** | 3 trechos longos (um em cada andar) com **passadeira roxa**, colunas, arandelas, lustres e cristais, um **Esqueleto** de guarda e às vezes um Espírito; cada um tem um desvio para o labirinto |
+| **Escadas do caminho** | 2 escadas em caracol que levam o caminho principal de um andar para o de baixo |
 | **Escadarias e escadas em caracol** | Ligam os corredores de um andar ao andar de cima ou de baixo; as em caracol giram em volta de um pilar de ametista |
 | **Arena** (andar de baixo, 25×14×25) | Cúpula de ladrilhos de ardósia, anel de calcita, pilares com braseiros, cristais gigantes, **lustres de corrente longa**, tapete até o **Altar de Ametista**, o **Colosso adormecido** e estandartes |
 | **Corredor** | Piso polido, cristais nas paredes, lustre no meio; às vezes teias, caveiras e um Esqueleto |
