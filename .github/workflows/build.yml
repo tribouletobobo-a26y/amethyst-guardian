@@ -3,6 +3,8 @@
 # - Botão "Run workflow" (aba Actions) para rodar quando quiser; marque "Publicar versão" para criar
 #   uma versão em Releases com o .jar e o texto daquela versão do CHANGELOG.md.
 # - Enviar uma tag "v<versão>" (ex.: v1.7.0-alpha) também compila e publica a versão automaticamente.
+# - Envio para a main: se ainda não existe a versão v<mod_version> em Releases, ela é publicada sozinha.
+#   Ou seja: subiu o mod_version no gradle.properties → sai um .jar novo em Releases e no site.
 name: Build
 
 on:
@@ -52,8 +54,21 @@ jobs:
           name: oBobo_kk-${{ steps.jar.outputs.version }}
           path: dist/*.jar
 
+      - name: Precisa publicar?
+        id: pub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.jar.outputs.version }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.publicar }}" = "true" ]; then P=true
+          elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then P=true
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ] && ! gh release view "v$V" --repo "${{ github.repository }}" >/dev/null 2>&1; then P=true
+          else P=false; fi
+          echo "Publicar v$V: $P"
+          echo "go=$P" >> "$GITHUB_OUTPUT"
+
       - name: Texto da versão (CHANGELOG.md)
-        if: (github.event_name == 'workflow_dispatch' && inputs.publicar) || startsWith(github.ref, 'refs/tags/v')
+        if: steps.pub.outputs.go == 'true'
         run: |
           V="${{ steps.jar.outputs.version }}"
           awk -v v="## [$V]" 'index($0, v) == 1 {p=1; next} /^## / && p {exit} p' CHANGELOG.md > notas.md
@@ -61,7 +76,7 @@ jobs:
           cat notas.md
 
       - name: Publicar versão
-        if: (github.event_name == 'workflow_dispatch' && inputs.publicar) || startsWith(github.ref, 'refs/tags/v')
+        if: steps.pub.outputs.go == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.jar.outputs.version) }}
@@ -69,3 +84,4 @@ jobs:
           body_path: notas.md
           prerelease: ${{ contains(steps.jar.outputs.version, 'alpha') || contains(steps.jar.outputs.version, 'beta') }}
           files: dist/*.jar
+          target_commitish: ${{ github.sha }}
