@@ -32,24 +32,24 @@ public final class ToolActions {
             BlockPos pos = hit.getBlockPos();
             BlockState atual = level.getBlockState(pos);
             BlockState novo = null; SoundEvent som = null;
-            if (machado) { novo = descascado(atual); som = SoundEvents.AXE_STRIP; }
+            if (machado) { novo = descascado(atual); som = SoundEvents.AXE_STRIP.value(); }
             else if (pa) {
                 if (hit.getDirection() != Direction.DOWN && level.getBlockState(pos.above()).isAir() && (atual.is(Blocks.GRASS_BLOCK) || atual.is(Blocks.DIRT)
                         || atual.is(Blocks.COARSE_DIRT) || atual.is(Blocks.PODZOL) || atual.is(Blocks.MYCELIUM) || atual.is(Blocks.ROOTED_DIRT))) {
-                    novo = Blocks.DIRT_PATH.defaultBlockState(); som = SoundEvents.SHOVEL_FLATTEN;
+                    novo = Blocks.DIRT_PATH.defaultBlockState(); som = SoundEvents.SHOVEL_FLATTEN.value();
                 }
             } else {
                 if (hit.getDirection() != Direction.DOWN && level.getBlockState(pos.above()).isAir()) {
                     if (atual.is(Blocks.GRASS_BLOCK) || atual.is(Blocks.DIRT) || atual.is(Blocks.DIRT_PATH)) novo = Blocks.FARMLAND.defaultBlockState();
                     else if (atual.is(Blocks.COARSE_DIRT) || atual.is(Blocks.ROOTED_DIRT)) novo = Blocks.DIRT.defaultBlockState();
-                    som = SoundEvents.HOE_TILL;
+                    som = SoundEvents.HOE_TILL.value();
                 }
             }
             if (novo == null) return InteractionResult.PASS;
             level.playSound(player, pos, som, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!level.isClientSide()) {
                 level.setBlock(pos, novo, Block.UPDATE_ALL_IMMEDIATE);
-                stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+                stack.hurtAndBreak(1, player, hand == net.minecraft.world.InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND);
             }
             return InteractionResult.SUCCESS;
         });
