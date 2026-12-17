@@ -14,7 +14,8 @@ S = 22
 
 MOD_TEX = {'amethyst_bricks': 'amethyst_bricks', 'amethyst_brick_stairs': 'amethyst_bricks', 'amethyst_brick_slab': 'amethyst_bricks',
            'polished_amethyst': 'polished_amethyst', 'chiseled_amethyst': 'chiseled_amethyst', 'geode_amethyst': 'geode_amethyst',
-           'amethyst_pillar': 'amethyst_crystal_block', 'amethyst_altar': 'amethyst_panel', 'amethyst_throne': 'amethyst_cushion'}
+           'amethyst_pillar': 'amethyst_crystal_block', 'amethyst_tiles': 'amethyst_tiles', 'cracked_amethyst_bricks': 'cracked_amethyst_bricks',
+           'polished_amethyst_pillar': 'polished_amethyst_pillar', 'crystal_lamp': 'crystal_lamp', 'amethyst_bookshelf': 'amethyst_bookshelf', 'amethyst_altar': 'amethyst_panel', 'amethyst_throne': 'amethyst_cushion'}
 EXTRA = {'deepslate_tiles': (62, 62, 70), 'cracked_deepslate_tiles': (52, 52, 58), 'polished_deepslate': (84, 84, 92),
          'tuff': (100, 100, 92), 'stone_bricks': (110, 110, 110)}
 _cache = {}
@@ -51,6 +52,7 @@ def forma(nome, props):
     if 'amethyst_cluster' in nome or 'bud' in nome: return (.25, 0, .25, .75, .7, .75)
     if nome in ('azalea', 'flowering_azalea', 'brewing_stand', 'spore_blossom', 'cobweb'): return (.15, 0, .15, .85, .85, .85)
     if nome == 'iron_bars': return (.4, 0, .4, .6, 1, .6)
+    if nome.endswith('_wall'): return (.25, 0, .25, .75, 1, .75)
     if nome == 'water': return (0, 0, 0, 1, .88, 1)
     return (0, 0, 0, 1, 1, 1)
 
@@ -70,7 +72,7 @@ def face(img, tex, o, a, b, luz):
 
 def render(n, titulo):
     t = read(os.path.join(EST, n + '.nbt')); sx, sy, sz = t['size']; pal = t['palette']
-    cut = min(sy - 1, 7 if n.startswith('room') else 22 if n.startswith(('stairs', 'spiral')) else 6)
+    cut = min(sy - 1, 10 if n.startswith('room') else 22 if n.startswith(('stairs', 'spiral')) else sy - 1)
     W = int((sx + sz) * S * 0.87) + 60; H = int((sx + sz) * S * 0.5 + cut * S) + 90
     im = Image.new('RGBA', (W, H), (24, 24, 32, 255))
     def P(x, y, z): return (W / 2 + (x - z) * S * 0.87, 70 + (x + z) * S * 0.5 - y * S + cut * S)
@@ -80,6 +82,7 @@ def render(n, titulo):
         x, y, z = b['pos']; st = pal[b['state']]; nome = st['Name'].split(':')[1]; props = st.get('Properties', {})
         if nome in ('air', 'jigsaw', 'structure_void') or y >= cut: continue
         if y > 0 and (x == sx - 1 or z == sz - 1): continue
+        if y >= sy - 2 and (x >= sx - 2 or z >= sz - 2): continue
         tex = textura(nome); caixas = forma(nome, props)
         for (a0, b0, c0, a1, b1, c1) in (caixas if isinstance(caixas, list) else [caixas]):
             X0, Y0, Z0, X1, Y1, Z1 = x + a0, y + b0, z + c0, x + a1, y + b1, z + c1
@@ -100,15 +103,15 @@ def render(n, titulo):
 
 SALAS = [('room_archive_a', 'Biblioteca'), ('room_chapel_a', 'Capela'), ('room_dining_a', 'Refeitório'),
          ('room_cage_b', 'Prisão'), ('room_alchemy_b', 'Laboratório'), ('room_treasury_b', 'Tesouraria'),
-         ('room_crypt_c', 'Cripta'), ('room_garden_a', 'Jardim de Cristal'), ('spiral_down_ab', 'Escada em caracol'),
-         ('stairs_main_1', 'Grande escadaria'), ('vestibule', 'Vestíbulo'), ('junction_a', 'Encruzilhada')]
+         ('room_crypt_c', 'Cripta'), ('room_garden_a', 'Jardim de Cristal'), ('vestibule', 'Vestíbulo'),
+         ('corridor_a', 'Corredor'), ('path_1', 'Caminho principal'), ('junction_a', 'Encruzilhada')]
 
 if __name__ == '__main__':
     ims = [render(n, t) for n, t in SALAS]
     col = 3; cw = max(i.width for i in ims); linhas = [ims[k:k + col] for k in range(0, len(ims), col)]
     H = sum(max(i.height for i in l) for l in linhas) + 70
     sheet = Image.new('RGBA', (cw * col, H), (24, 24, 32, 255)); dr = ImageDraw.Draw(sheet)
-    dr.text((20, 18), 'Santuário do Geodo 1.8.0 — salas maiores, escadas e criaturas (paredes da frente cortadas)', fill=(255, 255, 255), font=ImageFont.truetype(FONTE, 30))
+    dr.text((20, 18), 'Santuário do Geodo 1.8.5 — decoração nova das salas e corredores (paredes da frente cortadas)', fill=(255, 255, 255), font=ImageFont.truetype(FONTE, 30))
     y = 70
     for l in linhas:
         for k, i in enumerate(l): sheet.paste(i, (k * cw + (cw - i.width) // 2, y))

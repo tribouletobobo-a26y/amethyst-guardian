@@ -162,5 +162,11 @@
   "entity.amethystguardian.amethyst_skeleton": "Esqueleto de Ametista",
   "entity.amethystguardian.geode_golem": "Guardião de Geodo",
   "entity.amethystguardian.crystal_spider": "Aranha de Cristal",
-  "entity.amethystguardian.phantom_sentinel": "Sentinela Fantasma"
+  "entity.amethystguardian.phantom_sentinel": "Sentinela Fantasma",
+  "block.amethystguardian.amethyst_tiles": "Ladrilhos de Ametista",
+  "block.amethystguardian.cracked_amethyst_bricks": "Tijolos de Ametista Rachados",
+  "block.amethystguardian.amethyst_brick_wall": "Muro de Tijolos de Ametista",
+  "block.amethystguardian.polished_amethyst_pillar": "Pilar de Ametista Polida",
+  "block.amethystguardian.crystal_lamp": "Lâmpada de Cristal",
+  "block.amethystguardian.amethyst_bookshelf": "Estante de Ametista"
 }

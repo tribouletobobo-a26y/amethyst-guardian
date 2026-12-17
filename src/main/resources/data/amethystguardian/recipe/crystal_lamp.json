@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " A ",
+    "APA",
+    " A "
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "P": "amethystguardian:polished_amethyst"
+  },
+  "result": {
+    "id": "amethystguardian:crystal_lamp",
+    "count": 2
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P",
+    "P"
+  ],
+  "key": {
+    "P": "amethystguardian:polished_amethyst"
+  },
+  "result": {
+    "id": "amethystguardian:polished_amethyst_pillar",
+    "count": 2
+  }
+}

@@ -34,10 +34,10 @@ O **Santuário do Geodo** é uma estrutura **subterrânea** gerada com o mundo, 
 | **Escadas do caminho** | 2 escadas em caracol que levam o caminho principal de um andar para o de baixo |
 | **Escadarias e escadas em caracol** | Ligam os corredores de um andar ao andar de cima ou de baixo; as em caracol giram em volta de um pilar de ametista |
 | **Arena** (andar de baixo, 25×14×25) | Cúpula de ladrilhos de ardósia, anel de calcita, pilares com braseiros, cristais gigantes, **lustres de corrente longa**, tapete até o **Altar de Ametista**, o **Colosso adormecido** e estandartes |
-| **Corredor** | Piso polido, cristais nas paredes, lustre no meio; às vezes teias, caveiras e um Esqueleto |
+| **Corredor** | **Arcos** a cada 4 blocos, piso de ladrilhos com passadeira roxa, lâmpadas de cristal nas paredes, um **nicho** com pote ou caveira e às vezes lanterna, teias, cristais e um Esqueleto |
 | **Encruzilhada** | **Estrela de ametista** no piso, quatro colunas, braseiro, 2 lustres, um **Espírito** e às vezes um **Guardião de Geodo**; abre três caminhos |
 
-As salas agora têm **19×19 blocos e 11 de altura**, com colunas nos cantos e arandelas nas paredes.
+As salas têm **19×19 blocos e 11 de altura**. Desde a 1.8.5 todas têm acabamento de templo: rodapé de tijolos de ametista (alguns rachados), **lâmpadas de cristal** embutidas nas paredes, colunas de pilar polido nos cantos, sanca junto ao teto, **vigas no teto** com uma lâmpada no centro, batentes de pilar nas portas e piso de ladrilhos nas bordas.
 
 | Sala | O que tem | Criaturas |
 |---|---|---|

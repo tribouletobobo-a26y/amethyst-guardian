@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "BBB",
+    "PPP"
+  ],
+  "key": {
+    "P": "amethystguardian:polished_amethyst",
+    "B": "minecraft:book"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_bookshelf",
+    "count": 1
+  }
+}

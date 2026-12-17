@@ -154,6 +154,15 @@ public final class WardenAmethystBlocks {
     public static final Block GEODE = register("geode_amethyst", Block::new, pedra());
     public static final Block LANTERN = register("amethyst_lantern", net.minecraft.world.level.block.LanternBlock::new,
             BlockBehaviour.Properties.of().strength(3.5F).sound(SoundType.LANTERN).lightLevel(s -> 15).noOcclusion());
+    // 1.8.5: mais blocos para a decoração das salas e corredores
+    public static final Block TILES = register("amethyst_tiles", Block::new, pedra());
+    public static final Block CRACKED_BRICKS = register("cracked_amethyst_bricks", Block::new, pedra());
+    public static final Block BRICK_WALL = register("amethyst_brick_wall", net.minecraft.world.level.block.WallBlock::new, pedra().forceSolidOn());
+    public static final Block POLISHED_PILLAR = register("polished_amethyst_pillar", net.minecraft.world.level.block.RotatedPillarBlock::new, pedra());
+    public static final Block CRYSTAL_LAMP = register("crystal_lamp", Block::new,
+            BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.AMETHYST).lightLevel(s -> 15));
+    public static final Block BOOKSHELF = register("amethyst_bookshelf", Block::new,
+            BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.AMETHYST));
 
     // ------------------------------------------------------------------ VFX/SFX contínuos (cliente)
     static void decorParticles(Fx fx, Level level, BlockPos pos, RandomSource r) {

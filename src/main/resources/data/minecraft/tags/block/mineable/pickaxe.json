@@ -12,6 +12,12 @@
     "amethystguardian:polished_amethyst",
     "amethystguardian:chiseled_amethyst",
     "amethystguardian:geode_amethyst",
-    "amethystguardian:amethyst_lantern"
+    "amethystguardian:amethyst_lantern",
+    "amethystguardian:amethyst_tiles",
+    "amethystguardian:cracked_amethyst_bricks",
+    "amethystguardian:amethyst_brick_wall",
+    "amethystguardian:polished_amethyst_pillar",
+    "amethystguardian:crystal_lamp",
+    "amethystguardian:amethyst_bookshelf"
   ]
 }

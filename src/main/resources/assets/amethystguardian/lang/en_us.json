@@ -162,5 +162,11 @@
   "entity.amethystguardian.amethyst_skeleton": "Amethyst Skeleton",
   "entity.amethystguardian.geode_golem": "Geode Guardian",
   "entity.amethystguardian.crystal_spider": "Crystal Spider",
-  "entity.amethystguardian.phantom_sentinel": "Phantom Sentinel"
+  "entity.amethystguardian.phantom_sentinel": "Phantom Sentinel",
+  "block.amethystguardian.amethyst_tiles": "Amethyst Tiles",
+  "block.amethystguardian.cracked_amethyst_bricks": "Cracked Amethyst Bricks",
+  "block.amethystguardian.amethyst_brick_wall": "Amethyst Brick Wall",
+  "block.amethystguardian.polished_amethyst_pillar": "Polished Amethyst Pillar",
+  "block.amethystguardian.crystal_lamp": "Crystal Lamp",
+  "block.amethystguardian.amethyst_bookshelf": "Amethyst Bookshelf"
 }

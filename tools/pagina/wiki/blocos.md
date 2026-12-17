@@ -30,3 +30,18 @@ São os blocos usados na decoração dos santuários. Todos pedem **picareta** e
 | {{icone:amethyst_lantern}} **Lanterna de Ametista** | 8 pepitas de ferro em volta de 1 fragmento de ametista. Luz 15, pode ficar pendurada |
 
 <div class="recipes" markdown="0">{{receita:amethyst_bricks}}{{receita:amethyst_brick_stairs}}{{receita:amethyst_brick_slab}}{{receita:polished_amethyst}}{{receita:chiseled_amethyst}}{{receita:geode_amethyst}}{{receita:amethyst_lantern}}</div>
+
+## Blocos de decoração (1.8.5)
+
+<img class="shot" src="../img/blocos_1_8_5.png" alt="Os blocos de decoração da 1.8.5">
+
+| Bloco | Como fazer |
+|---|---|
+| {{icone:amethyst_tiles}} **Ladrilhos de Ametista** | 4 Ametistas Polidas em quadrado → 4 ladrilhos |
+| {{icone:cracked_amethyst_bricks}} **Tijolos de Ametista Rachados** | Tijolos de Ametista na fornalha |
+| {{icone:amethyst_brick_wall}} **Muro de Tijolos de Ametista** | 6 tijolos (2 fileiras de 3) → 6 muros |
+| {{icone:polished_amethyst_pillar}} **Pilar de Ametista Polida** | 2 Ametistas Polidas uma sobre a outra → 2 pilares |
+| {{icone:crystal_lamp}} **Lâmpada de Cristal** | Ametista Polida no meio com 4 fragmentos de ametista em cruz → 2 lâmpadas. Luz 15 |
+| {{icone:amethyst_bookshelf}} **Estante de Ametista** | 3 livros entre 6 Ametistas Polidas |
+
+<div class="recipes" markdown="0">{{receita:amethyst_tiles}}{{receita:cracked_amethyst_bricks}}{{receita:amethyst_brick_wall}}{{receita:polished_amethyst_pillar}}{{receita:crystal_lamp}}{{receita:amethyst_bookshelf}}</div>

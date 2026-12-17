@@ -151,6 +151,7 @@ def arena():
     p.door(c, 0, 'north', pool='corridors'); p.door(c, 24, 'south', entry=True)
     p.door(0, c, 'west', pool='corridors'); p.door(24, c, 'east', pool='corridors')
     for (x, z) in ((c - 2, 0), (c + 2, 0), (c - 2, 24), (c + 2, 24)): p.set(x, 4, z, 'minecraft:chiseled_deepslate')
+    arquitetura(p, lampadas=6, pilastras=0, sanca=False, teto=False)
     return p.save()
 
 # ======================================================================= DECORAÇÃO (blocos e enfeites reaproveitados pelas salas)
@@ -159,6 +160,69 @@ def arena():
 TIJOLO = NS + ':amethyst_bricks'; POLIDA = NS + ':polished_amethyst'; ENTALHADA = NS + ':chiseled_amethyst'; GEODO = NS + ':geode_amethyst'
 ESC = NS + ':amethyst_brick_stairs'; LAJE = NS + ':amethyst_brick_slab'; LANT = NS + ':amethyst_lantern'
 WL = {'waterlogged': 'false'}
+
+LADRILHO = NS + ':amethyst_tiles'; RACHADO = NS + ':cracked_amethyst_bricks'; MURO = NS + ':amethyst_brick_wall'
+PILAR_P = NS + ':polished_amethyst_pillar'; LAMPADA = NS + ':crystal_lamp'; ESTANTE = NS + ':amethyst_bookshelf'
+PEDRA_PAREDE = {'minecraft:deepslate_tiles', 'minecraft:cracked_deepslate_tiles', 'minecraft:deepslate_bricks', 'minecraft:polished_deepslate'}
+
+def pilar(p, x, y, z, eixo='y'): p.set(x, y, z, PILAR_P, {'axis': eixo})
+
+def arquitetura(p, lampadas=5, pilastras=4, sanca=True, rodape=2, teto=True):
+    """acabamento de qualquer peça (1.8.5): rodapé de tijolos (alguns rachados), faixa entalhada, lâmpadas de cristal
+    embutidas na parede, pilastras de ametista polida, sanca (escadas de cabeça para baixo junto ao teto), batentes nas
+    portas e vigas no teto. Só troca pedra de parede e só ocupa espaço vazio — não estraga a decoração de cada sala."""
+    sx, sy, sz = p.size; top = sy - 2
+    def parede(x, z): return x in (0, sx - 1) or z in (0, sz - 1)
+    def dentro(x, z):                                       # célula de dentro encostada na parede (x,z) + direção da parede
+        if z == 0: return x, 1, 'north'
+        if z == sz - 1: return x, sz - 2, 'south'
+        if x == 0: return 1, z, 'west'
+        return sx - 2, z, 'east'
+    paredes = [(x, z) for x in range(sx) for z in range(sz) if parede(x, z) and not ((x in (0, sx - 1)) and (z in (0, sz - 1)))]
+    # 1) revestimento
+    for (x, z) in paredes:
+        for y in range(1, sy - 1):
+            if p.get(x, y, z) not in PEDRA_PAREDE: continue
+            if y <= rodape: p.set(x, y, z, RACHADO if p.rng.random() < 0.15 else TIJOLO)
+            elif y == rodape + 1: p.set(x, y, z, POLIDA)
+            elif y == top and sy >= 8: p.set(x, y, z, TIJOLO)
+    # 2) portas: batente de pilares e verga entalhada
+    for (x, z) in paredes:
+        if p.get(x, 1, z) not in ('minecraft:air', 'minecraft:jigsaw'): continue
+        h = 1
+        while h < sy - 1 and p.get(x, h + 1, z) == 'minecraft:air': h += 1
+        if p.get(x, h + 1, z) in PEDRA_PAREDE | {TIJOLO, POLIDA}: p.set(x, h + 1, z, ENTALHADA)
+        for (dx, dz) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, nz = x + dx, z + dz
+            if parede(nx, nz) and p.get(nx, 1, nz) not in ('minecraft:air', 'minecraft:jigsaw'):
+                for y in range(1, h + 1):
+                    if p.get(nx, y, nz) in PEDRA_PAREDE | {TIJOLO, POLIDA, RACHADO}: pilar(p, nx, y, nz)
+                p.set(nx, h + 1, nz, ENTALHADA)
+    # 3) lâmpadas de cristal embutidas e pilastras (só em parede inteira, com espaço livre na frente)
+    for (x, z) in paredes:
+        ix, iz, f = dentro(x, z); k = x if z in (0, sz - 1) else z
+        inteira = all(p.get(x, y, z) not in ('minecraft:air', 'minecraft:jigsaw') for y in range(1, 4))
+        if not inteira: continue
+        if lampadas and k % lampadas == lampadas // 2 and p.get(ix, 4, iz) == 'minecraft:air' and sy >= 7: p.set(x, 4, z, LAMPADA)
+        if pilastras and k % pilastras == 0 and 0 < k < (sx if z in (0, sz - 1) else sz) - 1 and sy >= 8:
+            if all(p.get(ix, y, iz) == 'minecraft:air' for y in range(1, top + 1)):
+                for y in range(1, top): pilar(p, ix, y, iz)
+                p.set(ix, top, iz, ENTALHADA)
+    # 4) sanca junto ao teto
+    if sanca and sy >= 7:
+        for (x, z) in paredes:
+            ix, iz, f = dentro(x, z)
+            if 0 < ix < sx - 1 and 0 < iz < sz - 1 and p.get(ix, top, iz) == 'minecraft:air' and p.get(x, top, z) != 'minecraft:air':
+                escada(p, ix, top, iz, f, 'top')
+    # 5) vigas no teto e lâmpada no centro
+    if teto and sy >= 8:
+        for x in range(1, sx - 1):
+            for z in range(1, sz - 1):
+                if p.get(x, sy - 1, z) in PEDRA_PAREDE | {CEIL}:
+                    if x % 4 == 1: pilar(p, x, sy - 1, z, 'z')
+                    elif z % 4 == 1: pilar(p, x, sy - 1, z, 'x')
+        cx, cz = sx // 2, sz // 2
+        if p.get(cx, sy - 2, cz) == 'minecraft:air': p.set(cx, sy - 1, cz, LAMPADA)
 
 def lanterna(p, x, y, z, pendurada=False): p.set(x, y, z, LANT, {'hanging': 'true' if pendurada else 'false', **WL})
 def corrente(p, x, y, z): p.set(x, y, z, 'minecraft:chain', {'axis': 'y', **WL})
@@ -237,6 +301,7 @@ def vestibulo():
     for z in (1, 9): p.set(1, 1, z, STANDARD, {'facing': 'east'})
     p.door(5, 0, 'north', pool='caminho_1', prio=10)      # caminho principal: montado antes de tudo
     p.door(10, 5, 'east', pool='corridors'); p.door(0, 5, 'west', pool='corridors'); p.door(5, 10, 'south', pool='corridors')
+    arquitetura(p, lampadas=4, pilastras=0, teto=False)
     return p.save()
 
 # ======================================================================= CAMINHO PRINCIPAL (leva à arena)
@@ -262,20 +327,38 @@ def caminho(i):
     p.door(3, 0, 'north', pool=proximo, prio=10)
     lado = 'east' if i % 2 else 'west'                           # um desvio para o labirinto em cada trecho
     p.door(6 if lado == 'east' else 0, 10, lado, pool='corridors')
+    arquitetura(p, lampadas=6, pilastras=0, teto=False)
     return p.save()
 
 # ======================================================================= CORREDOR
 def corridor():
+    """corredor (1.8.5): abóbada com arcos a cada 4 blocos, piso de ladrilhos com passadeira, lâmpadas nas paredes,
+    nichos com potes e ossos, sanca e um pouco de ruína (tijolos rachados, teias)"""
     p = Piece('corridor_' + ANDAR, 5, 6, 13, 21 + ord(ANDAR)); w = walls(p.rng)
-    p.shell(w, FLOOR, CEIL); faixa(p, 4)
+    p.shell(w, FLOOR, CEIL)
     p.box(1, 1, 0, 3, 4, 0, 'minecraft:air'); p.box(1, 1, 12, 3, 4, 12, 'minecraft:air')
-    for z in range(1, 12): p.set(2, 0, z, POLIDA if z % 3 else ENTALHADA)
-    for z in (3, 9):
-        p.set(0, 3, z, 'minecraft:amethyst_block'); p.cluster(1, 3, z, 'east')
-        p.set(4, 3, z, 'minecraft:amethyst_block'); p.cluster(3, 3, z, 'west')
-    lustre(p, 2, 6, 1)
-    if p.rng.random() < 0.5: p.set(1, 1, 5, 'minecraft:cobweb')
-    caveira(p, 3, 1, 10) if p.rng.random() < 0.4 else None
+    for z in range(1, 12):
+        p.set(1, 0, z, TIJOLO); p.set(3, 0, z, TIJOLO)
+        p.set(2, 0, z, ENTALHADA if z % 4 == 2 else LADRILHO)
+        if z % 4 != 2: tapete(p, 2, z, 'purple')
+    for z in (2, 6, 10):                                        # arcos: pilares nas paredes e verga entalhada
+        for x in (0, 4): pilar(p, x, 1, z); pilar(p, x, 2, z); pilar(p, x, 3, z)
+        escada(p, 1, 4, z, 'west', 'top'); escada(p, 3, 4, z, 'east', 'top'); p.set(2, 4, z, ENTALHADA)
+    for z in (4, 8):                                             # lâmpadas embutidas (alternando os lados)
+        p.set(0 if z == 4 else 4, 3, z, LAMPADA)
+    lanterna(p, 2, 3, 6, True) if p.rng.random() < 0.6 else None
+    nicho_x = 0 if p.rng.random() < 0.5 else 4                    # nicho na parede com pote/caveira
+    nz = p.rng.choice((4, 8)); nicho_x = 4 if nz == 4 else 0
+    p.set(nicho_x, 1, nz, 'minecraft:air'); p.set(nicho_x, 2, nz, 'minecraft:air'); p.set(nicho_x, 3, nz, ENTALHADA)
+    (pote if p.rng.random() < 0.5 else caveira)(p, nicho_x, 1, nz)
+    if p.rng.random() < 0.5: p.set(1, 3, 3, 'minecraft:cobweb')
+    if p.rng.random() < 0.4: p.set(3, 3, 9, 'minecraft:cobweb')
+    if p.rng.random() < 0.3: caveira(p, 3, 1, 11)
+    if p.rng.random() < 0.3: p.set(1, 1, 9, 'minecraft:amethyst_cluster', {'facing': 'up', **WL})
+    for z in range(1, 12):                                       # paredes: rodapé de tijolos, alguns rachados
+        for x in (0, 4):
+            if p.get(x, 1, z) in PEDRA_PAREDE: p.set(x, 1, z, RACHADO if p.rng.random() < 0.25 else TIJOLO)
+            if p.get(x, 4, z) in PEDRA_PAREDE: p.set(x, 4, z, POLIDA)
     if p.rng.random() < 0.12: p.mob(2, 1, 8, 'amethyst_skeleton')
     p.door(2, 0, 'north', entry=True); p.door(2, 12, 'south', pool='rooms')
     return p.save()
@@ -295,6 +378,7 @@ def junction():
     if p.rng.random() < 0.4: p.mob(4, 1, 6, 'geode_golem')
     p.door(4, 0, 'north', entry=True)
     p.door(8, 4, 'east', pool='corridors'); p.door(4, 8, 'south', pool='corridors'); p.door(0, 4, 'west', pool='corridors')
+    arquitetura(p, lampadas=4, pilastras=0, teto=False)
     return p.save()
 
 # ======================================================================= SALAS
@@ -310,11 +394,15 @@ def anel(p):
     """decora a faixa nova entre a parede e o miolo da sala (19x19): colunas nos cantos, arandelas, teias e as criaturas"""
     sx, sy, sz = p.size
     def livre(x, z, h=4): return all(p.get(x, y, z) == 'minecraft:air' for y in range(1, 1 + h))
-    for (x, z) in ((3, 3), (15, 3), (3, 15), (15, 15)):
-        if livre(x, z, 6): coluna(p, x, z, sy - 2)
-    for k in (6, 12):                                         # arandelas nas 4 paredes, só onde não há porta
-        for (x, z, f, wx, wz) in ((k, 1, 'south', k, 0), (k, sz - 2, 'north', k, sz - 1), (1, k, 'east', 0, k), (sx - 2, k, 'west', sx - 1, k)):
-            if p.get(wx, 3, wz) != 'minecraft:air' and livre(x, z, 3): arandela(p, x, z, f, 4)
+    for x in range(2, sx - 2):                                # piso da faixa nova em ladrilhos de ametista
+        for z in range(2, sz - 2):
+            if (x in (2, 3, sx - 4, sx - 3) or z in (2, 3, sz - 4, sz - 3)) and p.get(x, 0, z) in ('minecraft:deepslate_tiles', 'minecraft:polished_deepslate'):
+                p.set(x, 0, z, LADRILHO)
+    for (x, z) in ((3, 3), (15, 3), (3, 15), (15, 15)):       # colunas de pilar polido com capitel entalhado
+        if livre(x, z, sy - 2):
+            for y in range(1, sy - 2): pilar(p, x, y, z)
+            p.set(x, sy - 2, z, ENTALHADA); p.set(x, 1, z, ENTALHADA)
+    arquitetura(p, lampadas=6, pilastras=0)
     for (x, z) in ((2, 2), (16, 2), (2, 16), (16, 16)):
         if p.rng.random() < 0.5 and p.get(x, sy - 2, z) == 'minecraft:air': p.set(x, sy - 2, z, 'minecraft:cobweb')
     base = p.name.rsplit('_', 1)[0]
@@ -329,7 +417,7 @@ def room_base(name, seed, piso=True):
     """sala de 19x11x19; o conteúdo é desenhado no plano antigo de 15x15 e esticado (ver esticar)"""
     nome = name + '_' + ANDAR
     p = Piece(nome, 19, SALA_ALTURA, 19, seed + {'a': 0, 'b': 1000, 'c': 2000}[ANDAR]); w = walls(p.rng)
-    p.shell(w, FLOOR, CEIL); faixa(p, 6); faixa(p, 1, 'minecraft:polished_deepslate')
+    p.shell(w, FLOOR, CEIL)
     if piso:
         piso_xadrez(p, 2, 2, 16, 16, 'minecraft:deepslate_tiles', 'minecraft:polished_deepslate'); borda_piso(p)
     p.mapa = True; p.ao_salvar = anel
@@ -371,10 +459,10 @@ def room_archive():                                          # biblioteca: estan
             if z == 7: continue
             for x, f in ((1, 'east'), (13, 'west')):
                 if p.rng.random() < 0.25: p.set(x, y, z, 'minecraft:chiseled_bookshelf', {'facing': f, **{'slot_%d_occupied' % k: 'true' if p.rng.random() < 0.6 else 'false' for k in range(6)}})
-                else: p.set(x, y, z, 'minecraft:bookshelf')
+                else: p.set(x, y, z, ESTANTE if p.rng.random() < 0.4 else 'minecraft:bookshelf')
     for x in (4, 10):                                            # estantes centrais
         for z in range(4, 11, 2):
-            for y in range(1, 4): p.set(x, y, z, 'minecraft:bookshelf')
+            for y in range(1, 4): p.set(x, y, z, ESTANTE if (y + z) % 2 else 'minecraft:bookshelf')
             vela(p, x, 4, z)
     for z in range(2, 13): tapete(p, 7, z)
     for (x, z) in ((6, 5), (8, 9)):                              # mesas de leitura
