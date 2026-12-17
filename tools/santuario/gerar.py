@@ -648,11 +648,12 @@ for a in 'abc':                                          # cada andar tem os seu
 for velho in ('corridors', 'rooms'):
     f = os.path.join(DATA, 'worldgen/template_pool/geode_sanctuary/%s.json' % velho)
     if os.path.exists(f): os.remove(f)
+# max_distance_from_center: 116 + 12 do 'bury' = 128, o máximo que o jogo aceita
 wj('worldgen/structure/geode_sanctuary.json', {
     'type': 'minecraft:jigsaw', 'biomes': '#' + NS + ':has_geode_sanctuary', 'step': 'underground_structures',
     'spawn_overrides': {}, 'terrain_adaptation': 'bury', 'start_pool': POOL + 'start', 'size': 12,
     'start_height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': -12}, 'max_inclusive': {'absolute': 4}},
-    'max_distance_from_center': 116,   # + 12 do 'bury' = 128, o máximo do jogo 'use_expansion_hack': False})
+    'max_distance_from_center': 116, 'use_expansion_hack': False})
 wj('worldgen/structure_set/geode_sanctuary.json', {
     'structures': [{'structure': NS + ':geode_sanctuary', 'weight': 1}],
     'placement': {'type': 'minecraft:random_spread', 'spacing': 44, 'separation': 18, 'salt': 740192381}})
