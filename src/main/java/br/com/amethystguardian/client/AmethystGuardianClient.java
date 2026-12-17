@@ -67,6 +67,7 @@ public final class AmethystGuardianClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        ArmorVfx.init();
         ParticleProviderRegistry.getInstance().register(
                 AmethystGuardianFabric.AMETHYST_SPARKLE, EndRodParticle.Provider::new
         );

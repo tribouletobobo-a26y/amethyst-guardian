@@ -203,14 +203,14 @@ class Modelo:
         self.cube(bn, cx - tw_ / 2, y + h - t, cz - tw_ / 2, tw_, t, tw_, 'cristal_ponta', (rx, ry, rz), piv)
 
     # ---------------------------------------------------------------- textura
-    def pintar(self, especiais):
-        """especiais: {nome_material: fn(Face)} só deste modelo (rostos, padrões)"""
+    def pintar(self, especiais, densidade=1):
+        """especiais: {nome_material: fn(Face)} só deste modelo (rostos, padrões). densidade = pixels por unidade"""
         tex = Image.new('RGBA', (self.TW, self.TH), (0, 0, 0, 0)); glow = Image.new('RGBA', (self.TW, self.TH), (0, 0, 0, 0))
         reqs = []
         def fsize(name, s):
             w, h, d = s
             a, b = {'north': (w, h), 'south': (w, h), 'east': (d, h), 'west': (d, h), 'up': (w, d), 'down': (w, d)}[name]
-            return max(1, math.ceil(a - 1e-6)), max(1, math.ceil(b - 1e-6))
+            return max(1, math.ceil(a * densidade - 1e-6)), max(1, math.ceil(b * densidade - 1e-6))
         for b in self.BONES:
             for c in b['cubes']:
                 c['uv'] = {}
@@ -222,7 +222,7 @@ class Modelo:
         for h, w, k, mat, c, fn in sorted(reqs, key=lambda r: (-r[0], -r[1], r[2])):
             if x + w > self.TW: x = 0; y += row; row = 0
             row = max(row, h); assert y + h <= self.TH, 'textura cheia: ' + self.nome
-            f = Face(w, h, fn, k + 17 * len(self.nome))
+            f = Face(w, h, fn, k + 17 * len(self.nome)); f.d = densidade
             (especiais.get(mat) or PINTORES[mat])(f)
             for j in range(h):
                 for i in range(w):

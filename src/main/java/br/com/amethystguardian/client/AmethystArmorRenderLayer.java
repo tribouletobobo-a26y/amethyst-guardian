@@ -1,6 +1,5 @@
 package br.com.amethystguardian.client;
 
-import br.com.amethystguardian.AmethystGuardianFabric;
 import br.com.amethystguardian.item.AmethystItems;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -14,7 +13,6 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -25,37 +23,44 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Desenha a parte 3D das armaduras de ametista (chifres, ombreiras, capa, saias, cristais...) por cima da
- * armadura padrão, presa aos ossos do modelo do jogador. A geometria vem de {@link ArmorShapes}.
+ * Desenha as armaduras 3D (1.8.8) presas aos ossos do modelo do jogador: placas texturizadas com a luz do ambiente e,
+ * por cima, os cristais e gemas acesos, pulsando devagar. A armadura "chapada" do jogo fica transparente.
+ * Geometria e textura vêm de {@link ArmorModels}.
  */
 public final class AmethystArmorRenderLayer<M extends EntityModel<AvatarRenderState>>
         extends RenderLayer<AvatarRenderState, M> {
 
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(
-            AmethystGuardianFabric.MOD_ID, "textures/entity/armor_solid.png");
-    private static final RenderType RENDER_TYPE = RenderTypes.entityTranslucentEmissive(TEXTURE);
     private static final String[] PART_NAMES = {"head", "body", "right_arm", "left_arm", "right_leg", "left_leg"};
 
     public AmethystArmorRenderLayer(RenderLayerParent<AvatarRenderState, M> parent) {
         super(parent);
     }
 
-    private static Item[] items(int slot) {
+    static Item[] items(int slot) {
         return switch (slot) {
-            case ArmorShapes.SLOT_HEAD -> AmethystItems.HELMETS;
-            case ArmorShapes.SLOT_CHEST -> AmethystItems.CHESTPLATES;
-            case ArmorShapes.SLOT_LEGS -> AmethystItems.LEGGINGS;
+            case 0 -> AmethystItems.HELMETS;
+            case 1 -> AmethystItems.CHESTPLATES;
+            case 2 -> AmethystItems.LEGGINGS;
             default -> AmethystItems.BOOTS;
         };
     }
 
-    private static EquipmentSlot equipmentSlot(int slot) {
+    static EquipmentSlot equipmentSlot(int slot) {
         return switch (slot) {
-            case ArmorShapes.SLOT_HEAD -> EquipmentSlot.HEAD;
-            case ArmorShapes.SLOT_CHEST -> EquipmentSlot.CHEST;
-            case ArmorShapes.SLOT_LEGS -> EquipmentSlot.LEGS;
+            case 0 -> EquipmentSlot.HEAD;
+            case 1 -> EquipmentSlot.CHEST;
+            case 2 -> EquipmentSlot.LEGS;
             default -> EquipmentSlot.FEET;
         };
+    }
+
+    /** Conjunto (0-3) da peça vestida no slot, ou -1. */
+    static int wornSet(Player player, int slot) {
+        var stack = player.getItemBySlot(equipmentSlot(slot));
+        if (stack.isEmpty()) return -1;
+        Item[] set = items(slot);
+        for (int s = 0; s < set.length && s < ArmorModels.SETS.length; s++) if (stack.is(set[s])) return s;
+        return -1;
     }
 
     @Override
@@ -66,69 +71,56 @@ public final class AmethystArmorRenderLayer<M extends EntityModel<AvatarRenderSt
         Entity entity = mc.level.getEntity(state.id);
         if (!(entity instanceof Player player)) return;
 
-        // cubos de todas as peças vestidas, agrupados por osso
-        List<List<ArmorShapes.Cube>> byPart = new ArrayList<>();
-        for (int i = 0; i < 6; i++) byPart.add(new ArrayList<>());
-        boolean any = false;
-        for (int slot = 0; slot < 4; slot++) {
-            Item[] set = items(slot);
-            var stack = player.getItemBySlot(equipmentSlot(slot));
-            if (stack.isEmpty()) continue;
-            for (int s = 0; s < set.length && s < ArmorShapes.SET_COUNT; s++) {
-                if (stack.is(set[s])) {
-                    for (ArmorShapes.Cube c : ArmorShapes.cubes(s, slot)) byPart.get(c.part).add(c);
-                    any = true;
+        for (int set = 0; set < ArmorModels.SETS.length; set++) {
+            // faces das peças deste conjunto, agrupadas por osso
+            List<List<ArmorModels.Face>> byPart = new ArrayList<>();
+            for (int i = 0; i < 6; i++) byPart.add(new ArrayList<>());
+            boolean any = false;
+            ArmorModels.Set model = null;
+            for (int slot = 0; slot < 4; slot++) {
+                if (wornSet(player, slot) != set) continue;
+                if (model == null) model = ArmorModels.get(set);
+                for (ArmorModels.Face f : model.slots.get(slot)) byPart.get(f.part).add(f);
+                any = true;
+            }
+            if (!any) continue;
+
+            RenderType base = RenderTypes.entityCutoutNoCull(model.texture);
+            RenderType glow = RenderTypes.entityTranslucentEmissive(model.texture);
+            float pulse = 0.78F + 0.22F * (float) Math.sin(state.ageInTicks * 0.12F);
+            ModelPart root = getParentModel().root();
+            for (int p = 0; p < 6; p++) {
+                List<ArmorModels.Face> faces = byPart.get(p);
+                if (faces.isEmpty()) continue;
+                ModelPart part;
+                try {
+                    part = root.getChild(PART_NAMES[p]);
+                } catch (RuntimeException ex) {
+                    continue;
                 }
+                poseStack.pushPose();
+                part.translateAndRotate(poseStack);
+                collector.submitCustomGeometry(poseStack, base, (pose, buffer) -> {
+                    for (ArmorModels.Face f : faces) emit(buffer, pose, f, lightCoords, 1.0F);
+                });
+                collector.submitCustomGeometry(poseStack, glow, (pose, buffer) -> {
+                    for (ArmorModels.Face f : faces) if (f.glow) emit(buffer, pose, f, LightCoordsUtil.FULL_BRIGHT, pulse);
+                });
+                poseStack.popPose();
             }
-        }
-        if (!any) return;
-
-        float sway = (float) Math.sin(state.ageInTicks * 0.07F) * 3.0F + 2.0F;
-        float sky = (lightCoords >> 20) & 15, block = (lightCoords >> 4) & 15;
-        float light = 0.32F + 0.68F * Math.max(sky, block) / 15.0F;
-
-        ModelPart root = getParentModel().root();
-        for (int p = 0; p < 6; p++) {
-            List<ArmorShapes.Cube> cubes = byPart.get(p);
-            if (cubes.isEmpty()) continue;
-            ModelPart part;
-            try {
-                part = root.getChild(PART_NAMES[p]);
-            } catch (RuntimeException ex) {
-                continue;
-            }
-            List<ArmorShapes.Quad> quads = new ArrayList<>();
-            for (ArmorShapes.Cube c : cubes) quads.addAll(ArmorShapes.quads(c, sway));
-
-            poseStack.pushPose();
-            part.translateAndRotate(poseStack);
-            collector.submitCustomGeometry(poseStack, RENDER_TYPE, (pose, buffer) -> {
-                for (ArmorShapes.Quad q : quads) emit(buffer, pose, q, light);
-            });
-            poseStack.popPose();
         }
     }
 
-    private static final float[][] UVS = {{0.0F, 0.0F}, {1.0F, 0.0F}, {1.0F, 1.0F}, {0.0F, 1.0F}};
-
-    private static void emit(VertexConsumer buffer, PoseStack.Pose pose, ArmorShapes.Quad q, float light) {
-        int cr = (q.color >> 16) & 255, cg = (q.color >> 8) & 255, cb = q.color & 255;
-        // dupla face: visível de qualquer lado; textura chanfrada/facetada tingida pela cor do vértice
-        for (int side = 0; side < 2; side++) {
-            float s = side == 0 ? 1.0F : -1.0F;
-            for (int i = 0; i < 4; i++) {
-                int idx = side == 0 ? i : 3 - i;
-                float vy = q.v[idx * 3 + 1];
-                // degradê vertical: partes mais altas ficam mais claras
-                float grad = Math.max(0.82F, Math.min(1.18F, 1.0F + (6.0F - vy) * 0.010F));
-                float k = q.glow ? 1.0F : q.shade * light * grad;
-                buffer.addVertex(pose, q.v[idx * 3] / 16.0F, vy / 16.0F, q.v[idx * 3 + 2] / 16.0F)
-                        .setColor(Math.min(255, (int) (cr * k)), Math.min(255, (int) (cg * k)), Math.min(255, (int) (cb * k)), 255)
-                        .setUv(UVS[idx][0], UVS[idx][1])
-                        .setOverlay(OverlayTexture.NO_OVERLAY)
-                        .setLight(LightCoordsUtil.FULL_BRIGHT)
-                        .setNormal(pose, q.nx * s, q.ny * s, q.nz * s);
-            }
+    private static void emit(VertexConsumer buffer, PoseStack.Pose pose, ArmorModels.Face f, int light, float k) {
+        float[][] uv = {{f.u0, f.v0}, {f.u1, f.v0}, {f.u1, f.v1}, {f.u0, f.v1}};
+        int c = Math.min(255, (int) (255 * k));
+        for (int i = 0; i < 4; i++) {
+            buffer.addVertex(pose, f.v[i * 3] / 16.0F, f.v[i * 3 + 1] / 16.0F, f.v[i * 3 + 2] / 16.0F)
+                    .setColor(c, c, c, 255)
+                    .setUv(uv[i][0], uv[i][1])
+                    .setOverlay(OverlayTexture.NO_OVERLAY)
+                    .setLight(light)
+                    .setNormal(pose, f.nx, f.ny, f.nz);
         }
     }
 }
