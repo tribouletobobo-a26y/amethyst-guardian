@@ -28,7 +28,21 @@ public final class SanctuaryCreatures {
     public static final EntityType<PhantomSentinelEntity> PHANTOM_SENTINEL = registrar("phantom_sentinel",
             EntityType.Builder.<PhantomSentinelEntity>of(PhantomSentinelEntity::new, MobCategory.MONSTER).sized(0.8F, 2.0F).clientTrackingRange(8));
 
+    /** Regras para nascer sozinhas dentro do santuário (spawn_overrides da estrutura): no chão, com qualquer luz
+     *  (as salas são iluminadas), fora do modo Pacífico. A Sentinela flutua, então não precisa de chão. */
+    private static void regrasDeNascimento() {
+        net.minecraft.world.entity.SpawnPlacements.register(AMETHYST_SKELETON, net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.monster.Monster::checkAnyLightMonsterSpawnRules);
+        net.minecraft.world.entity.SpawnPlacements.register(CRYSTAL_SPIDER, net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.monster.Monster::checkAnyLightMonsterSpawnRules);
+        net.minecraft.world.entity.SpawnPlacements.register(GEODE_GOLEM, net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.monster.Monster::checkAnyLightMonsterSpawnRules);
+        net.minecraft.world.entity.SpawnPlacements.register(PHANTOM_SENTINEL, net.minecraft.world.entity.SpawnPlacementTypes.NO_RESTRICTIONS,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.monster.Monster::checkAnyLightMonsterSpawnRules);
+    }
+
     public static void init() {
+        regrasDeNascimento();
         FabricDefaultAttributeRegistry.register(AMETHYST_SKELETON, AmethystSkeletonEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(GEODE_GOLEM, GeodeGolemEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CRYSTAL_SPIDER, CrystalSpiderEntity.createAttributes());

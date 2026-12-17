@@ -2,7 +2,37 @@
   "type": "minecraft:jigsaw",
   "biomes": "#amethystguardian:has_geode_sanctuary",
   "step": "underground_structures",
-  "spawn_overrides": {},
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "amethystguardian:amethyst_skeleton",
+          "weight": 40,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "amethystguardian:crystal_spider",
+          "weight": 25,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "amethystguardian:phantom_sentinel",
+          "weight": 15,
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "type": "amethystguardian:geode_golem",
+          "weight": 6,
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ]
+    }
+  },
   "terrain_adaptation": "bury",
   "start_pool": "amethystguardian:geode_sanctuary/start",
   "size": 16,
