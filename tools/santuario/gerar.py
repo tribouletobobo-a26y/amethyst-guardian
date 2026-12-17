@@ -165,13 +165,14 @@ def room_base(name, seed):
     p.door(7, 0, 'north', entry=True)
     return p
 
-def room_cage():                                             # cela: um Guardião preso
+def room_cage():                                             # cela: um cristal de ametista selado atrás das grades
     p = room_base('room_cage', 41)
     p.box(5, 0, 5, 9, 0, 9, 'minecraft:amethyst_block')
     cells = [(x, y, z) for y in range(1, 5) for x in range(5, 10) for z in range(5, 10) if x in (5, 9) or z in (5, 9)]
     bars(p, cells); p.box(5, 5, 5, 9, 5, 9, 'minecraft:polished_deepslate_slab', {'type': 'bottom', 'waterlogged': 'false'})
     p.box(6, 1, 6, 8, 4, 8, 'minecraft:air')
-    p.guardian(7, 2, 7)
+    for y in range(1, 4): p.set(7, y, 7, 'minecraft:amethyst_block')   # o Guardião só nasce no ritual
+    p.cluster(7, 4, 7, 'up')
     p.cluster(6, 1, 6); p.cluster(8, 1, 8)
     p.chest(1, 1, 7, 'east')
     p.set(13, 1, 7, 'minecraft:lectern', {'facing': 'west', 'has_book': 'false', 'powered': 'false'})
@@ -205,7 +206,7 @@ def room_treasury():                                         # tesouraria: pedes
     p.door(7, 14, 'south', pool='corridors')
     return p.save()
 
-def room_garden():                                           # jardim de cristal: um Guardião livre entre os cristais
+def room_garden():                                           # jardim de cristal
     p = room_base('room_garden', 71)
     for x in range(1, 14):
         for z in range(1, 14):
@@ -219,7 +220,6 @@ def room_garden():                                           # jardim de cristal
         for (dx, dz, f) in ((1, 0, 'east'), (-1, 0, 'west'), (0, 1, 'south'), (0, -1, 'north')): p.cluster(x + dx, 3, z + dz, f)
         p.cluster(x, 5, z, 'up')
     p.box(6, 1, 1, 8, 4, 2, 'minecraft:air')                 # caminho livre da porta
-    p.guardian(4, 3, 9)
     p.chest(12, 1, 12, 'west')
     p.door(0, 7, 'west', pool='corridors')
     return p.save()
@@ -292,3 +292,7 @@ wj('loot_table/chests/geode_sanctuary_treasury.json', {'type': 'minecraft:chest'
         item(NS + ':amethyst_fragment', 10, 2, 5)]},
     {'rolls': 1, 'entries': [item(NS + ':geode_seal', 1)]}]})
 print('peças:', ', '.join(p.name for p in PIECES))
+
+# tabelas de saque no formato do Minecraft 26.3
+import subprocess, sys as _sys
+subprocess.run([_sys.executable, os.path.join(ROOT, 'tools/dados/converter_26_3.py')], check=True, stdout=subprocess.DEVNULL)

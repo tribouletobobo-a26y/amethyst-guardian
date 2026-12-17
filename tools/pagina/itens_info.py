@@ -143,8 +143,7 @@ ITENS = {
     'amethyst_fragment': dict(cat='Comida e oferenda', desc='Fragmento de ametista encantado. Pequeno, mas com vários usos.',
                               attrs=[('Fome', '2'), ('Tempo para comer', '0,8 s'), ('Pode comer de barriga cheia', 'Sim')],
                               uso='- **Comer:** Velocidade por 15 s e **4 pontos de experiência**.\n'
-                                  '- **No Altar de Ametista:** bênção de Força II + Regeneração por 60 s.\n'
-                                  '- **Num Guardião preso:** liberta o Guardião (veja [Santuário](santuario.html)).',
+                                  '- **No Altar de Ametista:** bênção de Força II + Regeneração por 60 s.',
                               ver=[('consumiveis.html', 'Consumíveis e materiais'), ('blocos.html', 'Blocos')]),
     'amethyst_heart': dict(cat='Troféu do chefe', desc='O coração pulsante do Colosso de Ametista.',
                            attrs=[('Efeito', '+2 corações de vida máxima'), ('Limite', '+6 corações (3 usos)'), ('Empilha', 16), ('Raridade', 'Épica')],
@@ -222,7 +221,7 @@ ENTIDADES = {
                ('Armadura', '0 → 8'), ('Nível máximo', 50), ('Habilidades', '7 (ranks 1 a 5)'), ('Mochila', '2 a 9 espaços'), ('Um por jogador', 'Sim')],
         corpo='''## Como conseguir
 - **Ritual:** coloque uma [Essência de Cristal](item-crystal_essence.html) no altar de ametista-brotante e ative com um fragmento de ametista. Veja o [Ritual de invocação](ritual-de-invocacao.html).
-- **Santuário:** nos [Santuários do Geodo](santuario.html) há Guardiões **presos**, sem dono. Dê clique direito com um fragmento de ametista para libertar um.
+- O ritual é o **único** jeito: o Guardião não nasce sozinho no mundo.
 
 ## Comportamento
 - Segue o dono voando e **escolhe alvos por ameaça**: quem ataca você, creepers, atiradores, chefes e inimigos feridos.

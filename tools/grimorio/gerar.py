@@ -84,7 +84,7 @@ page(c,'Fases',[],
 page(c,'Dicas e recompensa',['amethyst_heart','refined_amethyst_ingot','arcane_crystal'],
  "• Fique de lado em relação à §dTrilha de Espinhos§r.\n• Atraia a §dInvestida§r para perto de uma parede: ele fica atordoado.\n• Bata enquanto ele está tonto depois do Redemoinho.\n• Ele fica invulnerável enquanto ruge.\n\nRecompensa: §5Coração de Ametista§r, barras, cristais e, com sorte, a §5Foice de Ametista§r.")
 page(c,'Santuário do Geodo',['amethyst_altar','amethyst_fragment'],
- "Nas profundezas (entre y -20 e -42) existem §5Santuários do Geodo§r espalhados pelo mundo.\n\nNa arena central dorme um §dColosso§r: chegue perto e ele acorda. Depois de vencido, o altar da arena aceita o Selo para invocá-lo de novo.\n\nNas salas: §dEspíritos de Ametista§r, baús e §dGuardiões presos§r — liberte um com um fragmento de ametista.")
+ "Nas profundezas (entre y -20 e -42) existem §5Santuários do Geodo§r espalhados pelo mundo.\n\nNa arena central dorme um §dColosso§r: chegue perto e ele acorda. Depois de vencido, o altar da arena aceita o Selo para invocá-lo de novo.\n\nNas salas: §dEspíritos de Ametista§r, baús e cristais. O §dGuardião§r não fica nos santuários: ele só nasce no ritual.")
 page(c,'Foice de Ametista',['amethyst_scythe'],
  "A arma do Colosso cai dele (50%).\n\n§lGolpe§r: a lâmina chicoteia.\n§lClique direito§r: §dCeifa de Cristal§r, um giro que fere tudo num raio de 4 blocos (recarga de 6 s).\n\nOs anéis giram, a gema flutua e os estilhaços orbitam a lâmina. Repare com Barra de Ametista Refinada.")
 

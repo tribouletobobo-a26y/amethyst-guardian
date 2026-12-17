@@ -3,7 +3,7 @@ titulo: Grimório e conquistas
 grupo: Referência
 ordem: 2
 icone: amethyst_tome
-resumo: O Grimório de Ametista (livro-guia do jogo) e as 23 conquistas da aba "Ametista".
+resumo: O Grimório de Ametista (livro-guia do jogo) e as 22 conquistas da aba "Ametista".
 ---
 ## Grimório de Ametista
 Você ganha o Grimório ao pegar o **primeiro fragmento de ametista** do mundo, junto com a conquista inicial. Também dá para fabricar um, com um livro e um fragmento de ametista. Abra com <kbd>K</kbd> ou com clique direito no livro.
@@ -19,7 +19,7 @@ O Grimório tem páginas ilustradas sobre:
 - **todas as receitas**.
 
 ## Conquistas
-São 23 conquistas numa aba própria, **Ametista**, que abre com <kbd>J</kbd>. As molduras mostram o tipo: comum, ★ objetivo e ✦ desafio.
+São 22 conquistas numa aba própria, **Ametista**, que abre com <kbd>J</kbd>. As molduras mostram o tipo: comum, ★ objetivo e ✦ desafio.
 
 | Conquista | Como conseguir | Tipo |
 |---|---|:-:|
@@ -41,7 +41,6 @@ São 23 conquistas numa aba própria, **Ametista**, que abre com <kbd>J</kbd>. A
 | **Majestade** | Sentar no Trono de Ametista | |
 | **Selo do Geodo** | Fabricar um Selo do Geodo | |
 | **Santuário do Geodo** | Encontrar um Santuário do Geodo | ★ |
-| **Libertação** | Libertar um Guardião preso num santuário | |
 | **O Despertar** | Oferecer o Selo ao Altar e despertar o Colosso | ★ |
 | **Quebrador de Cristais** | Derrotar o Colosso de Ametista | ✦ |
 | **Coração Pulsante** | Absorver um Coração de Ametista | ★ |

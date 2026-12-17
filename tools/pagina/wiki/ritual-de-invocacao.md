@@ -30,4 +30,4 @@ Coloque a **Essência de Cristal** em cima da ametista-brotante. Com o altar com
 ## Depois da invocação
 - Cada jogador tem **um Guardião**. Se o seu sumir, aperte <kbd>U</kbd>: o chat mostra a última posição conhecida.
 - Para trocar de Guardião, um operador pode usar `/ag remove <jogador>` e você faz um novo ritual.
-- Guardiões encontrados presos no [Santuário do Geodo](santuario.html) são libertados de outro jeito: com um fragmento de ametista, sem ritual.
+- O ritual é **o único jeito** de ter um Guardião: ele não nasce sozinho no mundo nem nos santuários.

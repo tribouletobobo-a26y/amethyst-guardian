@@ -48,7 +48,7 @@
 <td align="center" width="33%"><a href="#foice"><img src="docs/img/foice.gif" alt="Foice de Ametista" width="200"></a><br><b>Foice de Ametista</b><br><sub>Arma 3D animada, com anéis, gema e estilhaços em órbita. Cai do Colosso.</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="#santuario"><img src="docs/santuario_mapa.png" alt="Santuário do Geodo" width="240"></a><br><b>Santuário do Geodo</b><br><sub>Estrutura subterrânea gerada no mundo, cada vez de um jeito, com baús e Guardiões presos.</sub></td>
+<td align="center"><a href="#santuario"><img src="docs/santuario_mapa.png" alt="Santuário do Geodo" width="240"></a><br><b>Santuário do Geodo</b><br><sub>Estrutura subterrânea gerada no mundo, cada vez de um jeito, com baús, Espíritos e o Colosso adormecido.</sub></td>
 <td align="center"><a href="#equipamentos"><img src="docs/regalia_preview.png" alt="Regalia de Ametista" width="240"></a><br><b>Mais de 60 itens</b><br><sub>4 armaduras com peças 3D, espadas, besta, cajados com magia, escudo, totem e blocos.</sub></td>
 <td align="center"><a href="#acessorios"><img src="docs/slots_acessorios_posicoes.png" alt="Slots de acessórios" width="240"></a><br><b>Acessórios, Grimório e conquistas</b><br><sub>Slots de anel, bracelete e amuleto, um livro-guia com receitas e uma aba de conquistas.</sub></td>
 </tr>
@@ -196,7 +196,7 @@ Estrutura **subterrânea** gerada com o mundo, com um santuário a cada **~500 b
 | Sala | O que tem |
 |---|---|
 | 🏟️ Arena | Colosso adormecido e Altar de Ametista |
-| ⛓️ Cela | Guardião preso: liberte-o com um fragmento |
+| ⛓️ Cela | Cristal de ametista selado atrás de grades |
 | 📚 Arquivo | Estantes, baús e Espíritos de guarda |
 | 💎 Tesouraria | Baú rico com um Selo do Geodo garantido |
 | 🌸 Jardim de Cristal | Brotos de ametista e um Guardião livre |
@@ -290,7 +290,7 @@ Os slots ficam ao lado do inventário, numa **posição configurável** para nã
 
 | Versão | Novidade |
 |---|---|
-| 🆕 **1.7.0-alpha** | Santuário do Geodo, Colosso adormecido e Guardiões presos para libertar |
+| 🆕 **1.7.0-alpha** | Santuário do Geodo e Colosso adormecido |
 | 1.6.0-alpha | Foice de Ametista independente, com animações, sons e Ceifa de Cristal |
 | 1.5.0-alpha | Rosto expressivo do Colosso e textura no estilo vanilla |
 | 1.4.0-alpha | Golpes novos: Gancho, Redemoinho, Investida, Salto e Espinhos |

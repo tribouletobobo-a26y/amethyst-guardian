@@ -84,5 +84,5 @@ if __name__ == '__main__':
             col = {'amethyst_colossus': (255, 80, 80), 'amethyst_guardian': (80, 255, 160), 'vex': (120, 200, 255)}[nm]
             X, Z = (o[0] + x - mx + 1) * S + S / 2, (o[2] + z - mz + 1) * S + S / 2 + 20; rr = 7 if 'colossus' in nm else 4
             dr.ellipse((X - rr, Z - rr, X + rr, Z + rr), fill=col, outline=(0, 0, 0))
-    dr.text((6, 4), 'Santuário do Geodo (vista de cima) — vermelho: Colosso, verde: Guardião, azul: Espírito', fill=(230, 210, 255))
+    dr.text((6, 4), 'Santuário do Geodo (vista de cima) — vermelho: Colosso, azul: Espírito', fill=(230, 210, 255))
     im.save(sys.argv[2] if len(sys.argv) > 2 else '/tmp/sanctuary.png'); print('peças:', len(placed), 'portas sem encaixe:', bad)

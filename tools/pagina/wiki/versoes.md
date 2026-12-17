@@ -22,7 +22,7 @@ As versões compiladas (`.jar`) ficam na página de aba **[Downloads do site](..
 
 | Versão | Novidade |
 |---|---|
-| **1.7.0** | **Santuário do Geodo:** estrutura subterrânea com o Colosso adormecido, Guardiões presos, Espíritos, saque e 2 conquistas |
+| **1.7.0** | **Santuário do Geodo:** estrutura subterrânea com o Colosso adormecido, Espíritos, saque e conquista |
 | 1.6.0 | **Foice de Ametista** independente: item 3D com 10 animações, 7 sons e a Ceifa de Cristal |
 | 1.5.0 | Rosto expressivo do Colosso (12 expressões) e textura no estilo vanilla |
 | 1.4.0 | Golpes novos do Colosso: Gancho, Redemoinho, Investida, Salto e Espinhos |

@@ -100,7 +100,7 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
     private int magicChargeTicks;
     private LivingEntity chargingTarget;
     private boolean triedAutomaticOwnerBinding;
-    /** Guardião que nasceu preso num Santuário do Geodo: não se vincula sozinho; é libertado com um fragmento de ametista. */
+    /** Marca dos Guardiões que nasciam nos santuários até a 1.7.4. Hoje eles somem ao carregar: o Guardião só nasce no ritual. */
     private boolean sanctuaryWild;
     private int guardianXp;
     private int guardianLevel = 1;
@@ -314,6 +314,11 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
 
         // Facilita o teste por /summon. No ritual real, o próprio ritual
         // deve chamar bindTo(jogador), registrando quem o ativou.
+        // O Guardião só existe pelo ritual: os "Guardiões presos" de santuários gerados em versões antigas somem.
+        if (!this.level().isClientSide() && this.sanctuaryWild && !this.isTame()) {
+            this.discard();
+            return;
+        }
         if (!this.level().isClientSide() && !triedAutomaticOwnerBinding) {
             triedAutomaticOwnerBinding = true;
             if (!this.isTame() && !this.sanctuaryWild) {
@@ -623,26 +628,6 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
      */
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        // Santuário do Geodo: um fragmento de ametista liberta o Guardião preso e o vincula a quem o libertou.
-        ItemStack offered = player.getItemInHand(hand);
-        if (this.sanctuaryWild && !this.isTame()
-                && (offered.is(Items.AMETHYST_SHARD) || offered.is(br.com.amethystguardian.item.WardenAmethystItems.AMETHYST_FRAGMENT))) {
-            if (!this.level().isClientSide()) {
-                if (!player.getAbilities().instabuild) offered.shrink(1);
-                this.sanctuaryWild = false;
-                bindTo(player);
-                this.triggerAnim("attack", "happy");
-                this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 1.2F, 1.2F);
-                if (this.level() instanceof ServerLevel server) {
-                    server.sendParticles(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
-                            this.getX(), this.getY() + 0.6D, this.getZ(), 30, 0.5D, 0.5D, 0.5D, 0.05D);
-                    if (player instanceof net.minecraft.server.level.ServerPlayer sp)
-                        br.com.amethystguardian.boss.ColossusBoss.award(sp, "sanctuary_guardian");
-                }
-                player.sendSystemMessage(Component.literal("§dVocê libertou um Guardião de Ametista do santuário!"));
-            }
-            return InteractionResult.SUCCESS;
-        }
         if (!this.isOwnedBy(player)) {
             return super.mobInteract(player, hand);
         }

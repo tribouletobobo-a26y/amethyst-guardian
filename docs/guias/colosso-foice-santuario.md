@@ -133,7 +133,7 @@ Tamanho médio: arena + **4 a 10 salas** (média 6), ligadas por corredores e en
 | **Arena** (centro, 25×14×25) | Cúpula de ladrilhos de ardósia, anel de calcita, pilares com braseiros, cristais gigantes nas paredes. O **Colosso adormecido**, ajoelhado com a foice, e o **Altar de Ametista** com estandartes |
 | **Corredor** | Cristais nas paredes e no teto, piso alternando calcita e ladrilhos |
 | **Encruzilhada** | Quatro pilares, braseiro e um **Espírito de Ametista** de guarda; abre três caminhos |
-| **Cela** | Um **Guardião de Ametista preso** atrás de grades de ferro, baú e atril |
+| **Cela** | Um **cristal de ametista** selado atrás de grades de ferro, baú e atril |
 | **Arquivo** | Estantes, atril, 2 baús e 2 **Espíritos** |
 | **Tesouraria** | Pedestal com o **baú rico** (sempre tem um Selo do Geodo), trono, estandartes, 2 baús e 3 **Espíritos** |
 | **Jardim de Cristal** | Brotos e aglomerados de ametista, cristal gigante no centro, musgo e um **Guardião livre** |
@@ -143,12 +143,11 @@ Tamanho médio: arena + **4 a 10 salas** (média 6), ligadas por corredores e en
 - **Colosso:** nasce **adormecido**. Fica ajoelhado como estátua, sem barra de chefe e invulnerável (o `/kill` ainda funciona).
   Quando um jogador chega a **11 blocos e à vista**, ele **acorda** (animação `awaken`): abre os olhos, ergue a cabeça,
   se apoia nos punhos e levanta rugindo, enquanto a foice se monta. Aí a luta começa normalmente.
-- **Guardiões de Ametista:** nascem **sem dono e não se vinculam sozinhos**. Use um **Fragmento de Ametista** (ou um fragmento
-  de ametista do jogo) para **libertar** o Guardião, que passa a ser seu. Isso dá a conquista **Libertação**.
+- **Guardião de Ametista:** **não** aparece nos santuários (desde a 1.7.5). Ele só nasce no ritual de invocação.
 - **Espíritos de Ametista:** guardam o arquivo, a tesouraria e as encruzilhadas.
 - **Saque:** `loot_table/chests/geode_sanctuary.json` (fragmentos, barras, cristais, livros encantados e chance de Selo do Geodo)
   e `geode_sanctuary_treasury.json` (diamantes, maçãs, poção arcana e Selo do Geodo garantido).
-- **Conquistas novas:** **Santuário do Geodo** (entrar num santuário) e **Libertação** (libertar um Guardião).
+- **Conquista nova:** **Santuário do Geodo** (entrar num santuário).
 
 **Para achar:** `/locate structure amethystguardian:geode_sanctuary`. Ele só aparece em **chunks novos**: num mundo
 já existente, explore áreas que você ainda não visitou.

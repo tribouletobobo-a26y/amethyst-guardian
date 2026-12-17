@@ -46,7 +46,6 @@ Depois, monte uma [armadura](armaduras.html), uma [arma](armas.html) e os [acess
 ## 6. Desça ao Santuário do Geodo
 Entre **y −20 e −42** ficam os [Santuários do Geodo](santuario.html). Lá dentro você vai:
 
-- libertar Guardiões presos;
 - saquear baús, e a **tesouraria sempre tem um Selo do Geodo**;
 - encontrar o **Colosso** dormindo na arena.
 

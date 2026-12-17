@@ -27,10 +27,10 @@ O **Santuário do Geodo** é uma estrutura **subterrânea** gerada com o mundo, 
 | **Arena** (centro, 25×14×25) | Cúpula de ladrilhos de ardósia, anel de calcita, pilares com braseiros, cristais gigantes nas paredes, o **Colosso adormecido** e o **Altar de Ametista** com estandartes |
 | **Corredor** | Cristais nas paredes e no teto |
 | **Encruzilhada** | Quatro pilares, braseiro e um **Espírito de Ametista** de guarda; abre três caminhos |
-| **Cela** | Um **Guardião de Ametista preso** atrás de grades de ferro, baú e atril |
+| **Cela** | Um **cristal de ametista** selado atrás de grades de ferro, baú e atril |
 | **Arquivo** | Estantes, atril, 2 baús e 2 **Espíritos** |
 | **Tesouraria** | Pedestal com o **baú rico**, trono, estandartes, 2 baús e 3 **Espíritos** |
-| **Jardim de Cristal** | Brotos e aglomerados de ametista, cristal gigante no centro, musgo e um **Guardião livre** |
+| **Jardim de Cristal** | Brotos e aglomerados de ametista, cristal gigante no centro e musgo |
 | **Pequeno santuário** | Final de caminho com baú e braseiros |
 | **Desmoronamento** | Final de corredor com entulho e um cristal |
 
@@ -40,14 +40,6 @@ O **Santuário do Geodo** é uma estrutura **subterrânea** gerada com o mundo, 
 
 ### Colosso adormecido
 Ele acorda quando você chega a 11 blocos e à vista. Veja [Colosso de Ametista](colosso.html). Depois de vencido, o **altar da arena** aceita o **Selo do Geodo** para invocá-lo de novo.
-
-### Guardiões presos
-Nascem **sem dono** e não se vinculam sozinhos. Para **libertar** um:
-
-1. quebre as grades, se for o da cela;
-2. dê clique direito nele com um **fragmento de ametista** ou um **Fragmento de Ametista** do mod.
-
-Ele passa a ser seu e você ganha a conquista **Libertação**.
 
 ### Espíritos de Ametista
 Guardam o arquivo, a tesouraria e as encruzilhadas. Atravessam paredes, então fique atento.
@@ -59,6 +51,7 @@ Guardam o arquivo, a tesouraria e as encruzilhadas. Atravessam paredes, então f
 | **Comum** (salas e finais) | Fragmentos de ametista, Fragmentos de Ametista do mod, calcita, ferro, ouro, redstone, livros (alguns encantados), velas, pão, Barras de Ametista Refinada, Cristal Arcano, diamantes, Maçã de Ametista e **25% de chance de Selo do Geodo** |
 | **Tesouraria** (baú do pedestal) | Barras de Ametista Refinada, Cristais Arcanos, diamantes, esmeraldas, maçãs douradas (às vezes encantadas), Maçã de Ametista, Poção Arcana, livros encantados, Fragmentos de Ametista e **um Selo do Geodo garantido** |
 
-## Conquistas
+## Conquista
 - **Santuário do Geodo:** entrar num santuário.
-- **Libertação:** libertar um Guardião preso.
+
+> O Guardião de Ametista **não** aparece nos santuários: ele só nasce no [ritual de invocação](ritual-de-invocacao.html).

@@ -11,7 +11,7 @@ resumo: Maçã de Ametista, Poção Arcana, Fragmento de Ametista, Coração de 
 |---|---|
 | {{icone:amethyst_apple}} **Maçã de Ametista** | Absorção II (2 min), Regeneração II (8 s) e Resistência I (2 min) |
 | {{icone:arcane_amethyst_potion}} **Poção Arcana de Ametista** | Visão noturna e Velocidade (3 min), Força (90 s) e Regeneração (20 s). Devolve o frasco |
-| {{icone:amethyst_fragment}} **Fragmento de Ametista** | Lanche rápido: Velocidade (15 s) + 4 de XP. É a oferenda do Altar e liberta Guardiões presos |
+| {{icone:amethyst_fragment}} **Fragmento de Ametista** | Lanche rápido: Velocidade (15 s) + 4 de XP. É a oferenda do Altar e ativa o ritual do Guardião |
 | {{icone:amethyst_heart}} **Coração de Ametista** | Cai do Colosso: **+2 corações permanentes**, até +6 |
 
 <div class="recipes" markdown="0">{{receita:amethyst_apple}}{{receita:arcane_amethyst_potion}}{{receita:amethyst_fragment}}</div>

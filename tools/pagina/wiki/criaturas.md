@@ -11,7 +11,7 @@ Toque numa criatura para ver a ficha completa: vida, dano, onde encontrar e como
 
 | Criatura | Tipo | Onde aparece |
 |---|---|---|
-| {{entidade:amethyst_guardian}} | Companheiro | Ritual de invocação, ou preso nos santuários |
+| {{entidade:amethyst_guardian}} | Companheiro | Só pelo ritual de invocação |
 | {{entidade:amethyst_colossus}} | Chefe | Arena do Santuário do Geodo, ou invocado no altar |
 | {{entidade:amethyst_spirit}} | Monstro | Invocado pelo Colosso, e nas salas dos santuários |
 | {{entidade:amethyst_bolt}} | Projétil | Disparado pelo Guardião e pelos itens mágicos |

@@ -5,6 +5,14 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 
 ---
 
+## [1.7.5-alpha] — O Guardião só nasce no ritual
+### Alterado
+- **O Guardião de Ametista não aparece mais nos Santuários do Geodo.** Ele só pode ser invocado no ritual da Essência de Cristal.
+  - A cela agora guarda um cristal de ametista atrás das grades, e o Jardim de Cristal ficou só com os cristais.
+  - Guardiões sem dono que já tinham nascido em santuários de mundos antigos somem ao carregar. Guardiões que já são seus não mudam.
+- Removida a conquista *Libertação* (agora são 22 conquistas).
+- Grimório, wiki e site atualizados.
+
 ## [1.7.4-alpha] — Corrige o fechamento ao abrir o jogo (1.7.3)
 ### Corrigido
 - **A 1.7.3 fechava ao abrir o jogo** ("Registries are not available in this context"). O bloqueio do Escudo de Ametista agora é montado quando o mundo carrega os dados do jogo, sem depender do escudo vanilla. Se o formato do jogo mudar no futuro, o escudo usa uma versão mais simples do bloqueio em vez de travar.
