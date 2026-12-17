@@ -4,7 +4,6 @@ import com.geckolib.animatable.GeoEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.util.GeckoLibUtil;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
@@ -19,11 +18,16 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
         this.nome = nome;
     }
 
-    /** O golpe corpo a corpo toca a animação de ataque (a GeckoLib sincroniza com o cliente). */
+    private boolean balancava;
+
+    /** O golpe corpo a corpo (início do "swing") toca a animação de ataque; a GeckoLib sincroniza com o cliente. */
     @Override
-    public void swing(InteractionHand hand) {
-        super.swing(hand);
-        if (!this.level().isClientSide()) this.triggerAnim("attack", "attack");
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide()) {
+            if (this.swinging && !balancava) this.triggerAnim("attack", "attack");
+            balancava = this.swinging;
+        }
     }
 
     @Override
