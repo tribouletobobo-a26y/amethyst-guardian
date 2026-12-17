@@ -21,3 +21,6 @@ Toque numa criatura para ver a ficha completa: vida, dano, onde encontrar e como
 | {{entidade:amethyst_bolt}} | Projétil | Disparado pelo Guardião e pelos itens mágicos |
 
 <img class="shot" src="../criaturas.png" alt="As quatro criaturas do Santuário do Geodo">
+
+## Ovos de geração
+As 4 criaturas do santuário têm **ovo de geração** na aba do mod (modo criativo), desde a 1.8.9.
