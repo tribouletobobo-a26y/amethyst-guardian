@@ -275,13 +275,66 @@ Explicação completa e como se defender: [Colosso de Ametista](colosso.html).
         attrs=[('Vida', 14), ('Dano', '4 (mais, se estiver armado)'), ('Voa e atravessa paredes', 'Sim'), ('Duração', '30 s (quando invocado pelo Colosso)')],
         corpo='''## Onde aparece
 - **Chamado dos Espíritos:** o [Colosso](entidade-amethyst_colossus.html) invoca 4 deles na fase 2 e 5 na fase 3. Esses somem sozinhos depois de **30 segundos**.
-- **Santuário do Geodo:** ficam de guarda no arquivo, na tesouraria e nas encruzilhadas. Esses **não** somem.
+- **Santuário do Geodo:** ficam de guarda nas bibliotecas, tesourarias, criptas, encruzilhadas e no caminho principal. Esses **não** somem.
 
 ## Como lidar
 São rápidos, mas têm pouca vida. Fique de costas para uma parede para não ser cercado e acabe com eles antes de voltar para o chefe.
 
 > Por dentro, o Espírito é um *vex* do Minecraft com outro nome.''',
         ver=[('santuario.html', 'Santuário do Geodo'), ('colosso.html', 'Colosso de Ametista')]),
+    # criaturas do santuário (1.8.0)
+    'amethyst_skeleton': dict(
+        nome='Esqueleto de Ametista', cat='Monstro', icone='amethyst_skeleton_icon', img='../img/criatura_amethyst_skeleton.png',
+        desc='Esqueleto com ossos lilás, coroa de cristal e uma **espada de cristal**. Guarda as prisões, refeitórios, escadarias e corredores.',
+        attrs=[('Vida', 26), ('Dano', 6), ('Armadura', 4), ('Morto-vivo', 'Sim (Julgamento funciona)')],
+        corpo='''## Onde aparece
+Em todos os andares do [Santuário do Geodo](santuario.html): nas **prisões** e **refeitórios** (1 a 2), no **caminho principal**, às vezes nos **corredores** e no topo das **escadarias**.
+
+## Como lidar
+Bate forte, mas é lento para virar. Um escudo segura bem os golpes da espada. Machados e o encantamento **Julgamento** rendem mais.
+
+## O que solta
+0 a 2 ossos, 0 a 2 fragmentos de ametista e, às vezes, um [Fragmento de Ametista](item-amethyst_fragment.html).''',
+        ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
+    'geode_golem': dict(
+        nome='Golem de Geodo', cat='Monstro', icone='geode_golem_icon', img='../img/criatura_geode_golem.png',
+        desc='Gigante de basalto e calcita com um **geodo aberto no peito** e cristais nas costas. Lento, mas cada soco joga você longe.',
+        attrs=[('Vida', 90), ('Dano', 11), ('Armadura', 10), ('Empurrão', 'Forte'), ('Resistência a empurrão', 'Total')],
+        corpo='''## Onde aparece
+Protege as **tesourarias** e às vezes as **encruzilhadas** do [Santuário do Geodo](santuario.html).
+
+## Como lidar
+Ele é lento: ataque e recue. Lute longe de buracos e de lava, porque o soco empurra muito. Arcos e magia funcionam bem.
+
+## O que solta
+2 a 5 fragmentos de ametista, 1 a 3 calcitas, 1 a 2 [Fragmentos de Ametista](item-amethyst_fragment.html) e, às vezes, uma [Barra de Ametista Refinada](item-refined_amethyst_ingot.html).''',
+        ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
+    'crystal_spider': dict(
+        nome='Aranha de Cristal', cat='Monstro', icone='crystal_spider_icon', img='../img/criatura_crystal_spider.png',
+        desc='Aranha escura com cristais crescendo no abdômen. **Rápida**, pula em você e **sobe paredes**.',
+        attrs=[('Vida', 20), ('Dano', 4), ('Velocidade', 'Alta'), ('Sobe paredes', 'Sim'), ('Artrópode', 'Sim (Ruína dos Artrópodes funciona)')],
+        corpo='''## Onde aparece
+Nas **criptas** (2 a 3), nos **jardins de cristal** e nos **laboratórios** do [Santuário do Geodo](santuario.html).
+
+## Como lidar
+Não fuja em linha reta: ela é mais rápida que você. Fique num canto e golpeie quando ela pular.
+
+## O que solta
+0 a 2 linhas, 1 a 2 fragmentos de ametista e, às vezes, um olho de aranha.''',
+        ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
+    'phantom_sentinel': dict(
+        nome='Sentinela Fantasma', cat='Monstro', icone='phantom_sentinel_icon', img='../img/criatura_phantom_sentinel.png',
+        desc='Espírito encapuzado que **flutua** com cristais girando à sua volta e dispara **rajadas de ametista** de longe.',
+        attrs=[('Vida', 22), ('Dano da rajada', 5), ('Voa', 'Sim (não atravessa paredes)'), ('Distância', 'Fica a uns 6 blocos')],
+        corpo='''## Onde aparece
+Nas **bibliotecas** e **capelas** e às vezes nos **laboratórios** do [Santuário do Geodo](santuario.html).
+
+## Como lidar
+Ela foge para manter distância. Use arco, besta ou magia, ou encurrale-a num canto. Quebre a linha de visão atrás de uma estante para ela parar de atirar.
+
+## O que solta
+1 a 3 fragmentos de ametista e, às vezes, um [Fragmento de Ametista](item-amethyst_fragment.html) ou um [Cristal Arcano](item-arcane_crystal.html).''',
+        ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
     'amethyst_bolt': dict(
         nome='Projétil de Ametista', cat='Projétil', icone='arcane_crystal', img=None,
         desc='Bola de cristal brilhante disparada pelo Guardião e pelos itens mágicos. Some depois de 3 segundos de voo.',

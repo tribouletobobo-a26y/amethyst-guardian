@@ -70,7 +70,7 @@ def face(img, tex, o, a, b, luz):
 
 def render(n, titulo):
     t = read(os.path.join(EST, n + '.nbt')); sx, sy, sz = t['size']; pal = t['palette']
-    cut = min(sy - 1, 6 if n != 'arena' else 8)
+    cut = min(sy - 1, 7 if n.startswith('room') else 22 if n.startswith(('stairs', 'spiral')) else 6)
     W = int((sx + sz) * S * 0.87) + 60; H = int((sx + sz) * S * 0.5 + cut * S) + 90
     im = Image.new('RGBA', (W, H), (24, 24, 32, 255))
     def P(x, y, z): return (W / 2 + (x - z) * S * 0.87, 70 + (x + z) * S * 0.5 - y * S + cut * S)
@@ -91,23 +91,24 @@ def render(n, titulo):
     dr = ImageDraw.Draw(im); fp = ImageFont.truetype(FONTE, 13)
     for e in t['entities']:
         x, y, z = e['pos']; px, py = P(x, y + 1, z); nm = e['nbt']['id'].split(':')[1]
-        cor, txt = {'amethyst_colossus': ((255, 90, 90), 'Colosso'), 'vex': ((130, 205, 255), 'Espírito')}.get(nm, ((90, 255, 160), nm))
+        cor, txt = {'amethyst_colossus': ((255, 90, 90), 'Colosso'), 'vex': ((130, 205, 255), 'Espírito'), 'amethyst_skeleton': ((240, 240, 250), 'Esqueleto'),
+                    'geode_golem': ((255, 175, 70), 'Golem'), 'crystal_spider': ((215, 120, 255), 'Aranha'), 'phantom_sentinel': ((100, 255, 210), 'Sentinela')}.get(nm, ((90, 255, 160), nm))
         r = 9 if 'colossus' in nm else 6
         dr.ellipse((px - r, py - r, px + r, py + r), fill=cor, outline=(0, 0, 0)); dr.text((px + r + 3, py - 8), txt, fill=cor, font=fp, stroke_width=2, stroke_fill=(0, 0, 0))
     dr.text((16, 14), titulo, fill=(235, 215, 255), font=ImageFont.truetype(FONTE, 24))
     return im
 
-SALAS = [('vestibule', 'Vestíbulo'), ('path_1', 'Caminho principal'), ('junction', 'Encruzilhada'),
-         ('room_cage', 'Prisão'), ('room_archive', 'Biblioteca'), ('room_treasury', 'Tesouraria'),
-         ('room_garden', 'Jardim de Cristal'), ('room_chapel', 'Capela (nova)'), ('room_crypt', 'Cripta (nova)'),
-         ('room_alchemy', 'Laboratório (novo)'), ('room_dining', 'Refeitório (novo)'), ('corridor', 'Corredor')]
+SALAS = [('room_archive_a', 'Biblioteca'), ('room_chapel_a', 'Capela'), ('room_dining_a', 'Refeitório'),
+         ('room_cage_b', 'Prisão'), ('room_alchemy_b', 'Laboratório'), ('room_treasury_b', 'Tesouraria'),
+         ('room_crypt_c', 'Cripta'), ('room_garden_a', 'Jardim de Cristal'), ('spiral_down_ab', 'Escada em caracol'),
+         ('stairs_main_1', 'Grande escadaria'), ('vestibule', 'Vestíbulo'), ('junction_a', 'Encruzilhada')]
 
 if __name__ == '__main__':
     ims = [render(n, t) for n, t in SALAS]
     col = 3; cw = max(i.width for i in ims); linhas = [ims[k:k + col] for k in range(0, len(ims), col)]
     H = sum(max(i.height for i in l) for l in linhas) + 70
     sheet = Image.new('RGBA', (cw * col, H), (24, 24, 32, 255)); dr = ImageDraw.Draw(sheet)
-    dr.text((20, 18), 'Santuário do Geodo — salas da 1.7.7 (paredes da frente cortadas)', fill=(255, 255, 255), font=ImageFont.truetype(FONTE, 30))
+    dr.text((20, 18), 'Santuário do Geodo 1.8.0 — salas maiores, escadas e criaturas (paredes da frente cortadas)', fill=(255, 255, 255), font=ImageFont.truetype(FONTE, 30))
     y = 70
     for l in linhas:
         for k, i in enumerate(l): sheet.paste(i, (k * cw + (cw - i.width) // 2, y))

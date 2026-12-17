@@ -260,8 +260,17 @@ if __name__ == '__main__':
         json.dump(geo(cr, tex), open(os.path.join(A, 'geckolib/models/entity', n + '.geo.json'), 'w'), indent=1)
         json.dump(anims(cr), open(os.path.join(A, 'geckolib/animations/entity', n + '.animation.json'), 'w'), indent=1)
         tex.save(os.path.join(A, 'textures/entity', n + '.png')); glow.save(os.path.join(A, 'textures/entity', n + '_glowmask.png'))
-        prev.append((n, previa(cr, tex)))
+        im = previa(cr, tex); prev.append((n, im))
+        os.makedirs(os.path.join(RAIZ, 'docs/img'), exist_ok=True); im.convert('RGB').save(os.path.join(RAIZ, 'docs/img', 'criatura_%s.png' % n))
+        # ícone 64x64 (fundo transparente) para a wiki
+        bg = im.getpixel((0, 0)); ic = im.copy(); px = ic.load()
+        for y in range(ic.height):
+            for x in range(ic.width):
+                if px[x, y][:3] == bg[:3]: px[x, y] = (0, 0, 0, 0)
+        ic = ic.crop(ic.getbbox()); lado = max(ic.size); q = Image.new('RGBA', (lado, lado)); q.paste(ic, ((lado - ic.width) // 2, (lado - ic.height) // 2))
+        q.resize((64, 64), Image.LANCZOS).save(os.path.join(A, 'textures/item', n + '_icon.png'))
     f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 20)
+    prev = [(n, i if i.width >= 280 else (lambda c: (c.paste(i, ((280 - i.width) // 2, 0)), c)[1])(Image.new('RGBA', (280, i.height), (24, 24, 32, 255)))) for n, i in prev]
     W = sum(i.width for _, i in prev) + 20 * len(prev); H = max(i.height for _, i in prev) + 20
     sheet = Image.new('RGB', (W, H), (24, 24, 32)); x = 10
     for n, i in prev:

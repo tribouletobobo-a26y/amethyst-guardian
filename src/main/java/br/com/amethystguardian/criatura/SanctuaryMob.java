@@ -26,7 +26,7 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
         super.tick();
         if (!this.level().isClientSide()) {
             int golpe = this.getLastHurtMobTimestamp();
-            if (golpe != ultimoGolpe && ultimoGolpe != 0) this.triggerAnim("attack", "attack");
+            if (golpe != ultimoGolpe && golpe > 0) this.triggerAnim("attack", "attack");
             if (golpe != ultimoGolpe) ultimoGolpe = golpe;
         }
     }

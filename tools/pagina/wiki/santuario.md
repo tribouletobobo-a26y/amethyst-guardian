@@ -5,15 +5,19 @@ ordem: 3
 icone: amethyst_altar
 resumo: A estrutura subterrânea do mod: onde aparece, como achar, cada sala, os mobs, o saque e as conquistas.
 ---
-<img class="shot" src="../santuario_mapa.png" alt="Mapa de um Santuário do Geodo visto de cima">
+<img class="shot" src="../santuario_mapa.png" alt="Os 3 andares de um Santuário do Geodo vistos de cima">
 
 O **Santuário do Geodo** é uma estrutura **subterrânea** gerada com o mundo, no estilo de uma fortaleza (stronghold).
 
 ## Onde aparece
-- **Profundidade:** entre **y −20 e −42**, nas camadas de ardósia.
+- **Profundidade:** o santuário tem **3 andares**. O de cima fica entre **y −12 e 4**, o do meio **14 blocos abaixo** e o de baixo mais 14 abaixo (até uns y −40).
 - **Frequência:** um santuário a cada **~44 chunks**, ou uns 700 blocos, em qualquer bioma da superfície.
-- **Montagem:** o jogo monta cada um peça por peça, então **nenhum é igual**. É um **labirinto grande**: de **13 a 30 salas** (média de 20), com uns 80 trechos entre corredores, encruzilhadas e salas, espalhados por até ~230 blocos.
-- **A arena fica escondida:** tudo começa num **vestíbulo**, e um **caminho principal** de 4 trechos leva até a arena, uns 100 blocos à frente. Cada trecho abre um desvio para o labirinto, e o resto do santuário se espalha em volta. Quem cai no santuário por uma caverna precisa achar o caminho certo até o Colosso.
+- **Montagem:** o jogo monta cada um peça por peça, então **nenhum é igual**. É um **labirinto grande** como uma fortaleza: de **15 a 38 salas** (média de 25), com uns 140 trechos entre salas, corredores, encruzilhadas e escadarias.
+- **Andares:** os corredores de cada andar levam a **escadarias retas** e **escadas em caracol** que sobem ou descem para os outros andares. Cada andar tem as suas salas:
+  - **Andar de cima:** biblioteca, capela, refeitório e jardim.
+  - **Andar do meio:** prisão, laboratório, tesouraria, biblioteca e refeitório.
+  - **Andar de baixo:** cripta, prisão, tesouraria, jardim, capela e a **arena do Colosso**.
+- **A arena fica no fundo:** tudo começa num **vestíbulo** no andar de cima. O **caminho principal** atravessa o andar de cima, desce uma **grande escadaria**, cruza o andar do meio, desce outra escadaria e chega à arena, no andar de baixo. Cada trecho abre um desvio para o labirinto.
 - **Mundos antigos:** ele só aparece em **chunks novos**. Num mundo já existente, explore áreas que você ainda não visitou.
 
 **Para achar rápido:**
@@ -25,23 +29,33 @@ O **Santuário do Geodo** é uma estrutura **subterrânea** gerada com o mundo, 
 
 | Sala | O que tem |
 |---|---|
-| **Vestíbulo** (início) | Piso em xadrez, 4 colunas entalhadas, **fonte de geodo** no centro com lustre, baú, barril, estandartes e arandelas; dá no caminho principal e em três corredores |
-| **Caminho principal** | 4 trechos longos com **passadeira roxa**, colunas, arandelas, lustres e cristais; às vezes um Espírito e um desvio para o labirinto em cada um |
-| **Arena** (fim do caminho, 25×14×25) | Cúpula de ladrilhos de ardósia, anel de calcita, pilares com braseiros, cristais gigantes, **lustres de corrente longa**, tapete até o **Altar de Ametista**, o **Colosso adormecido** e estandartes |
-| **Corredor** | Piso polido, cristais nas paredes, lustre no meio; às vezes teias e caveiras |
-| **Encruzilhada** | **Estrela de ametista** no piso, quatro colunas, braseiro, 2 lustres e um **Espírito** de guarda; abre três caminhos |
-| **Prisão** | Cela central com um **cristal selado**, celas pequenas nas paredes com correntes, ossos e caveiras, baú, atril e barril |
-| **Biblioteca** | Paredes de estantes (com estantes entalhadas), estantes centrais com velas, mesas de leitura com bancos, mesa de encantamento, atril, 2 baús e 2 **Espíritos** |
-| **Tesouraria** | Pedestal com o **baú rico**, montes de ouro, potes decorados, trono, estandartes, 4 lustres, 2 baús e 3 **Espíritos** |
-| **Jardim de Cristal** | Musgo, azaleias, flor de esporos, **laguinho** com borda de geodo, brotos e aglomerados de ametista e cristal gigante no centro |
-| **Capela** (nova) | Fileiras de **bancos**, tapete até o altar, presbitério entalhado com velas e estandartes, **vitrais roxos** e lustres |
-| **Cripta** (nova) | 4 **sarcófagos** de ametista com velas, nichos com caveiras e ossos, teias, lustre, baú e um **Espírito** |
-| **Laboratório** (novo) | Bancada com **suportes de poção**, velas e potes, caldeirões com água, prateleiras de parede, barris e baú |
-| **Refeitório** (novo) | **Mesa comprida** com bancos, bolos com vela, fornos e defumadores, barris empilhados, prateleira e 3 lustres |
+| **Vestíbulo** (início, andar de cima) | Piso em xadrez, 4 colunas entalhadas, **fonte de geodo** com lustre, baú, barril, estandartes e arandelas; dá no caminho principal e em três corredores |
+| **Caminho principal** | 4 trechos longos com **passadeira roxa**, colunas, arandelas, lustres e cristais, um **Esqueleto** de guarda e às vezes um Espírito; cada um tem um desvio para o labirinto |
+| **Grande escadaria** | 2 escadarias largas que levam o caminho principal de um andar para o de baixo |
+| **Escadarias e escadas em caracol** | Ligam os corredores de um andar ao andar de cima ou de baixo; as em caracol giram em volta de um pilar de ametista |
+| **Arena** (andar de baixo, 25×14×25) | Cúpula de ladrilhos de ardósia, anel de calcita, pilares com braseiros, cristais gigantes, **lustres de corrente longa**, tapete até o **Altar de Ametista**, o **Colosso adormecido** e estandartes |
+| **Corredor** | Piso polido, cristais nas paredes, lustre no meio; às vezes teias, caveiras e um Esqueleto |
+| **Encruzilhada** | **Estrela de ametista** no piso, quatro colunas, braseiro, 2 lustres, um **Espírito** e às vezes um **Golem de Geodo**; abre três caminhos |
+
+As salas agora têm **19×19 blocos e 11 de altura**, com colunas nos cantos e arandelas nas paredes.
+
+| Sala | O que tem | Criaturas |
+|---|---|---|
+| **Prisão** | Cela central com um **cristal selado**, celas pequenas nas paredes com correntes, ossos e caveiras, baú, atril e barril | 1 a 2 Esqueletos |
+| **Biblioteca** | Paredes de estantes (com estantes entalhadas), estantes centrais com velas, mesas de leitura com bancos, mesa de encantamento, atril e 2 baús | 1 a 2 Sentinelas |
+| **Tesouraria** | Pedestal com o **baú rico**, montes de ouro, potes decorados, trono, estandartes, 4 lustres e 2 baús | 1 Golem e às vezes 1 Esqueleto |
+| **Jardim de Cristal** | Musgo, azaleias, flor de esporos, **laguinho** com borda de geodo, brotos e aglomerados de ametista e cristal gigante no centro | 1 a 2 Aranhas |
+| **Capela** | Fileiras de **bancos**, tapete até o altar, presbitério entalhado com velas e estandartes, **vitrais roxos** e lustres | 1 a 2 Sentinelas |
+| **Cripta** | 4 **sarcófagos** de ametista com velas, nichos com caveiras e ossos, teias, lustre e baú | 2 a 3 Aranhas e 1 Esqueleto |
+| **Laboratório** | Bancada com **suportes de poção**, velas e potes, caldeirões com água, prateleiras de parede, barris e baú | 1 Aranha e às vezes 1 Sentinela |
+| **Refeitório** | **Mesa comprida** com bancos, bolos com vela, fornos e defumadores, barris empilhados, prateleira e 3 lustres | 1 a 2 Esqueletos |
+
+| Peça | O que tem |
+|---|---|
 | **Pequeno santuário** | Final de caminho com baú e braseiros |
 | **Desmoronamento** | Final de corredor com entulho e um cristal |
 
-<img class="shot" src="../santuario_pecas.png" alt="As peças do santuário em vista isométrica">
+<img class="shot" src="../santuario_salas.png" alt="As salas do santuário por dentro">
 
 ## Os mobs
 
@@ -49,7 +63,19 @@ O **Santuário do Geodo** é uma estrutura **subterrânea** gerada com o mundo, 
 Ele acorda quando você chega a 11 blocos e à vista. Veja [Colosso de Ametista](colosso.html). Depois de vencido, o **altar da arena** aceita o **Selo do Geodo** para invocá-lo de novo.
 
 ### Espíritos de Ametista
-Guardam o arquivo, a tesouraria e as encruzilhadas. Atravessam paredes, então fique atento.
+Guardam bibliotecas, tesourarias, criptas, encruzilhadas e o caminho principal. Atravessam paredes, então fique atento.
+
+### Criaturas do santuário
+<img class="shot" src="../criaturas.png" alt="As quatro criaturas do santuário">
+
+| Criatura | Vida | Onde fica |
+|---|:-:|---|
+| {{entidade:amethyst_skeleton}} | 26 | Prisões, refeitórios, caminho principal, escadarias e corredores |
+| {{entidade:geode_golem}} | 90 | Tesourarias e encruzilhadas |
+| {{entidade:crystal_spider}} | 20 | Criptas, jardins e laboratórios |
+| {{entidade:phantom_sentinel}} | 22 | Bibliotecas, capelas e laboratórios |
+
+Elas nascem com o santuário e **não somem** sozinhas.
 
 ## Saque
 
