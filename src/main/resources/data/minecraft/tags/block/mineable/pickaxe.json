@@ -5,6 +5,13 @@
     "amethystguardian:amethyst_pillar",
     "amethystguardian:amethyst_brazier",
     "amethystguardian:amethyst_standard",
-    "amethystguardian:amethyst_throne"
+    "amethystguardian:amethyst_throne",
+    "amethystguardian:amethyst_bricks",
+    "amethystguardian:amethyst_brick_stairs",
+    "amethystguardian:amethyst_brick_slab",
+    "amethystguardian:polished_amethyst",
+    "amethystguardian:chiseled_amethyst",
+    "amethystguardian:geode_amethyst",
+    "amethystguardian:amethyst_lantern"
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BCB",
+    "CAC",
+    "BCB"
+  ],
+  "key": {
+    "B": "minecraft:smooth_basalt",
+    "C": "minecraft:calcite",
+    "A": "minecraft:amethyst_block"
+  },
+  "result": {
+    "id": "amethystguardian:geode_amethyst",
+    "count": 4
+  }
+}

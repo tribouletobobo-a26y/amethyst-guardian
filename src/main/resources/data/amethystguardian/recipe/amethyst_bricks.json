@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_block"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_bricks",
+    "count": 4
+  }
+}

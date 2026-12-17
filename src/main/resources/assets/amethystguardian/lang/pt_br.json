@@ -151,5 +151,12 @@
   "subtitles.amethystguardian.scythe_assemble": "Foice se monta",
   "subtitles.amethystguardian.scythe_break": "Foice racha",
   "advancements.amethystguardian.sanctuary_found.title": "Santuário do Geodo",
-  "advancements.amethystguardian.sanctuary_found.description": "Encontre um Santuário do Geodo nas profundezas"
+  "advancements.amethystguardian.sanctuary_found.description": "Encontre um Santuário do Geodo nas profundezas",
+  "block.amethystguardian.amethyst_bricks": "Tijolos de Ametista",
+  "block.amethystguardian.amethyst_brick_stairs": "Escada de Tijolos de Ametista",
+  "block.amethystguardian.amethyst_brick_slab": "Laje de Tijolos de Ametista",
+  "block.amethystguardian.polished_amethyst": "Ametista Polida",
+  "block.amethystguardian.chiseled_amethyst": "Ametista Entalhada",
+  "block.amethystguardian.geode_amethyst": "Bloco de Geodo",
+  "block.amethystguardian.amethyst_lantern": "Lanterna de Ametista"
 }

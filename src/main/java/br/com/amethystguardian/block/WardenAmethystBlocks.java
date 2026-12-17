@@ -140,6 +140,22 @@ public final class WardenAmethystBlocks {
     public static final Block THRONE = register("amethyst_throne",
             p -> new FacingDecorBlock(p, Fx.THRONE, Block.box(0, 0, 0, 16, 16, 16)), base(7));
 
+    // ------------------------------------------------------------------ blocos de construção (decoração dos santuários)
+    private static BlockBehaviour.Properties pedra() {
+        return BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops();
+    }
+
+    public static final Block BRICKS = register("amethyst_bricks", Block::new, pedra());
+    public static final Block BRICK_STAIRS = register("amethyst_brick_stairs",
+            p -> new net.minecraft.world.level.block.StairBlock(BRICKS.defaultBlockState(), p), pedra());
+    public static final Block BRICK_SLAB = register("amethyst_brick_slab", net.minecraft.world.level.block.SlabBlock::new, pedra());
+    public static final Block POLISHED = register("polished_amethyst", Block::new, pedra());
+    public static final Block CHISELED = register("chiseled_amethyst", Block::new, pedra());
+    public static final Block GEODE = register("geode_amethyst", Block::new, pedra());
+    public static final Block LANTERN = register("amethyst_lantern", net.minecraft.world.level.block.LanternBlock::new,
+            BlockBehaviour.Properties.of().strength(3.5F).sound(SoundType.LANTERN).lightLevel(s -> 15).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+
     // ------------------------------------------------------------------ VFX/SFX contínuos (cliente)
     static void decorParticles(Fx fx, Level level, BlockPos pos, RandomSource r) {
         double cx = pos.getX() + 0.5D, cy = pos.getY(), cz = pos.getZ() + 0.5D;

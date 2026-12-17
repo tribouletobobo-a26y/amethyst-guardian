@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "amethystguardian:block/amethyst_bricks",
+    "top": "amethystguardian:block/amethyst_bricks",
+    "side": "amethystguardian:block/amethyst_bricks"
+  }
+}

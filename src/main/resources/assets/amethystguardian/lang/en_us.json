@@ -151,5 +151,12 @@
   "subtitles.amethystguardian.scythe_assemble": "Scythe assembles",
   "subtitles.amethystguardian.scythe_break": "Scythe cracks",
   "advancements.amethystguardian.sanctuary_found.title": "Geode Sanctuary",
-  "advancements.amethystguardian.sanctuary_found.description": "Find a Geode Sanctuary in the depths"
+  "advancements.amethystguardian.sanctuary_found.description": "Find a Geode Sanctuary in the depths",
+  "block.amethystguardian.amethyst_bricks": "Amethyst Bricks",
+  "block.amethystguardian.amethyst_brick_stairs": "Amethyst Brick Stairs",
+  "block.amethystguardian.amethyst_brick_slab": "Amethyst Brick Slab",
+  "block.amethystguardian.polished_amethyst": "Polished Amethyst",
+  "block.amethystguardian.chiseled_amethyst": "Chiseled Amethyst",
+  "block.amethystguardian.geode_amethyst": "Geode Block",
+  "block.amethystguardian.amethyst_lantern": "Amethyst Lantern"
 }

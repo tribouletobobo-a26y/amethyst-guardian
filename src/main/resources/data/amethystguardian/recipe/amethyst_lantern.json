@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NNN",
+    "NSN",
+    "NNN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "S": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_lantern",
+    "count": 1
+  }
+}
