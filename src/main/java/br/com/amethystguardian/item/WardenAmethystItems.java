@@ -117,10 +117,10 @@ public final class WardenAmethystItems {
     // ================================================================== defesa
     /** Escudo de Ametista: mesmo bloqueio do escudo comum + reflexo de cristal no atacante. */
     public static final Item AMETHYST_SHIELD = simple("amethyst_shield", new Item.Properties().durability(820)
-            .component(DataComponents.BLOCKS_ATTACKS, Items.SHIELD.components().get(DataComponents.BLOCKS_ATTACKS)));
+            .delayedComponent(DataComponents.BLOCKS_ATTACKS, ctx -> Items.SHIELD.components().get(DataComponents.BLOCKS_ATTACKS)));   // lido só quando os componentes já existem
     /** Totem de Ametista: funciona como o Totem da Imortalidade, com explosão de cristais. */
     public static final Item AMETHYST_TOTEM = simple("amethyst_totem", new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)
-            .component(DataComponents.DEATH_PROTECTION, Items.TOTEM_OF_UNDYING.components().get(DataComponents.DEATH_PROTECTION)));
+            .component(DataComponents.DEATH_PROTECTION, net.minecraft.world.item.component.DeathProtection.TOTEM_OF_UNDYING));
     public static final Item AMETHYST_AMULET = simple("amethyst_amulet", new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
     // ================================================================== acessórios (funcionam equipados nos slots de acessório)
