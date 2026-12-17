@@ -191,12 +191,17 @@ def anim_esqueleto(m):
     a.onda('cape', 'rotation', (4, 0, 1), 1, 0.7); a.onda('pano', 'rotation', (-3, 0, 0), 1, 1.1); a.onda('pano_t', 'rotation', (3, 0, 0), 1, 1.4)
     a.K('heart', 'scale', [(0, (0, 0, 0)), (0.2, (0.18, 0.18, 0.18), 'out'), (0.45, (0, 0, 0)), (0.65, (0.1, 0.1, 0.1), 'out'), (0.9, (0, 0, 0)), (3, (0, 0, 0))])
     a = Anim(m, 'walk', 1.0, True); esconde_flecha(a)
-    a.sym('leg', 'rotation', [(0, (28, 0, 0), 'sine'), (0.5, (-28, 0, 0), 'sine'), (1, (28, 0, 0), 'sine')])
-    a.K('shin_r', 'rotation', [(0, (-4, 0, 0)), (0.25, (-6, 0, 0)), (0.7, (-38, 0, 0)), (1, (-4, 0, 0))])
-    a.K('shin_l', 'rotation', [(0, (-38, 0, 0)), (0.2, (-4, 0, 0)), (0.75, (-6, 0, 0)), (1, (-38, 0, 0))])
-    a.K('arm_r', 'rotation', [(0, (-12, 0, 0), 'sine'), (0.5, (14, 0, 0), 'sine'), (1, (-12, 0, 0), 'sine')])
-    a.K('arm_l', 'rotation', [(0, (24, 0, 0), 'sine'), (0.5, (-24, 0, 0), 'sine'), (1, (24, 0, 0), 'sine')])
-    a.onda('body', 'position', (0, 0.6, 0), 2, 1.2); a.onda('chest', 'rotation', (0, 6, 2), 1)
+    W = 2 * math.pi
+    for s_, l in ((1, 'r'), (-1, 'l')):                      # pernas alternadas (a esquerda meio ciclo atrás)
+        a.add('leg_' + l, 'rotation', (lambda s_=s_: lambda t: [26 * s_ * math.sin(W * t), 0, 0])())
+        # o joelho dobra enquanto a perna vai para a frente (fase de balanço) e quase estica no apoio
+        a.add('shin_' + l, 'rotation', (lambda s_=s_: lambda t: [-6 - 42 * max(0.0, s_ * math.cos(W * t)) ** 1.5, 0, 0])())
+        # braço oposto à perna do mesmo lado; o do arco balança menos
+        amp = 12 if l == 'r' else 22
+        a.add('arm_' + l, 'rotation', (lambda s_=s_, amp=amp: lambda t: [-amp * s_ * math.sin(W * t), 0, 0])())
+        a.add('fore_' + l, 'rotation', (lambda s_=s_: lambda t: [-8 - 8 * max(0.0, -s_ * math.sin(W * t)), 0, 0])())
+    a.add('body', 'position', lambda t: [0, 0.6 * abs(math.cos(W * t)) - 0.4, 0]); a.onda('chest', 'rotation', (0, 6, 0), 1, math.pi)
+    a.onda('body', 'rotation', (0, 0, 2.5), 1)
     a.onda('head', 'rotation', (0, -5, -2), 1); a.onda('jaw', 'rotation', (-5, 0, 0), 2)
     a.onda('cape', 'rotation', (10, 0, 2), 2, 0.6); a.add('cape', 'rotation', lambda t: [8, 0, 0])
     a.onda('pano', 'rotation', (-10, 0, 0), 2, 0.4); a.onda('pano_t', 'rotation', (8, 0, 0), 2, 0.9)

@@ -5,6 +5,10 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 
 ---
 
+## [1.9.2-alpha] — Esqueleto anda direito
+### Corrigido
+- O Esqueleto de Ametista andava com as **duas pernas juntas**, como se pulasse. Agora dá passos alternados: o joelho dobra quando a perna vai para a frente, os braços balançam ao contrário das pernas e o corpo sobe e desce a cada passo.
+
 ## [1.9.1-alpha] — Esqueleto de Ametista novo
 ### Alterado
 - **O Esqueleto de Ametista foi refeito:**
