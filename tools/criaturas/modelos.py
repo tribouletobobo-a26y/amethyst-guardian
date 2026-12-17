@@ -403,5 +403,6 @@ def anim_sentinela(m):
     a.K('root', 'scale', [(0, (0, 0, 0)), (0.3, (0.1, 0.1, 0.1), 'out'), (1, (-0.97, -0.97, -0.97), 'in')])
     a.sym('arm', 'rotation', [(0, (0, 0, 0)), (0.3, (60, 0, -60), 'out'), (1, (60, 0, -80))])
 
-CRIATURAS = [esqueleto, guardiao, aranha, sentinela]
-NOMES = {'amethyst_skeleton': 'Esqueleto de Ametista', 'geode_golem': 'Guardião de Geodo', 'crystal_spider': 'Aranha de Cristal', 'phantom_sentinel': 'Sentinela Fantasma'}
+import aranha as _aranha2
+CRIATURAS = [esqueleto, guardiao, _aranha2.aranha, sentinela, _aranha2.traca]
+NOMES = {'amethyst_skeleton': 'Esqueleto de Ametista', 'geode_golem': 'Guardião de Geodo', 'crystal_spider': 'Aranha de Cristal', 'phantom_sentinel': 'Sentinela Fantasma', 'amethyst_mite': 'Traça de Ametista'}

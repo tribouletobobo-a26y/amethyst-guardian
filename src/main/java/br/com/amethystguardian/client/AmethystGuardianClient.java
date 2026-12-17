@@ -101,7 +101,9 @@ public final class AmethystGuardianClient implements ClientModInitializer {
         EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.GEODE_GOLEM,
                 ctx -> new SanctuaryCreatureRenderer<>(ctx, "geode_golem", 1.1F));
         EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.CRYSTAL_SPIDER,
-                ctx -> new SanctuaryCreatureRenderer<>(ctx, "crystal_spider", 0.8F));
+                ctx -> new SanctuaryCreatureRenderer<>(ctx, "crystal_spider", 0.9F));
+        EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.AMETHYST_MITE,
+                ctx -> new SanctuaryCreatureRenderer<>(ctx, "amethyst_mite", 0.3F));
         EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.PHANTOM_SENTINEL,
                 ctx -> new SanctuaryCreatureRenderer<>(ctx, "phantom_sentinel", 0.4F));
         // Grimório: clique direito no item abre o livro-guia (somente no cliente).

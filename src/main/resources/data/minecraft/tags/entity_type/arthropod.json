@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "amethystguardian:crystal_spider"
+    "amethystguardian:crystal_spider",
+    "amethystguardian:amethyst_mite"
   ]
 }

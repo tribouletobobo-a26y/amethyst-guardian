@@ -25,6 +25,8 @@ public final class SanctuaryCreatures {
             EntityType.Builder.<GeodeGolemEntity>of(GeodeGolemEntity::new, MobCategory.MONSTER).sized(1.9F, 1.7F).clientTrackingRange(10));
     public static final EntityType<CrystalSpiderEntity> CRYSTAL_SPIDER = registrar("crystal_spider",
             EntityType.Builder.<CrystalSpiderEntity>of(CrystalSpiderEntity::new, MobCategory.MONSTER).sized(1.5F, 1.0F).clientTrackingRange(8));
+    public static final EntityType<AmethystMiteEntity> AMETHYST_MITE = registrar("amethyst_mite",
+            EntityType.Builder.<AmethystMiteEntity>of(AmethystMiteEntity::new, MobCategory.MONSTER).sized(0.5F, 0.35F).clientTrackingRange(8));
     public static final EntityType<PhantomSentinelEntity> PHANTOM_SENTINEL = registrar("phantom_sentinel",
             EntityType.Builder.<PhantomSentinelEntity>of(PhantomSentinelEntity::new, MobCategory.MONSTER).sized(0.8F, 2.0F).clientTrackingRange(8));
 
@@ -49,13 +51,15 @@ public final class SanctuaryCreatures {
     }
     public static final net.minecraft.world.item.Item[] OVOS = {
             ovo("amethyst_skeleton", AMETHYST_SKELETON), ovo("geode_golem", GEODE_GOLEM),
-            ovo("crystal_spider", CRYSTAL_SPIDER), ovo("phantom_sentinel", PHANTOM_SENTINEL)};
+            ovo("crystal_spider", CRYSTAL_SPIDER), ovo("phantom_sentinel", PHANTOM_SENTINEL),
+            ovo("amethyst_mite", AMETHYST_MITE)};
 
     public static void init() {
         regrasDeNascimento();
         FabricDefaultAttributeRegistry.register(AMETHYST_SKELETON, AmethystSkeletonEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(GEODE_GOLEM, GeodeGolemEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CRYSTAL_SPIDER, CrystalSpiderEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(AMETHYST_MITE, AmethystMiteEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(PHANTOM_SENTINEL, PhantomSentinelEntity.createAttributes());
     }
 }

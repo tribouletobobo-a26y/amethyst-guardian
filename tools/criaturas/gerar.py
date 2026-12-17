@@ -10,7 +10,7 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 A = os.path.join(RAIZ, 'src/main/resources/assets/amethystguardian')
 BB = os.path.join(RAIZ, 'blockbench/criaturas')
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-POSE_ATAQUE = {'amethyst_skeleton': 0.6, 'geode_golem': 0.4, 'crystal_spider': 0.28, 'phantom_sentinel': 0.5}
+POSE_ATAQUE = {'amethyst_skeleton': 0.6, 'geode_golem': 0.4, 'crystal_spider': 0.22, 'phantom_sentinel': 0.5, 'amethyst_mite': 0.12}
 
 if __name__ == '__main__':
     linhas = []
@@ -18,7 +18,7 @@ if __name__ == '__main__':
         m = fn(); assar(m); n = m.nome
         cubos = m.exportar(A, BB)
         print('%-18s %3d cubos, %2d ossos, textura %dx%d, animações: %s' % (n, cubos, len(m.BONES), m.TW, m.TH, ', '.join(m.ANIMS)))
-        alt = max(m.bounds[1], 1.6)
+        alt = max(m.bounds[1], 1.6) if m.nome != 'amethyst_mite' else 0.9
         esc = 230 / (alt * 16)
         kw = dict(size=(300, 300), scale=esc, center=(0, alt * 8 * 0.95, 0))
         vistas = [m.render(None, 0, 28, 10, **kw), m.render(None, 0, 200, 14, **kw),

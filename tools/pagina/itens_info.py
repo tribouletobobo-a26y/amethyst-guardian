@@ -318,17 +318,38 @@ Ele empina nas patas de trás antes de pisar com força: recue nessa hora e ataq
         ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
     'crystal_spider': dict(
         nome='Aranha de Cristal', cat='Monstro', icone='crystal_spider_icon', img='../img/criatura_crystal_spider.png',
-        desc='Aranha de pedra escura com **pernas de cristal** e um aglomerado de cristais nas costas. **Rápida**, pula em você e **sobe paredes**.',
-        attrs=[('Vida', 20), ('Dano', 4), ('Velocidade', 'Alta'), ('Sobe paredes', 'Sim'), ('Artrópode', 'Sim (Ruína dos Artrópodes funciona)')],
+        desc='Aranha de pedra escura com **patas de cristal articuladas**, 8 olhos acesos e um **saco de geodo** aceso nas costas. **Dá o bote**, **sobe paredes** e **invoca Traças de Ametista**.',
+        attrs=[('Vida', 24), ('Dano', 4), ('Armadura', 3), ('Velocidade', 'Alta'), ('Sobe paredes', 'Sim'), ('Invoca', '2–3 traças a cada ~15 s'), ('Artrópode', 'Sim (Ruína dos Artrópodes funciona)')],
         corpo='''## Onde aparece
-Nas **criptas** (2 a 3), nos **jardins de cristal** e nos **laboratórios** do [Santuário do Geodo](santuario.html).
+Nas **criptas**, nos **jardins de cristal** e nos **laboratórios** do [Santuário do Geodo](santuario.html).
+
+## Como ela luta
+- **Bote:** de 3 a 7 blocos de distância ela agacha por um instante e salta em você.
+- **Morde e recua:** depois de cada mordida, ela se afasta de lado e volta logo em seguida.
+- **Traças:** quando ergue o abdômen e o saco nas costas pulsa, vêm aí 2 ou 3 [Traças de Ametista](entidade-amethyst_mite.html).
 
 ## Como lidar
-Não fuja em linha reta: ela é mais rápida que você. Fique num canto e golpeie quando ela pular.
+- Não fuja em linha reta: ela é mais rápida que você.
+- Quando ela **agachar**, dê um passo para o lado e golpeie quando ela cair.
+- Mate-a enquanto invoca, porque ela fica parada uns 2 segundos.
+- As traças somem sozinhas em ~30 s.
 
 ## O que solta
 0 a 2 linhas, 1 a 2 fragmentos de ametista e, às vezes, um olho de aranha.''',
-        ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
+        ver=[('entidade-amethyst_mite.html', 'Traça de Ametista'), ('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
+    'amethyst_mite': dict(
+        nome='Traça de Ametista', cat='Monstro', icone='amethyst_mite_icon', img='../img/criatura_amethyst_mite.png',
+        desc='Bichinho de cristal de 3 segmentos, com espinhos de ametista nas costas. Pequeno e rápido, ataca em grupo.',
+        attrs=[('Vida', 6), ('Dano', 2), ('Tamanho', 'Meio bloco'), ('Dura', '~30 s quando invocada'), ('Artrópode', 'Sim')],
+        corpo='''## Onde aparece
+É invocada pela [Aranha de Cristal](entidade-crystal_spider.html), 2 ou 3 de cada vez. Também tem ovo de geração.
+
+## Como lidar
+Um golpe de espada quase mata uma. Golpes que acertam em área, como o da espada com varredura, limpam o grupo. As invocadas se desfazem sozinhas em cristal depois de uns 30 segundos e não dão XP.
+
+## O que solta
+Às vezes um fragmento de ametista, se morta por um jogador.''',
+        ver=[('entidade-crystal_spider.html', 'Aranha de Cristal'), ('criaturas.html', 'Criaturas')]),
     'phantom_sentinel': dict(
         nome='Sentinela Fantasma', cat='Monstro', icone='phantom_sentinel_icon', img='../img/criatura_phantom_sentinel.png',
         desc='Espírito de **capuz e manto**, com olhos acesos, cristais nos ombros e na cabeça e uma barra rasgada que pinga cristais. **Flutua** e dispara **rajadas de ametista** de longe.',

@@ -5,6 +5,61 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 
 ---
 
+## [1.9.0-alpha] — Aranha de Cristal nova e Traça de Ametista
+### Alterado
+- **A Aranha de Cristal foi refeita do zero:**
+  - Patas com 3 articulações (coxa, fêmur e tíbia de cristal), que dobram ao andar.
+  - 8 olhos acesos, palpos e presas de cristal.
+  - Nas costas, um **saco de geodo aceso** cercado por uma coroa de cristais.
+  - Textura com o dobro de detalhe.
+- **8 animações:** parada, andando (patas alternadas como numa aranha de verdade), **correndo**, mordida (empina e crava as presas), **bote**, **invocar traças**, dano e morte.
+- **IA nova (ela era burra):**
+  - Persegue correndo e sobe paredes.
+  - A 3–7 blocos, agacha e dá um **bote** em você.
+  - Depois de morder, **recua de lado** por um instante antes de voltar, em vez de ficar grudada levando golpe.
+  - Vida 24 (era 20), armadura 3.
+### Adicionado
+- **Traça de Ametista:** bichinho de cristal pequeno e rápido (vida 6, dano 2).
+  - A Aranha de Cristal **invoca 2 ou 3** a cada ~15 s de luta, se houver menos de 4 por perto.
+  - As traças invocadas se desfazem em cristal depois de ~30 s e não dão XP, para a luta não virar fazenda.
+  - Tem ovo de geração na aba do mod e conta como artrópode (Ruína dos Artrópodes funciona).
+### Corrigido
+- Os LEIA-ME das versões 1.8.3 a 1.8.9 saíram sem notas; o histórico foi completado.
+
+## [1.8.9-alpha] — Pendências
+### Adicionado
+- **Ferramentas de ametista** descascam toras (machado), fazem caminho (pá) e aram a terra (enxada).
+- **Ovos de geração** das 4 criaturas do santuário na aba do mod.
+- Quadros de puxar do **Arco de Ametista** e da besta carregada (flecha e fogos).
+
+## [1.8.8-alpha] — Armaduras novas em 3D
+### Alterado
+- **As 4 armaduras** (Ametista, Prismática, Abissal e Regalia) foram remodeladas em 3D, no visual da arte conceitual, com textura detalhada.
+- **Efeitos visuais:** brilho pulsando nos cristais e partículas por peça (faíscas no elmo, brilho nos ombros e no peito, lascas nas botas ao andar).
+
+## [1.8.7-alpha] — Criaturas voltam a nascer
+### Corrigido
+- Os andares do santuário não ficam mais vazios: as criaturas **voltam a nascer** dentro da estrutura depois de mortas (com um jogador por perto e fora do modo Pacífico).
+
+## [1.8.6-alpha] — Santuário completo de verdade
+### Corrigido
+- Alguns santuários nasciam só com a entrada, sem salas nem chefe: as peças se encaixavam pela porta errada. Agora cada peça entra pela porta certa e o santuário sai inteiro, com os 3 andares e a arena.
+- Teste automático que gera santuários num mundo de verdade a cada versão.
+
+## [1.8.5-alpha] — Decoração nova dos corredores e salas
+### Adicionado
+- 6 blocos novos: ladrilhos, tijolos rachados, muro de tijolos, pilar polido, lâmpada de cristal e estante de ametista.
+### Alterado
+- Corredores e salas redecorados com pilastras, lâmpadas, rodapés e tetos trabalhados.
+
+## [1.8.4-alpha] — Chefe e andares de volta
+### Corrigido
+- A arena do Colosso e os andares de baixo voltaram: o caminho agora dobra com escadas em caracol para caber no limite de tamanho do jogo.
+
+## [1.8.3-alpha] — Corrige o erro do pacote de dados
+### Corrigido
+- O mundo não abria por causa do tamanho da estrutura ("Horizontal structure size... 128").
+
 ## [1.8.2-alpha] — Guardião de Geodo novo
 ### Alterado
 - **O Guardião de Geodo foi redesenhado** para não parecer o Colosso: agora é uma **fera de quatro patas**, baixa e larga, que carrega um **geodo aberto nas costas** (basalto liso por fora, anel de calcita e um aglomerado de cristais de ametista no meio). Tem bico e placa de calcita na cabeça, olhos roxos e patas com cascos de calcita.
