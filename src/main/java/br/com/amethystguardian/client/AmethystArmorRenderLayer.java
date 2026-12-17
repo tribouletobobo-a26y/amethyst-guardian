@@ -85,7 +85,7 @@ public final class AmethystArmorRenderLayer<M extends EntityModel<AvatarRenderSt
             }
             if (!any) continue;
 
-            RenderType base = RenderTypes.entityCutoutNoCull(model.texture);
+            RenderType base = RenderTypes.entityTranslucent(model.texture);
             RenderType glow = RenderTypes.entityTranslucentEmissive(model.texture);
             float pulse = 0.78F + 0.22F * (float) Math.sin(state.ageInTicks * 0.12F);
             ModelPart root = getParentModel().root();

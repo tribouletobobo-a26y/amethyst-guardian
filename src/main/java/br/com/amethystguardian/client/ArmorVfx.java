@@ -35,7 +35,7 @@ public final class ArmorVfx {
         if (mc.level == null || mc.isPaused()) return;
         RandomSource r = mc.level.getRandom();
         for (Player p : mc.level.players()) {
-            if (p.isInvisible() || p.distanceToSqr(mc.gameRenderer.getMainCamera().position()) > 48 * 48) continue;
+            if (p.isInvisible() || (mc.player != null && p.distanceToSqr(mc.player) > 48 * 48)) continue;
             boolean eu = p == mc.player && mc.options.getCameraType().isFirstPerson();
             double yaw = Math.toRadians(p.yBodyRot);
             Vec3 frente = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw)), direita = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
