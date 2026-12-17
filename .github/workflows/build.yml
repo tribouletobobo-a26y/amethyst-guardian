@@ -95,7 +95,7 @@ jobs:
               if re.search(r'(/ERROR\]|/WARN\].*(amethystguardian|Couldn|Failed|parse|Unknown|Invalid|No key)|Exception|Errors in currently|Failed to load datapacks)', l) and not re.search(r'Ambiguity between|Unable to load the|realms|Narrator|OpenAL|joystick|Authentication', l):
                   ruins.append('\n'.join(L[i:i + 4]))
           ok = any('Done (' in l for l in L)
-          testes = [l for l in L if '[TESTE SANTUARIO] lugar' in l]
+          testes = [l for l in L if '[TESTE SANTUARIO] lugar' in l or '[TESTE SANTUARIO] natural' in l]
           for l in L:
               if re.search(r'(?i)place|structure|not loaded|TESTE SANTUARIO', l) and 'STDOUT' not in l: print('::notice title=Comando::' + l[:900])
           for t in testes: print(t)

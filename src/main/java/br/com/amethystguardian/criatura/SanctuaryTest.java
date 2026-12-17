@@ -39,6 +39,30 @@ public final class SanctuaryTest {
             System.out.println("[TESTE SANTUARIO] lugar " + (i + 1) + " colossos=" + colossos + " esqueletos=" + esqueletos
                     + " guardioes=" + guardioes + " aranhas=" + aranhas + " sentinelas=" + sentinelas);
         }
+        // santuários gerados NATURALMENTE (como num mundo normal): acha os mais próximos e gera os chunks em volta
+        try {
+            var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE,
+                    net.minecraft.resources.Identifier.fromNamespaceAndPath("amethystguardian", "geode_sanctuary"));
+            var holder = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getOrThrow(key);
+            int[][] buscas = {{0, 0}, {6000, -6000}, {-7000, 7000}};
+            for (int i = 0; i < buscas.length; i++) {
+                var achado = level.getChunkSource().getGenerator().findNearestMapStructure(level, net.minecraft.core.HolderSet.direct(holder),
+                        new net.minecraft.core.BlockPos(buscas[i][0], 0, buscas[i][1]), 100, false);
+                if (achado == null) { System.out.println("[TESTE SANTUARIO] natural " + (i + 1) + " nao encontrado"); continue; }
+                int x = achado.getFirst().getX(), z = achado.getFirst().getZ();
+                for (int cx = (x - 176) >> 4; cx <= (x + 176) >> 4; cx++)
+                    for (int cz = (z - 176) >> 4; cz <= (z + 176) >> 4; cz++) level.getChunk(cx, cz);
+                AABB area = new AABB(x - 176, -64, z - 176, x + 176, 120, z + 176);
+                int colossos = level.getEntities(ColossusBoss.AMETHYST_COLOSSUS, area, e -> true).size();
+                int criaturas = level.getEntities(SanctuaryCreatures.AMETHYST_SKELETON, area, e -> true).size()
+                        + level.getEntities(SanctuaryCreatures.CRYSTAL_SPIDER, area, e -> true).size();
+                String onde = level.getEntities(ColossusBoss.AMETHYST_COLOSSUS, area, e -> true).stream()
+                        .map(e -> e.blockPosition().toShortString()).reduce("", (a, b) -> a + " [" + b + "]");
+                System.out.println("[TESTE SANTUARIO] natural " + (i + 1) + " em " + x + "," + z + " colossos=" + colossos + " criaturas=" + criaturas + onde);
+            }
+        } catch (Throwable t) {
+            System.out.println("[TESTE SANTUARIO] natural erro " + t);
+        }
         System.out.println("[TESTE SANTUARIO] fim");
     }
 }
