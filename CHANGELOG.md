@@ -5,6 +5,15 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 
 ---
 
+## [1.7.6-alpha] — Santuário do Geodo bem maior
+### Alterado
+- **O Santuário do Geodo virou um labirinto grande:** de 13 a 30 salas (média 20, antes eram 6), com uns 80 trechos entre corredores, encruzilhadas e salas.
+- **A arena do Colosso fica escondida:** o santuário começa num **vestíbulo** novo, e um **caminho principal** de 4 trechos longos leva até a arena, uns 100 blocos à frente. Cada trecho abre um desvio para o labirinto. O caminho é montado antes do resto, então a arena sempre existe.
+- Santuários mais raros e mais espaçados (um a cada ~44 chunks, antes ~32), para caberem sem se sobrepor.
+- Grimório, wiki, site e mapa do santuário atualizados.
+### Observação
+- Só os santuários gerados em **chunks novos** têm o formato novo. Os que já existem no seu mundo continuam como estavam.
+
 ## [1.7.5-alpha] — O Guardião só nasce no ritual
 ### Alterado
 - **O Guardião de Ametista não aparece mais nos Santuários do Geodo.** Ele só pode ser invocado no ritual da Essência de Cristal.

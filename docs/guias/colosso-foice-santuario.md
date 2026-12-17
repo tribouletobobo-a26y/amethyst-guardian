@@ -122,15 +122,15 @@ São 15 ossos e 52 cubos (`geckolib/models/item/amethyst_scythe.geo.json`, proje
 ![Mapa de um santuário](../santuario_mapa.png)
 
 Estrutura **subterrânea** gerada com o mundo, no estilo de uma stronghold: **vários santuários espalhados pelo mapa**
-(um a cada ~32 chunks, ou ~500 blocos, em qualquer bioma da superfície), entre **y −20 e −42**, nas camadas de ardósia.
+(um a cada ~44 chunks, ou ~700 blocos, em qualquer bioma da superfície), entre **y −20 e −42**, nas camadas de ardósia.
 Cada santuário é montado peça por peça pelo jogo (sistema jigsaw, o mesmo das vilas e cidades antigas), então todos são diferentes.
-Tamanho médio: arena + **4 a 10 salas** (média 6), ligadas por corredores e encruzilhadas.
+Tamanho: **13 a 30 salas** (média 20). Começa num vestíbulo; um caminho principal de 4 trechos leva à arena (montado primeiro, com prioridade de jigsaw 10); o resto vira labirinto.
 
 ![Peças](../santuario_pecas.png)
 
 | Peça | O que tem |
 |---|---|
-| **Arena** (centro, 25×14×25) | Cúpula de ladrilhos de ardósia, anel de calcita, pilares com braseiros, cristais gigantes nas paredes. O **Colosso adormecido**, ajoelhado com a foice, e o **Altar de Ametista** com estandartes |
+| **Arena** (fim do caminho principal, 25×14×25) | Cúpula de ladrilhos de ardósia, anel de calcita, pilares com braseiros, cristais gigantes nas paredes. O **Colosso adormecido**, ajoelhado com a foice, e o **Altar de Ametista** com estandartes |
 | **Corredor** | Cristais nas paredes e no teto, piso alternando calcita e ladrilhos |
 | **Encruzilhada** | Quatro pilares, braseiro e um **Espírito de Ametista** de guarda; abre três caminhos |
 | **Cela** | Um **cristal de ametista** selado atrás de grades de ferro, baú e atril |

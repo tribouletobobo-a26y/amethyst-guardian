@@ -191,7 +191,7 @@ Item 3D independente, com **uns 3,5 blocos**. Os anéis giram, a gema flutua, tr
 <td width="50%" align="center"><img src="docs/santuario_mapa.png" alt="Mapa visto de cima de um Santuário do Geodo" width="420"></td>
 <td width="50%">
 
-Estrutura **subterrânea** gerada com o mundo, com um santuário a cada **~500 blocos**, entre **y −20 e −42**. O jogo monta cada um peça por peça, então **nenhum é igual**: são de 4 a 10 salas ao redor de uma arena central.
+Estrutura **subterrânea** gerada com o mundo, com um santuário a cada **~700 blocos**, entre **y −20 e −42**. O jogo monta cada um peça por peça, então **nenhum é igual**: é um labirinto de 13 a 30 salas, e a arena do Colosso fica escondida no fim de um caminho principal, uns 100 blocos depois da entrada.
 
 | Sala | O que tem |
 |---|---|

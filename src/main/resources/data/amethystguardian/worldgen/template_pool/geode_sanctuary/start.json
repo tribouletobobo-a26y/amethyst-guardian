@@ -5,7 +5,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "amethystguardian:geode_sanctuary/arena",
+        "location": "amethystguardian:geode_sanctuary/vestibule",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }

@@ -35,7 +35,7 @@ class Piece:
                 self.set(x, y, 0, wall()); self.set(x, y, sz - 1, wall())
             for z in range(sz):
                 self.set(0, y, z, wall()); self.set(sx - 1, y, z, wall())
-    def door(self, x, z, facing, w=3, h=3, pool=None, entry=False):
+    def door(self, x, z, facing, w=3, h=3, pool=None, entry=False, prio=0):
         """abre a porta na parede e põe o jigsaw no centro do chão da abertura"""
         half = w // 2
         for d in range(-half, half + 1):
@@ -45,7 +45,7 @@ class Piece:
         self.set(x, 1, z, 'minecraft:jigsaw', {'orientation': facing + '_up'},
                  {'id': 'minecraft:jigsaw', 'name': DOOR, 'target': 'minecraft:empty' if entry else DOOR,
                   'pool': 'minecraft:empty' if entry else POOL + pool, 'final_state': 'minecraft:air', 'joint': 'aligned',
-                  'placement_priority': 0, 'selection_priority': 0})
+                  'placement_priority': prio, 'selection_priority': prio})
     def chest(self, x, y, z, facing, loot=LOOT):
         self.set(x, y, z, 'minecraft:chest', {'facing': facing, 'type': 'single', 'waterlogged': 'false'}, {'id': 'minecraft:chest', 'LootTable': loot})
     def cluster(self, x, y, z, facing='up', kind='amethyst_cluster'):
@@ -100,7 +100,7 @@ def crystal_wall(p, x, z, facing, y0=1, h=4):
     for y in range(y0, y0 + h):
         if p.rng.random() < 0.7: p.cluster(x + off[0], y, z + off[1], facing, 'amethyst_cluster' if p.rng.random() < 0.6 else 'large_amethyst_bud')
 
-# ======================================================================= ARENA (peça inicial)
+# ======================================================================= ARENA (fim do caminho principal)
 def arena():
     p = Piece('arena', 25, 14, 25, 11); w = walls(p.rng)
     p.shell(w, FLOOR, CEIL)
@@ -126,9 +126,43 @@ def arena():
     for dx in (-2, 2): p.set(c + dx, 1, 17, STANDARD, {'facing': 'north'})
     p.entity(c, 1, 9, {'id': NS + ':amethyst_colossus', 'ColossusDormant': 1, 'ColossusEmerged': 1, 'ColossusPhase': 1,
                         'PersistenceRequired': Byte(1), 'Rotation': [Float(0.0), Float(0.0)]})
-    p.door(c, 0, 'north', pool='corridors'); p.door(c, 24, 'south', pool='corridors')
+    p.door(c, 0, 'north', pool='corridors'); p.door(c, 24, 'south', entry=True)
     p.door(0, c, 'west', pool='corridors'); p.door(24, c, 'east', pool='corridors')
     for (x, z) in ((c - 2, 0), (c + 2, 0), (c - 2, 24), (c + 2, 24)): p.set(x, 4, z, 'minecraft:chiseled_deepslate')
+    return p.save()
+
+# ======================================================================= VESTÍBULO (peça inicial)
+CAMINHO_PASSOS = 4          # quantos trechos do caminho principal até a arena
+
+def vestibulo():
+    p = Piece('vestibule', 11, 7, 11, 5); w = walls(p.rng)
+    p.shell(w, FLOOR, CEIL)
+    for (x, z) in ((2, 2), (8, 2), (2, 8), (8, 8)):
+        for y in range(1, 6): p.set(x, y, z, 'minecraft:polished_deepslate_wall')
+        p.set(x, 1, z, PILLAR)
+    p.set(5, 0, 5, 'minecraft:calcite'); p.set(5, 1, 5, BRAZIER)
+    p.chest(9, 1, 5, 'west')
+    p.door(5, 0, 'north', pool='caminho_1', prio=10)      # caminho principal: montado antes de tudo
+    p.door(10, 5, 'east', pool='corridors'); p.door(0, 5, 'west', pool='corridors'); p.door(5, 10, 'south', pool='corridors')
+    return p.save()
+
+# ======================================================================= CAMINHO PRINCIPAL (leva à arena)
+def caminho(i):
+    nome = 'path_%d' % i
+    p = Piece(nome, 7, 7, 21, 100 + i); w = walls(p.rng)
+    p.shell(w, FLOOR, CEIL)
+    for z in range(1, 20):
+        p.set(3, 0, z, 'minecraft:deepslate_tiles' if z % 3 else 'minecraft:calcite')
+    for z in (4, 10, 16):                                        # cristais nas paredes
+        p.set(0, 3, z, 'minecraft:amethyst_block'); p.cluster(1, 3, z, 'east')
+        p.set(6, 3, z, 'minecraft:amethyst_block'); p.cluster(5, 3, z, 'west')
+    for z in (7, 13): p.set(3, 6, z, 'minecraft:amethyst_block'); p.cluster(3, 5, z, 'down')
+    if p.rng.random() < 0.5: p.spirit(3, 3, 10)
+    proximo = 'caminho_%d' % (i + 1) if i < CAMINHO_PASSOS else 'arena'
+    p.door(3, 20, 'south', entry=True)
+    p.door(3, 0, 'north', pool=proximo, prio=10)
+    lado = 'east' if i % 2 else 'west'                           # um desvio para o labirinto em cada trecho
+    p.door(6 if lado == 'east' else 0, 10, lado, pool='corridors')
     return p.save()
 
 # ======================================================================= CORREDOR
@@ -245,7 +279,7 @@ def alcove():                                                # pequeno santuári
     p.door(3, 0, 'north', entry=True)
     return p.save()
 
-PIECES = [arena(), corridor(), junction(), room_cage(), room_archive(), room_treasury(), room_garden(), rubble_end(), alcove()]
+PIECES = [vestibulo()] + [caminho(i) for i in range(1, CAMINHO_PASSOS + 1)] + [arena(), corridor(), junction(), room_cage(), room_archive(), room_treasury(), room_garden(), rubble_end(), alcove()]
 
 # ======================================================================= pools, estrutura, conjunto, loot, tag
 def wj(path, obj):
@@ -255,19 +289,21 @@ def pool(name, elems, fallback='minecraft:empty'):
     wj('worldgen/template_pool/geode_sanctuary/%s.json' % name, {'fallback': fallback, 'elements': [
         {'weight': w, 'element': {'element_type': 'minecraft:single_pool_element', 'location': NS + ':geode_sanctuary/' + loc,
                                   'projection': 'rigid', 'processors': 'minecraft:empty'}} for loc, w in elems]})
-pool('start', [('arena', 1)])
+pool('start', [('vestibule', 1)])
+for i in range(1, CAMINHO_PASSOS + 1): pool('caminho_%d' % i, [('path_%d' % i, 1)])
+pool('arena', [('arena', 1)])
 pool('corridors', [('corridor', 1)], POOL + 'ends')     # no limite de profundidade o jogo usa a reserva
 pool('ends', [('rubble_end', 1)])
 pool('alcoves', [('alcove', 1)])
 pool('rooms', [('room_cage', 2), ('room_archive', 3), ('room_treasury', 2), ('room_garden', 3), ('junction', 3)], POOL + 'alcoves')
 wj('worldgen/structure/geode_sanctuary.json', {
     'type': 'minecraft:jigsaw', 'biomes': '#' + NS + ':has_geode_sanctuary', 'step': 'underground_structures',
-    'spawn_overrides': {}, 'terrain_adaptation': 'bury', 'start_pool': POOL + 'start', 'size': 5,
+    'spawn_overrides': {}, 'terrain_adaptation': 'bury', 'start_pool': POOL + 'start', 'size': 10,
     'start_height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': -42}, 'max_inclusive': {'absolute': -20}},
-    'max_distance_from_center': 80, 'use_expansion_hack': False})
+    'max_distance_from_center': 116, 'use_expansion_hack': False})
 wj('worldgen/structure_set/geode_sanctuary.json', {
     'structures': [{'structure': NS + ':geode_sanctuary', 'weight': 1}],
-    'placement': {'type': 'minecraft:random_spread', 'spacing': 32, 'separation': 12, 'salt': 740192381}})
+    'placement': {'type': 'minecraft:random_spread', 'spacing': 44, 'separation': 18, 'salt': 740192381}})
 wj('tags/worldgen/biome/has_geode_sanctuary.json', {'values': ['#minecraft:is_overworld']})
 def item(name, w, lo=1, hi=1, extra=None):
     e = {'type': 'minecraft:item', 'name': name, 'weight': w}
