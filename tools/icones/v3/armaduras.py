@@ -1,0 +1,126 @@
+from base import *
+
+ELMO = '''
+..............XX
+.............XXX
+..........QQQXXX
+.......QQQPPPPXX
+.....QQPPPPPPPPP
+....QPPPPPPPPPPP
+...QPPPPPPPPPPPP
+...PPPPPPPPPPPPP
+..QPPPPPPPPPPPPP
+..PPPPPPPPPPPPPP
+..PPPPPPPPPPPPPP
+..QQQQQQQQQQQQQQ
+..PPPPPQ........
+..PPPPPQ........
+..PPPPPQ........
+..PPPPPQ........
+..PPPPQ.........
+..PPPPQ.........
+..PPPQ..........
+..QQQ...........'''
+
+PEITO = '''
+..QQQQQ.........
+.QPPPPPQ........
+QPPXXPPPQ.......
+QPXXXXPPPQ...QQQ
+QPPXXPPPPPQQQPPP
+QPPPPPPPPPPPPPPP
+.QPPPPPPPPPPPPPP
+..QPPPPPPPPPPPPP
+...QPPPPPPPPPPPX
+....PPPPPPPPPPXX
+....PPPPPPPPPXXX
+....PPPPPPPPXXXX
+....PPPPPPPPPXXX
+....PPPPPPPPPPXX
+....PPPPPPPPPPPX
+....PPPPPPPPPPPP
+....PPPPPPPPPPPP
+....PPPPPPPPPPPP
+....QPPPPPPPPPPP
+....QQPPPPPPPPPP
+.....QQQPPPPPPPP
+.......QQQQQQQQQ'''
+
+CALCA = '''
+...QQQQQQQQQQQQQ
+...QPPPPPPPPPXXX
+...PPPPPPPPPPPPP
+...PPPPPPPPPPPPP
+...PPPPPPPPPPPPP
+...PPPPPPPPP....
+...PPPPPPPPP....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...PPXPPPPP.....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...PPPPPPPP.....
+...QQQQQQQQ.....'''
+
+BOTA = '''
+....PPPPPPP.....
+....QQQQQQQ.....
+....PPPPPPP.....
+....PPPPPPP.....
+....PPPXPPP.....
+....PPPPPPP.....
+....PPPPPPP.....
+....PPPPPPP.....
+..PPPPPPPPP.....
+.PPPPPPPPPP.....
+.PPPPPPPPPP.....
+.QQQQQQQQQQ.....'''
+
+COROA = '''
+...............X
+..............XX
+....X........XXX
+...XXX......XXXX
+...XXX.....XXXXX
+..XXXXX....XXXXX
+..XXXXXG..GXXXXX
+..GXXXGGGGGXXXXX
+..GGGGGGGGGGGGGG
+..GGXXGGGGGXXGGG
+..GXXXXGGGXXXXGG
+..GGXXGGGGGXXGGX
+..GGGGGGGGGGGGXX
+..GGGGGGGGGGGGGG
+...GGGGGGGGGGGGG'''
+
+def peca(mascara, mats, dy=3, facetas='X'):
+    d = Desenho(); d.ascii(mascara, espelhar=True, dy=dy)
+    return render(d, mats, facetas=facetas)
+
+CONJ = {
+    'amethyst':  {'P': ROXO,   'Q': CREME, 'X': ROXO},
+    'prismatic': {'P': PRATA,  'Q': ROXO,  'X': ROXO},
+    'abyssal':   {'P': ABISMO, 'Q': ROXO_E, 'X': ROXO},
+}
+
+def gerar():
+    I = {}
+    for c, m in CONJ.items():
+        I[f'{c}_helmet'] = peca(ELMO, m, dy=6)
+        I[f'{c}_chestplate'] = peca(PEITO, m, dy=5)
+        I[f'{c}_leggings'] = peca(CALCA, m, dy=5)
+        I[f'{c}_boots'] = peca(BOTA, m, dy=10)
+    I['regalia_helmet'] = peca(COROA, {'G': OURO, 'X': ROXO}, dy=9)
+    I['regalia_chestplate'] = peca(PEITO, {'P': ROXO_E, 'Q': OURO, 'X': ROXO}, dy=5)
+    I['regalia_leggings'] = peca(CALCA, {'P': ROXO_E, 'Q': OURO, 'X': ROXO}, dy=5)
+    I['regalia_boots'] = peca(BOTA, {'P': ROXO_E, 'Q': OURO, 'X': ROXO}, dy=10)
+    return I
