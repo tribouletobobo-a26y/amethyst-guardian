@@ -5,6 +5,12 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 
 ---
 
+## [1.8.2-alpha] — Guardião de Geodo novo
+### Alterado
+- **O Guardião de Geodo foi redesenhado** para não parecer o Colosso: agora é uma **fera de quatro patas**, baixa e larga, que carrega um **geodo aberto nas costas** (basalto liso por fora, anel de calcita e um aglomerado de cristais de ametista no meio). Tem bico e placa de calcita na cabeça, olhos roxos e patas com cascos de calcita.
+- Animações novas: anda de quatro em diagonal, **empina e pisa** com força no ataque, recolhe a cabeça quando apanha e, ao morrer, as patas cedem e o casco afunda.
+- A caixa de colisão ficou mais baixa e larga (1,9 × 1,7 blocos).
+
 ## [1.8.1-alpha] — Criaturas refeitas no Blockbench
 ### Alterado
 - **As 4 criaturas do santuário foram refeitas do zero no visual da arte conceitual**, com modelos, texturas e animações novos:

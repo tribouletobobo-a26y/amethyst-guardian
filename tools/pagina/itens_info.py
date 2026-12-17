@@ -298,13 +298,13 @@ Ele puxa o arco antes de atirar: quando ele mirar, saia da frente ou levante o e
         ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
     'geode_golem': dict(
         nome='Guardião de Geodo', cat='Monstro', icone='geode_golem_icon', img='../img/criatura_geode_golem.png',
-        desc='Fera de pedra com **chifres de calcita**, um **núcleo de ametista** brilhando no peito e cristais nas costas, nos ombros, nos punhos e nos pés. Lenta, mas cada golpe joga você longe.',
+        desc='Fera de quatro patas, baixa e larga, que carrega um **geodo aberto nas costas**: basalto liso por fora, anel de calcita e um aglomerado de cristais de ametista no meio. Lenta, mas cada pisão joga você longe.',
         attrs=[('Vida', 90), ('Dano', 11), ('Armadura', 10), ('Empurrão', 'Forte'), ('Resistência a empurrão', 'Total')],
         corpo='''## Onde aparece
 Protege as **tesourarias** e às vezes as **encruzilhadas** do [Santuário do Geodo](santuario.html).
 
 ## Como lidar
-Ele ergue os dois punhos antes de esmagar o chão: recue nessa hora e ataque logo depois. Lute longe de buracos e de lava, porque o golpe empurra muito. Arcos e magia funcionam bem.
+Ele empina nas patas de trás antes de pisar com força: recue nessa hora e ataque logo depois. Lute longe de buracos e de lava, porque o golpe empurra muito. Arcos e magia funcionam bem.
 
 ## O que solta
 2 a 5 fragmentos de ametista, 1 a 3 calcitas, 1 a 2 [Fragmentos de Ametista](item-amethyst_fragment.html) e, às vezes, uma [Barra de Ametista Refinada](item-refined_amethyst_ingot.html).''',

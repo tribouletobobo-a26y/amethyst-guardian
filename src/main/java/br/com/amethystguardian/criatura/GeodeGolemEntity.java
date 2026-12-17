@@ -17,7 +17,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Guardião de Geodo: fera de pedra com chifres de calcita, núcleo de ametista no peito e cristais nas costas; lento e muito forte. */
+/** Guardião de Geodo: fera de quatro patas com um geodo aberto nas costas (basalto, calcita e cristais); lenta e muito forte. */
 public class GeodeGolemEntity extends SanctuaryMob {
     public GeodeGolemEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level, "geode_golem");

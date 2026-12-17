@@ -132,82 +132,68 @@ def anim_esqueleto(m):
     a.sym('arm', 'rotation', [(0, (0, 0, 0)), (0.6, (30, 0, -50), 'out'), (1, (30, 0, -50))])
     a.K('bow', 'position', [(0, (0, 0, 0)), (0.6, (0, 0, 0)), (1, (-3, -6, 0), 'in')])
 
-# ====================================================================== GUARDIÃO DE GEODO
+# ====================================================================== GUARDIÃO DE GEODO (1.8.2: fera de quatro patas com um geodo aberto nas costas)
+# Bem diferente do Colosso (humanoide de ardósia escura com chifres e foice): é baixo e largo, anda de quatro, e o casco
+# é um GEODO de verdade — basalto liso por fora, anel de calcita e o miolo de ametista aberto em cima, com cristais.
 def guardiao():
-    m = Modelo('geode_golem', 256, 256, bounds=(3.4, 3.2))
+    m = Modelo('geode_golem', 256, 256, bounds=(2.6, 1.9))
     m.bone('root', None, (0, 0, 0))
-    for s, l in LADOS:
-        m.bone('leg_' + l, 'root', (s * 6, 13, 1))
-        m.cube('leg_' + l, s * 6 - 4, 7, -2.5, 8, 7, 7, 'pedra')
-        m.bone('foot_' + l, 'leg_' + l, (s * 6, 7, 1))
-        m.cube('foot_' + l, s * 6 - 4.5, 1, -3.5, 9, 6, 9, 'pedra')
-        m.cube('foot_' + l, s * 6 - 4.5, 0, -4.5, 9, 3, 3, 'calcita', faces={'north': 'cascos'})     # cascos de calcita
-        m.cube('foot_' + l, s * 6 - 4.5, 0, -1.5, 9, 1, 7, 'calcita')
-        for (dx, h, rx, rz) in ((-2.5, 4, -35, 18), (0.3, 5.5, -25, 0), (2.8, 3.5, -35, -18)):
-            m.cristal('foot_' + l, s * 6 + dx, 3, -3, 2.2, h, rx=rx, rz=rz)
-    m.bone('waist', 'root', (0, 13, 2))
-    m.cube('waist', -8, 12, -2.5, 16, 7, 10, 'pedra')
-    m.bone('chest', 'waist', (0, 18, 2), (-14, 0, 0))
-    m.cube('chest', -12, 18, -7, 24, 14, 15, 'pedra', faces={'north': 'peito_nucleo'})
-    m.cube('chest', -10, 31, -4, 20, 6, 12, 'pedra')                             # corcunda
-    m.bone('core', 'chest', (0, 23.5, -7.2))
-    m.cube('core', -2, 21.5, -8.4, 4, 4, 1.5, 'cristal_forte', rot=(0, 0, 45), piv=(0, 23.5, -7.6))
-    m.bone('crystals', 'chest', (0, 34, 2))
-    for (cx, y, cz, w, h, rx, rz) in ((0, 35, 1, 5, 15, 8, 0), (-5.5, 34.5, 0, 4, 12, 12, 22), (5.5, 34.5, 0.5, 4, 12, 10, -22),
-                                      (-2.5, 34, 5, 3.5, 10, 40, 10), (3, 34, 5, 3.5, 9, 42, -12), (-8.5, 33, 2, 3, 8, 20, 45),
-                                      (8.5, 33, 2.5, 3, 8, 18, -45), (0, 33, 8, 3, 7, 65, 0), (-6, 31, 7, 2.5, 6, 60, 25), (6, 31, 7, 2.5, 6, 62, -25)):
-        m.cristal('crystals', cx, y, cz, w, h, rx=rx, rz=rz)
-    m.bone('head', 'chest', (0, 31, -6), (16, 0, 0))
-    m.cube('head', -5, 29, -14, 10, 9, 9, 'pedra_lisa', faces={'north': 'rosto_guardiao'})
-    m.cube('head', -5.5, 36, -14.6, 11, 2.5, 5, 'pedra')                        # testa
-    for s, l in LADOS:                                                            # chifres de calcita
-        m.cube('head', x0(s, s * 5, 4), 35, -12, 4, 3, 3.5, 'calcita', rot=(0, 0, -s * 25), piv=(s * 5, 36.5, -10))
-        m.cube('head', x0(s, s * 8.2, 3), 36.5, -11.8, 3, 4, 3, 'calcita', rot=(-15, 0, -s * 45), piv=(s * 9, 37, -10))
-        m.cube('head', x0(s, s * 10, 2), 40, -11.5, 2, 3.5, 2, 'calcita', rot=(-35, 0, -s * 25), piv=(s * 10.5, 40, -10.5))
-    m.bone('jaw', 'head', (0, 30, -8))
-    m.cube('jaw', -4.5, 27.5, -14.4, 9, 2.5, 7, 'pedra_lisa', faces={'north': 'mandibula'})
-    for s, l in LADOS:
-        m.bone('arm_' + l, 'chest', (s * 15, 29, -1))
-        m.cube('arm_' + l, x0(s, s * 11, 10), 23, -6.5, 10, 10, 12, 'pedra')         # ombro de pedra, largo
-        for (dx, dz, h, w, rx, rz) in ((3, -2, 8, 3, -10, 20), (6.5, 0, 9, 3.5, 5, 40), (8.5, 3, 6, 2.5, 30, 60), (4, 3.5, 5, 2.5, 40, 25)):
-            m.cristal('arm_' + l, s * (11 + dx), 32.5, dz, w, h, rx=rx, rz=-s * rz)
-        m.cube('arm_' + l, x0(s, s * 13, 7), 13, -4.5, 7, 11, 8, 'pedra')
-        m.bone('fore_' + l, 'arm_' + l, (s * 16.5, 14, -0.5))
-        m.cube('fore_' + l, x0(s, s * 12.5, 9), 4.5, -5, 9, 10, 9, 'pedra')
-        m.cube('fore_' + l, x0(s, s * 12, 10), -0.5, -6, 10, 6, 11, 'pedra', faces={'down': 'calcita'})
-        m.cube('fore_' + l, x0(s, s * 12, 10), -0.5, -7.2, 10, 3, 1.5, 'calcita', faces={'north': 'cascos'})   # nós dos dedos
-        for (dx, dz, h, rx, rz) in ((2.2, -5, 5, -50, 0), (5, -4, 4.5, -40, 20), (8, -1.5, 5, -10, 45), (5, 2, 4, 30, 30), (8, 3, 3.5, 35, 55)):
-            m.cristal('fore_' + l, s * (12 + dx), 5, dz, 2.6, h, rx=rx, rz=-s * rz)
-    m.pintar({'peito_nucleo': peito_nucleo, 'rosto_guardiao': rosto_guardiao, 'mandibula': mandibula, 'cascos': cascos})
+    m.bone('body', 'root', (0, 9, 0))
+    m.cube('body', -8, 5, -9, 16, 5, 18, 'basalto_liso')                         # barriga
+    m.cube('body', -10.5, 9, -11.5, 21, 3, 23, 'basalto_liso', faces={'north': 'casca', 'south': 'casca', 'east': 'casca', 'west': 'casca'})
+    m.cube('body', -10, 12, -11, 20, 3, 22, 'calcita', faces={'up': 'calcita'})  # anel de calcita
+    m.cube('body', -8.5, 13.5, -9.5, 17, 2.5, 19, 'calcita', faces={'up': 'geodo_aberto'})   # miolo aberto
+    for (x, z, w, h, rx, rz) in ((-9.5, -6, 2, 3, -20, 55), (-10, 3, 2, 3.5, 10, 60), (9.5, -4, 2, 3, -15, -55), (10, 5, 2.2, 3.5, 15, -60),
+                                 (-4, -11, 2, 3, -60, 10), (3.5, -11.2, 1.8, 2.5, -62, -10), (0, 11, 2, 3, 60, 0), (-6, 10.5, 1.6, 2.5, 55, 25)):
+        m.cristal('body', x, 12.5, z, w, h, rx=rx, rz=rz)                         # cristais furando o anel de calcita
+    m.bone('crystals', 'body', (0, 15, 0))
+    for (cx, cz, w, h, rx, rz) in ((0, 0, 4.5, 12, 0, 0), (-4.5, -2, 3.5, 9, -10, 20), (4.5, -1.5, 3.5, 9.5, -8, -20), (-2, 4.5, 3.5, 8, 22, 10),
+                                   (3, 4.5, 3, 8, 24, -12), (0, -5, 3, 7, -28, 0), (-6.5, 3.5, 2.5, 6, 15, 38), (6.5, 3.5, 2.5, 6, 18, -38),
+                                   (-5.5, -6, 2.5, 5, -30, 30), (5.5, -6, 2.5, 5, -30, -30), (0, 7.5, 2.5, 5, 45, 0)):
+        m.cristal('crystals', cx, 15.5, cz, w, h, rx=rx, rz=rz)
+    m.bone('head', 'body', (0, 9, -11))
+    m.cube('head', -3, 6, -14, 6, 5, 4, 'basalto_liso')                           # pescoço
+    m.cube('head', -4.5, 5, -20, 9, 7, 7, 'basalto_liso', faces={'north': 'rosto_geodo'})
+    m.cube('head', -3.5, 11, -19.5, 7, 1.5, 5, 'calcita')                          # placa de calcita na cabeça
+    m.cristal('head', -2, 12.5, -17.5, 1.5, 3, rx=-25, rz=15); m.cristal('head', 1.8, 12.5, -16.5, 1.5, 2.5, rx=-20, rz=-15)
+    m.bone('jaw', 'head', (0, 6.5, -14))
+    m.cube('jaw', -4, 3.5, -20.4, 8, 2, 6, 'calcita', faces={'north': 'bico'})      # bico de calcita
+    pernas = (('leg_fr', -1, -6), ('leg_fl', 1, -6), ('leg_br', -1, 6), ('leg_bl', 1, 6))
+    for nome, s, z in pernas:
+        m.bone(nome, 'body', (s * 7, 8, z))
+        m.cube(nome, s * 7 - 3, 1.5, z - 3, 6, 7.5, 6, 'basalto_liso')
+        m.cube(nome, s * 7 - 3.5, 0, z - 3.5, 7, 2, 7, 'calcita', faces={'north': 'cascos'})
+        m.cristal(nome, s * 7 + s * 2.2, 5, z, 1.5, 2.5, rz=-s * 60)
+    m.bone('tail', 'body', (0, 8, 11))
+    m.cube('tail', -1.5, 6, 10.5, 3, 3, 4, 'basalto_liso'); m.cube('tail', -1, 6.5, 14.5, 2, 2, 2, 'calcita')
+    m.pintar({'casca': casca, 'geodo_aberto': geodo_aberto, 'rosto_geodo': rosto_geodo, 'bico': bico, 'cascos': cascos})
     anim_guardiao(m)
     return m
 
-def peito_nucleo(f):
-    pintar_pedra(f, P['pedra'], 3.6, veios=0)
-    cx, cy = (f.w - 1) / 2, f.h - 1 - 4.5
+def casca(f):
+    pintar_pedra(f, P['basalto'], 4.2)
+    for x in range(f.w):
+        if H(x, 0, f.k) % 5 == 0: f.S(x, 0, ramp(P['calcita'], 2.5))            # calcita aparecendo na borda
+
+def geodo_aberto(f):
+    cx, cy = (f.w - 1) / 2, (f.h - 1) / 2
     for y in range(f.h):
         for x in range(f.w):
-            d = abs(x - cx) / 5.5 + abs(y - cy) / 4.2
-            if d < 0.55: f.S(x, y, ramp(P['ametista'], 7 - d * 4), 255)
-            elif d < 0.85: f.S(x, y, ramp(P['ametista'], 4.8 - d * 2 + f.ruido(x, y, 0.6, 0.5)), 220)
-            elif d < 1.05: f.S(x, y, ramp(P['calcita'], 3 + f.ruido(x, y, 1, 0.8)))
-    rng = random.Random(5)                                                        # rachaduras acesas saindo do núcleo
-    for ang in (0.3, 1.2, 2.2, 3.4, 4.3, 5.4):
-        for k in range(6, 13):
-            x = int(round(cx + math.cos(ang) * k * 1.1)); y = int(round(cy + math.sin(ang) * k * 0.75 + rng.choice((0, 0, 1))))
-            f.S(x, y, ramp(P['ametista'], 5.5 - k * 0.25), 200)
+            d = max(abs(x - cx) / (f.w / 2), abs(y - cy) / (f.h / 2))
+            if d > 0.86: f.S(x, y, ramp(P['calcita'], 3 + f.ruido(x, y, 1, 0.8)))
+            else: f.S(x, y, ramp(P['ametista'], 3 + (0.86 - d) * 4 + f.ruido(x, y, 1.2, 1.0)), int(90 + 150 * (0.86 - d)))
 
-def rosto_guardiao(f):
-    pintar_pedra(f, P['pedra'], 4.0)
-    for x in range(f.w): f.S(x, 0, P['pedra'][1]); f.S(x, 1, P['pedra'][2])   # sombra da testa
-    for (x, y) in ((1, 3), (2, 3), (3, 4), (8, 3), (7, 3), (6, 4)): f.S(x, y, P['olho'][2], 255)   # olhos bravos em V
-    for (x, y) in ((2, 4), (7, 4)): f.S(x, y, P['olho'][3], 255)
-    for (x, y) in ((4, 6), (5, 6)): f.S(x, y, P['pedra'][0])                      # narinas
-    for x in range(1, f.w - 1): f.S(x, f.h - 1, hx('0e0912'))
+def rosto_geodo(f):
+    pintar_pedra(f, P['basalto'], 4.2)
+    for (x, y) in ((1, 2), (2, 2), (6, 2), (7, 2)): f.S(x, y, P['olho'][2], 255)
+    for (x, y) in ((2, 2), (6, 2)): f.S(x, y, P['olho'][3], 255)
+    for x in range(f.w): f.S(x, 0, ramp(P['calcita'], 2.6))
 
-def mandibula(f):
-    pintar_pedra(f, P['pedra'], 3.6)
-    for x in range(f.w): f.S(x, 0, hx('0e0912') if x % 3 else P['calcita'][4])      # presas
+def bico(f):
+    for y in range(f.h):
+        for x in range(f.w):
+            v = 3.4 + f.ruido(x, y, 0.8, 0.6) - (1.2 if y == 0 and x % 2 else 0)
+            f.S(x, y, ramp(P['calcita'], v))
 
 def cascos(f):
     for y in range(f.h):
@@ -217,44 +203,37 @@ def cascos(f):
 
 def anim_guardiao(m):
     a = Anim(m, 'idle', 4.0, True)
-    a.onda('chest', 'rotation', (2.5, 0, 0), 1); a.onda('waist', 'position', (0, 0.4, 0), 1, 1.6)
-    a.ruido('head', 'rotation', (4, 12, 3), 0.5, 2); a.onda('jaw', 'rotation', (-5, 0, 0), 2, 1)
-    a.sym('arm', 'rotation', [(0, (0, 0, 0)), (2, (-3, 0, -2)), (4, (0, 0, 0))])
-    a.K('core', 'scale', [(0, (0, 0, 0)), (0.3, (0.25, 0.25, 0.25), 'out'), (0.7, (0, 0, 0)), (1.0, (0.15, 0.15, 0.15), 'out'), (1.5, (0, 0, 0)), (4, (0, 0, 0))])
-    a.onda('crystals', 'rotation', (1.5, 0, 1), 1, 2)
-    a = Anim(m, 'walk', 1.6, True)                                               # passada pesada, braços apoiam como gorila
-    a.sym('leg', 'rotation', [(0, (22, 0, 0), 'sine'), (0.8, (-22, 0, 0), 'sine'), (1.6, (22, 0, 0), 'sine')])
-    a.K('foot_r', 'rotation', [(0, (-6, 0, 0)), (0.8, (8, 0, 0)), (1.2, (-24, 0, 0)), (1.6, (-6, 0, 0))])
-    a.K('foot_l', 'rotation', [(0, (8, 0, 0)), (0.4, (-24, 0, 0)), (0.8, (-6, 0, 0)), (1.6, (8, 0, 0))])
-    a.K('arm_r', 'rotation', [(0, (-26, 0, 0), 'sine'), (0.8, (26, 0, 0), 'sine'), (1.6, (-26, 0, 0), 'sine')])
-    a.K('arm_l', 'rotation', [(0, (26, 0, 0), 'sine'), (0.8, (-26, 0, 0), 'sine'), (1.6, (26, 0, 0), 'sine')])
-    a.K('fore_r', 'rotation', [(0, (-10, 0, 0)), (0.8, (-28, 0, 0)), (1.6, (-10, 0, 0))])
-    a.K('fore_l', 'rotation', [(0, (-28, 0, 0)), (0.8, (-10, 0, 0)), (1.6, (-28, 0, 0))])
-    a.onda('waist', 'position', (0, 0.9, 0), 2, 1.3); a.onda('waist', 'rotation', (0, 6, 4), 1)
-    a.onda('chest', 'rotation', (2, -7, -4), 1); a.onda('head', 'rotation', (0, 5, 3), 1)
-    a.onda('crystals', 'rotation', (2.5, 0, 0), 2, 0.6)
-    # ataque: ergue os dois punhos e esmaga o chão à frente (impacto em 0,55 s)
-    a = Anim(m, 'attack', 1.2, False)
-    a.sym('arm', 'rotation', [(0, (0, 0, 0)), (0.4, (165, 0, -12), 'backout'), (0.55, (55, 0, -5), 'expoin'), (0.85, (55, 0, -5)), (1.2, (0, 0, 0))])
-    a.sym('fore', 'rotation', [(0, (0, 0, 0)), (0.4, (-35, 0, 0)), (0.55, (0, 0, 0), 'expoin'), (1.2, (0, 0, 0))])
-    a.K('chest', 'rotation', [(0, (0, 0, 0)), (0.4, (18, 0, 0), 'out'), (0.55, (-28, 0, 0), 'expoin'), (0.85, (-24, 0, 0)), (1.2, (0, 0, 0))])
-    a.K('waist', 'position', [(0, (0, 0, 0)), (0.4, (0, 1.5, 1), 'out'), (0.55, (0, -2.5, -1.5), 'expoin'), (0.85, (0, -2, -1)), (1.2, (0, 0, 0))])
-    a.K('head', 'rotation', [(0, (0, 0, 0)), (0.4, (-20, 0, 0), 'out'), (0.55, (12, 0, 0), 'expoin'), (1.2, (0, 0, 0))])
-    a.K('jaw', 'rotation', [(0, (0, 0, 0)), (0.35, (-30, 0, 0), 'out'), (0.6, (-12, 0, 0)), (1.2, (0, 0, 0))])
-    a.K('crystals', 'rotation', [(0, (0, 0, 0)), (0.55, (0, 0, 0)), (0.62, (-8, 0, 3), 'expoout'), (0.75, (4, 0, -2)), (1.0, (0, 0, 0))])
-    a.K('core', 'scale', [(0, (0, 0, 0)), (0.4, (0.4, 0.4, 0.4), 'out'), (0.6, (0, 0, 0)), (1.2, (0, 0, 0))])
+    a.onda('body', 'position', (0, 0.35, 0), 1); a.onda('body', 'rotation', (1, 0, 0), 1, 1)
+    a.ruido('head', 'rotation', (5, 16, 3), 0.5, 2); a.onda('jaw', 'rotation', (6, 0, 0), 2, 1)
+    a.K('crystals', 'scale', [(0, (0, 0, 0)), (0.4, (0.05, 0.08, 0.05), 'out'), (1.0, (0, 0, 0)), (4, (0, 0, 0))])
+    a.onda('tail', 'rotation', (0, 10, 0), 1)
+    a = Anim(m, 'walk', 1.4, True)                                               # passo em diagonal, pesado
+    for nome, ph in (('leg_fr', 0), ('leg_bl', 0), ('leg_fl', math.pi), ('leg_br', math.pi)):
+        a.onda(nome, 'rotation', (22, 0, 0), 1, ph)
+    a.onda('body', 'position', (0, 0.6, 0), 2, 1.2); a.onda('body', 'rotation', (0, 3, 3), 1)
+    a.onda('head', 'rotation', (4, -4, -2), 1, 0.4); a.onda('crystals', 'rotation', (2, 0, -2), 1, 0.9)
+    a.onda('tail', 'rotation', (0, 14, 0), 1, 1.2)
+    # ataque: empina nas patas de trás e pisa com força (impacto em 0,5 s), depois dá uma cabeçada
+    a = Anim(m, 'attack', 1.0, False)
+    a.K('body', 'rotation', [(0, (0, 0, 0)), (0.35, (24, 0, 0), 'backout'), (0.5, (-6, 0, 0), 'expoin'), (0.75, (-4, 0, 0)), (1, (0, 0, 0))])
+    a.K('body', 'position', [(0, (0, 0, 0)), (0.35, (0, 2, 2), 'out'), (0.5, (0, -1, -1), 'expoin'), (1, (0, 0, 0))])
+    for nome in ('leg_fr', 'leg_fl'):
+        a.K(nome, 'rotation', [(0, (0, 0, 0)), (0.35, (55, 0, 0), 'backout'), (0.5, (-10, 0, 0), 'expoin'), (1, (0, 0, 0))])
+    for nome in ('leg_br', 'leg_bl'):
+        a.K(nome, 'rotation', [(0, (0, 0, 0)), (0.35, (-22, 0, 0), 'out'), (0.5, (6, 0, 0), 'expoin'), (1, (0, 0, 0))])
+    a.K('head', 'rotation', [(0, (0, 0, 0)), (0.35, (-20, 0, 0), 'out'), (0.55, (22, 0, 0), 'expoin'), (1, (0, 0, 0))])
+    a.K('jaw', 'rotation', [(0, (0, 0, 0)), (0.3, (25, 0, 0), 'out'), (0.55, (0, 0, 0)), (1, (0, 0, 0))])
+    a.K('crystals', 'rotation', [(0, (0, 0, 0)), (0.5, (0, 0, 0)), (0.56, (-8, 0, 4), 'expoout'), (0.7, (5, 0, -3)), (0.9, (0, 0, 0))])
     a = Anim(m, 'hit', 0.5, False)
-    a.K('chest', 'rotation', [(0, (0, 0, 0)), (0.1, (10, 0, -5), 'expoout'), (0.5, (0, 0, 0))])
-    a.K('head', 'rotation', [(0, (0, 0, 0)), (0.1, (14, 10, 0), 'expoout'), (0.5, (0, 0, 0))])
-    a.K('jaw', 'rotation', [(0, (0, 0, 0)), (0.1, (-22, 0, 0), 'expoout'), (0.5, (0, 0, 0))])
-    a = Anim(m, 'death', 1.0, False)                                             # cai de joelhos e tomba para a frente
-    a.sym('leg', 'rotation', [(0, (0, 0, 0)), (0.4, (75, 0, 0), 'in'), (1, (75, 0, 0))])
-    a.sym('foot', 'rotation', [(0, (0, 0, 0)), (0.4, (-90, 0, 0), 'in'), (1, (-90, 0, 0))])
-    a.K('waist', 'position', [(0, (0, 0, 0)), (0.4, (0, -6, 0), 'in'), (0.55, (0, -5.5, 0), 'out'), (1, (0, -9, -4), 'in')])
-    a.K('chest', 'rotation', [(0, (0, 0, 0)), (0.4, (10, 0, 0)), (1, (-60, 0, 8), 'in')])
-    a.sym('arm', 'rotation', [(0, (0, 0, 0)), (0.4, (20, 0, -15)), (1, (70, 0, -35), 'in')])
-    a.K('head', 'rotation', [(0, (0, 0, 0)), (0.4, (-20, 0, 0)), (1, (20, 0, 10))])
-    a.K('core', 'scale', [(0, (0, 0, 0)), (0.6, (0.3, 0.3, 0.3)), (1, (-0.8, -0.8, -0.8), 'in')])
+    a.K('body', 'rotation', [(0, (0, 0, 0)), (0.08, (-6, 0, 6), 'expoout'), (0.5, (0, 0, 0))])
+    a.K('head', 'position', [(0, (0, 0, 0)), (0.08, (0, -0.5, 2.5), 'expoout'), (0.5, (0, 0, 0))])     # recolhe a cabeça
+    a = Anim(m, 'death', 1.0, False)                                             # as patas cedem e o casco afunda
+    for nome, s, z in (('leg_fr', -1, -1), ('leg_fl', 1, -1), ('leg_br', -1, 1), ('leg_bl', 1, 1)):
+        a.K(nome, 'rotation', [(0, (0, 0, 0)), (0.45, (z * -25, 0, s * 70), 'in'), (1, (z * -25, 0, s * 75))])
+    a.K('body', 'position', [(0, (0, 0, 0)), (0.45, (0, -5.5, 0), 'in'), (0.55, (0, -4.8, 0), 'out'), (1, (0, -5.5, 0))])
+    a.K('body', 'rotation', [(0, (0, 0, 0)), (0.45, (0, 0, 0)), (1, (-4, 0, 6), 'out')])
+    a.K('head', 'rotation', [(0, (0, 0, 0)), (0.5, (0, 0, 0)), (1, (30, 25, 0), 'in')])
+    a.K('crystals', 'scale', [(0, (0, 0, 0)), (0.5, (0, 0, 0)), (1, (-0.15, -0.25, -0.15), 'in')])
 
 # ====================================================================== ARANHA DE CRISTAL
 def aranha():
