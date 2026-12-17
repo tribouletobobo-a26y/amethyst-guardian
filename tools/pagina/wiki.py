@@ -361,6 +361,11 @@ def build():
     for f in glob.glob(os.path.join(TEX, '*.png')):
         if not f.endswith('_glowmask.png'): shutil.copy(f, os.path.join(OUT, 'icones'))
     for f in glob.glob(os.path.join(GUI, '*.png')): shutil.copy(f, os.path.join(OUT, 'icones'))
+    # ícones grandes (128x128) viram 64x64 para a página ficar leve e nítida
+    from PIL import Image
+    for f in glob.glob(os.path.join(OUT, 'icones', '*.png')):
+        im = Image.open(f)
+        if im.size[0] > 64: im.convert('RGBA').resize((64, 64), Image.LANCZOS).save(f)
     pages = [parse(p) for p in sorted(glob.glob(os.path.join(SRC, '*.md')))]
     if PUBLICO:
         pages = [(m, re.sub(re.escape(REPO_FONTE) + r'(?![\w-])', REPO_PUBLICO, re.sub(r'<!--fonte-->.*?<!--/fonte-->\n?', '', b, flags=re.S))) for m, b in pages if m['arquivo'] != 'desenvolvedores.html']
