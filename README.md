@@ -1,289 +1,365 @@
-<p align="center">
-  <img src="docs/img/banner.png" alt="Amethyst Guardian — mod Fabric para Minecraft 26.3" width="100%">
-</p>
+<div align="center">
 
-<p align="center">
-  <b>oBobo_kk — Amethyst Guardian</b><br>
-  Um companheiro mágico de cristal, um chefe com foice, santuários subterrâneos e mais de 60 itens de ametista.
-</p>
+<img src="docs/img/banner.png" alt="Amethyst Guardian — mod Fabric para Minecraft 26.3" width="100%">
 
-<p align="center">
-  <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-26.3-7b4fbf">
-  <img alt="Fabric" src="https://img.shields.io/badge/Fabric_Loader-0.20.1%2B-dbb7ff">
-  <img alt="GeckoLib" src="https://img.shields.io/badge/GeckoLib-5.5.7%2B-9f6be0">
-  <img alt="Java" src="https://img.shields.io/badge/Java-25-5a3d94">
-  <img alt="Versão" src="https://img.shields.io/badge/vers%C3%A3o-1.7.0--alpha-c7a5f0">
-</p>
+<br>
 
-<p align="center">
-  🌐 <a href="https://tribouletobobo-a26y.github.io/amethyst-guardian/"><b>Site do mod</b></a> ·
-  <a href="https://github.com/tribouletobobo-a26y/amethyst-guardian/releases">Downloads</a> ·
-  <a href="#-instalação">Instalação</a> ·
-  <a href="#-tutorial-primeiros-passos">Tutorial</a> ·
-  <a href="#-o-que-tem-no-mod">O que tem no mod</a> ·
-  <a href="#-teclas-e-comandos">Teclas</a> ·
-  <a href="CHANGELOG.md">Versões</a> ·
-  <a href="#-perguntas-frequentes">FAQ</a>
-</p>
+<img alt="Minecraft 26.3" src="https://img.shields.io/badge/Minecraft-26.3-7a4fd0?style=for-the-badge">
+<img alt="Fabric" src="https://img.shields.io/badge/Fabric-0.20.1%2B-c79bff?style=for-the-badge">
+<img alt="GeckoLib" src="https://img.shields.io/badge/GeckoLib-5.5.7%2B-9f6be0?style=for-the-badge">
+<img alt="Java 25" src="https://img.shields.io/badge/Java-25-5a3d94?style=for-the-badge">
+<img alt="Versão" src="https://img.shields.io/badge/vers%C3%A3o-1.7.0--alpha-e6ccff?style=for-the-badge">
 
----
+<br><br>
 
-## ✨ Destaques
+<a href="https://tribouletobobo-a26y.github.io/amethyst-guardian/"><img alt="Site do mod" src="https://img.shields.io/badge/%F0%9F%8C%90_Site_do_mod-150f20?style=for-the-badge"></a>
+<a href="https://github.com/tribouletobobo-a26y/amethyst-guardian/releases"><img alt="Downloads" src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Baixar_o_.jar-150f20?style=for-the-badge"></a>
+<a href="https://github.com/tribouletobobo-a26y/amethyst-guardian/issues/new/choose"><img alt="Reportar erro" src="https://img.shields.io/badge/%F0%9F%90%9B_Reportar_erro-150f20?style=for-the-badge"></a>
 
-| | |
-|---|---|
-| 🐉 **Guardião de Ametista** | Companheiro dragão de cristal que voa, luta ao seu lado, sobe até o nível 50, aprende 7 habilidades e carrega uma mochila. |
-| 🗿 **Colosso de Ametista** | Chefe em 3 fases, com rosto expressivo, 16 animações e 5 golpes diferentes, e que **mora num santuário** subterrâneo. |
-| 🌙 **Foice de Ametista** | A arma do Colosso: item 3D animado (anéis que giram, gema flutuante, estilhaços em órbita) que cai para o jogador. |
-| 🏛️ **Santuário do Geodo** | Estrutura gerada no mundo, montada de um jeito diferente a cada vez, com arena, salas, baús e Guardiões presos para libertar. |
-| ⚔️ **+60 itens** | 4 conjuntos de armadura, espadas, arco, besta, cajados, escudo, totem, comida, materiais e blocos decorativos. |
-| 💍 **Slots de acessórios** | Anel, bracelete e amuleto em slots próprios, com posição configurável para não brigar com outros mods. |
-| 📖 **Grimório + conquistas** | Livro-guia no jogo (com receitas) e uma aba de conquistas "Ametista". |
+<h3>Um companheiro de cristal, um chefe com foice e santuários escondidos nas profundezas.</h3>
 
----
+<b>oBobo_kk — Amethyst Guardian</b> é um mod Fabric para Minecraft 26.3 com mais de 60 itens de ametista.
 
-## ⬇️ Downloads
+<a href="#destaques">Destaques</a> ·
+<a href="#downloads">Downloads</a> ·
+<a href="#instalacao">Instalação</a> ·
+<a href="#tutorial">Tutorial</a> ·
+<a href="#guardiao">Guardião</a> ·
+<a href="#colosso">Colosso</a> ·
+<a href="#foice">Foice</a> ·
+<a href="#santuario">Santuário</a> ·
+<a href="#equipamentos">Itens</a> ·
+<a href="#teclas">Teclas</a> ·
+<a href="#versoes">Versões</a> ·
+<a href="#faq">FAQ</a>
+
+</div>
+
+<br>
+
+<a id="destaques"></a>
+<img src="docs/img/secoes/destaques.png" alt="Destaques" width="100%">
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="#guardiao"><img src="docs/img/guardiao.gif" alt="Guardião de Ametista" width="240"></a><br><b>Guardião de Ametista</b><br><sub>Dragão de cristal que voa, luta ao seu lado, aprende 7 habilidades e sobe até o nível 50.</sub></td>
+<td align="center" width="33%"><a href="#colosso"><img src="docs/img/colosso.gif" alt="Colosso de Ametista" width="240"></a><br><b>Colosso de Ametista</b><br><sub>Chefe em 3 fases, com rosto expressivo, 16 animações e 5 golpes diferentes.</sub></td>
+<td align="center" width="33%"><a href="#foice"><img src="docs/img/foice.gif" alt="Foice de Ametista" width="200"></a><br><b>Foice de Ametista</b><br><sub>Arma 3D animada, com anéis, gema e estilhaços em órbita. Cai do Colosso.</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="#santuario"><img src="docs/santuario_mapa.png" alt="Santuário do Geodo" width="240"></a><br><b>Santuário do Geodo</b><br><sub>Estrutura subterrânea gerada no mundo, cada vez de um jeito, com baús e Guardiões presos.</sub></td>
+<td align="center"><a href="#equipamentos"><img src="docs/regalia_preview.png" alt="Regalia de Ametista" width="240"></a><br><b>Mais de 60 itens</b><br><sub>4 armaduras com peças 3D, espadas, besta, cajados com magia, escudo, totem e blocos.</sub></td>
+<td align="center"><a href="#acessorios"><img src="docs/slots_acessorios_posicoes.png" alt="Slots de acessórios" width="240"></a><br><b>Acessórios, Grimório e conquistas</b><br><sub>Slots de anel, bracelete e amuleto, um livro-guia com receitas e uma aba de conquistas.</sub></td>
+</tr>
+</table>
+
+<a id="downloads"></a>
+<img src="docs/img/secoes/downloads.png" alt="Downloads" width="100%">
 
 Baixe o `.jar` em **[Releases](https://github.com/tribouletobobo-a26y/amethyst-guardian/releases)**, ou na aba
-**[Downloads do site](https://tribouletobobo-a26y.github.io/amethyst-guardian/#downloads)**, que lista todas as versões compiladas.
+**[Downloads do site](https://tribouletobobo-a26y.github.io/amethyst-guardian/#downloads)**, que lista todas as versões.
 Cada versão é compilada e publicada automaticamente pelo GitHub Actions.
 
----
+> ⚠️ O mod está em **alpha**: algumas partes ainda precisam de teste no jogo.
 
-## 📦 Instalação
+<a id="instalacao"></a>
+<img src="docs/img/secoes/instalacao.png" alt="Instalação" width="100%">
 
-1. Instale o **[Fabric Loader](https://fabricmc.net/use/)** para **Minecraft 26.3** (Loader 0.20.1 ou mais novo).
-2. Coloque na pasta `mods`:
-   - **Fabric API** para 26.3;
-   - **GeckoLib** 5.5.7 ou mais novo (versão Fabric para 26.3);
-   - o **.jar deste mod**.
-3. Use **Java 25**. O launcher oficial já instala.
-4. Abra o jogo com o perfil do Fabric.
+| | Passo |
+|:-:|---|
+| **1** | Instale o **[Fabric Loader](https://fabricmc.net/use/)** para **Minecraft 26.3** (0.20.1 ou mais novo). |
+| **2** | Coloque na pasta `mods`: a **Fabric API** para 26.3, o **GeckoLib** 5.5.7 ou mais novo (Fabric) e o **.jar deste mod**. |
+| **3** | Use **Java 25** (o launcher oficial já instala) e abra o jogo com o perfil do Fabric. |
 
-> **Compilar a partir do código:** com o JDK 25 instalado, rode na pasta do projeto, no PowerShell:
-> ```powershell
-> ./gradlew build
-> ```
-> O .jar sai em `build/libs/`.
+<details>
+<summary><b>Compilar a partir do código</b></summary>
 
----
+Com o JDK 25 instalado, rode na pasta do projeto, no PowerShell. O `.jar` sai em `build/libs/`.
 
-## 🧭 Tutorial: primeiros passos
+```powershell
+./gradlew build
+```
+</details>
 
-### 1. Invoque o seu Guardião
-1. Fabrique a **Essência de Cristal** na bancada:
-   ```
-   Q A Q      Q = quartzo do Nether
-   A B A      A = fragmento de ametista
-   Q A Q      B = bloco de ametista
-   ```
-2. Monte o **altar de invocação** no chão (tudo no mesmo nível):
-   ```
-   Q  A  Q      Q = bloco de quartzo (cantos)
-   A  ⬢  A      A = bloco de ametista (lados)
-   Q  A  Q      ⬢ = ametista-brotante (centro)
-   ```
-3. Coloque a **Essência de Cristal em cima da ametista-brotante**.
-4. Com um **fragmento de ametista** na mão, dê **clique direito na Essência**. Vem uma cerimônia de uns 3,5 s e o **Guardião nasce vinculado a você**.
+<a id="tutorial"></a>
+<img src="docs/img/secoes/tutorial.png" alt="Tutorial" width="100%">
 
-<p align="center"><img src="docs/img/guardiao.gif" alt="Guardião de Ametista voando e usando habilidades" width="360"></p>
+| | Etapa | O que fazer |
+|:-:|---|---|
+| **1** | **Essência de Cristal** | Na bancada: quartzo do Nether nos cantos, fragmentos de ametista nos lados e um bloco de ametista no centro. |
+| **2** | **Altar de invocação** | No chão, tudo no mesmo nível: ametista-brotante no centro, blocos de ametista nos lados e de quartzo nos cantos. Ponha a Essência em cima. |
+| **3** | **Desperte o Guardião** | Com um **fragmento de ametista** na mão, dê clique direito na Essência. Ele nasce vinculado a você. |
+| **4** | **Evolua com ele** | Ganhe XP lutando juntos, minerando ametista perto dele e dando fragmentos a ele. Aperte <kbd>U</kbd> para gastar os pontos. |
+| **5** | **Pegue o Grimório** | Um livro + um fragmento de ametista. Tecla <kbd>K</kbd>: explica tudo e mostra as receitas. |
+| **6** | **Desça às profundezas** | Entre y −20 e −42 ficam os **Santuários do Geodo**. Liberte Guardiões, saqueie os baús e acorde o **Colosso**. |
 
-### 2. Cuide dele e evolua
-- **U** abre o menu do Guardião: atributos, modo da IA, habilidades, mochila, teclas e opções.
-- Ele ganha XP com o que derrota, com o que você derrota perto dele, com a ametista minerada por perto e com **fragmentos de ametista** que você dá a ele (clique direito, +12 XP e cura).
-- A cada nível: **+1 ponto de habilidade**, mais vida, ataque, armadura e velocidade. A mochila cresce até **9 espaços**.
+<details>
+<summary><b>Ver as receitas da invocação</b></summary>
 
-### 3. Faça o Grimório
-Um **livro + um fragmento de ametista** dão o **Grimório de Ametista** (tecla **K**). Ele explica tudo e mostra todas as receitas.
-Você também ganha um na primeira conquista.
+```
+Essência de Cristal        Altar no chão              Grimório
+Q A Q                      Q  A  Q                    S
+A B A                      A  ⬢  A                    L
+Q A Q                      Q  A  Q
+Q = quartzo do Nether      Q = bloco de quartzo       S = fragmento de ametista
+A = fragmento de ametista  A = bloco de ametista      L = livro
+B = bloco de ametista      ⬢ = ametista-brotante
+```
+</details>
 
-### 4. Equipe-se
-Monte uma armadura (Ametista, Prismática, Abissal ou Régia), fabrique a **Barra de Ametista Refinada** e o **Cristal Arcano**
-e faça armas, cajados e acessórios. As receitas completas estão no Grimório e nos guias abaixo.
+<a id="guardiao"></a>
+<img src="docs/img/secoes/guardiao.png" alt="Guardião de Ametista" width="100%">
 
-### 5. Encontre um Santuário do Geodo
-Explore as **profundezas (y −20 a −42)**: há **vários santuários espalhados pelo mundo**. Lá dentro:
-- liberte **Guardiões presos** com um fragmento de ametista;
-- saqueie os baús (a tesouraria sempre tem um **Selo do Geodo**);
-- desperte o **Colosso** que dorme na arena.
+<table>
+<tr>
+<td width="40%" align="center"><img src="docs/img/guardiao.png" alt="Guardião de Ametista em voo" width="320"></td>
+<td width="60%">
 
-> Dica: `/locate structure amethystguardian:geode_sanctuary`
+Um dragão de cristal que **voa**, escolhe alvos **por ameaça** e **protege o dono**. Ele orbita o inimigo, recua quando está ferido e volta para você.
 
-### 6. Derrote o Colosso
-<p align="center"><img src="docs/img/colosso.gif" alt="Colosso de Ametista com a Foice" width="360"></p>
+- **Três modos de IA:** Agressivo, Defensivo e Ficar.
+- **Uso automático das habilidades:** opcional.
+- **Mochila:** até 9 espaços.
+- **Nível máximo:** 50. Cada nível dá +1 ponto, vida, ataque, armadura e velocidade.
+- **Se ele sumir:** a tecla <kbd>U</kbd> mostra a última posição conhecida.
 
-- **Fase 1:** Gancho Ascendente, Redemoinho da Foice (depois ele fica **tonto**) e Trilha de Espinhos (**fique de lado**).
-- **Fase 2 (50%):** bate no peito, ruge e libera a Investida (se bater numa parede, fica **atordoado**), o Salto Esmagador e os Espíritos.
-- **Fase 3 (20%):** fúria — mais rápido, três trilhas em leque e onda dupla no salto.
-- **Recompensas:** Coração de Ametista (+2 corações permanentes), barras, cristais, blocos e 50% de chance da **Foice de Ametista**.
-- Para lutar de novo, leve um **Selo do Geodo** ao **Altar de Ametista** da arena (ou a qualquer altar seu).
+</td>
+</tr>
+</table>
 
----
+| Habilidade | Tecla | Nível | O que faz |
+|---|:-:|:-:|---|
+| 💥 Nova de Cristal | <kbd>Z</kbd> | 2 | Onda em volta: dano e empurrão |
+| 🛡️ Escudo de Ametista | <kbd>R</kbd> | 2 | Bolha que bloqueia golpes |
+| 🔮 Rajada Prismática | <kbd>X</kbd> | 4 | 3 a 5 projéteis teleguiados |
+| ⚡ Investida Cristalina | <kbd>C</kbd> | 6 | Avança pela mira ferindo quem atravessa |
+| 💜 Bênção de Ametista | <kbd>V</kbd> | 8 | Cura você e ele, dá Regeneração e limpa efeitos |
+| ✨ Aura Prismática | <kbd>G</kbd> | 11 | Força, Velocidade e Resistência |
+| 🌧️ Tempestade de Cristais | <kbd>B</kbd> | 14 | Chuva de estilhaços no alvo |
 
-## 📚 O que tem no mod
+<sub>Cada habilidade tem ranks de 1 a 5 (+22% de dano e −6% de recarga por rank). Detalhes em <a href="docs/guias/habilidades-e-xp.md">habilidades e XP</a> e em <a href="docs/guias/ia-vfx-e-menu.md">IA, efeitos e menu</a>.</sub>
+
+<a id="colosso"></a>
+<img src="docs/img/secoes/colosso.png" alt="Colosso de Ametista" width="100%">
+
+<table>
+<tr>
+<td width="45%" align="center"><img src="docs/img/colosso.gif" alt="Colosso de Ametista atacando com a foice" width="340"></td>
+<td width="55%">
+
+Guardião de ardósia e ametista com chifres de calcita e **400 de vida**. Ele **dorme ajoelhado** na arena do Santuário do Geodo: chegue perto e ele abre os olhos, se apoia nos punhos e levanta rugindo.
+
+| Fase | Golpes |
+|---|---|
+| **1** · acima de 50% | Gancho Ascendente, Redemoinho da Foice (depois fica **tonto**) e Trilha de Espinhos |
+| **2** · até 50% | Bate no peito e ruge. Investida (**atordoado** se bater na parede), Salto Esmagador e Espíritos |
+| **3** · até 20% | Fúria: mais rápido, três trilhas em leque e onda dupla no salto |
+
+**Recompensas:** Coração de Ametista (+2 corações permanentes), barras, cristais e 50% de chance da Foice.
+
+</td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/colosso_expressoes.png" alt="As 12 expressões do Colosso" width="100%"><br><sub>O rosto tem sobrancelhas, olhos e mandíbula animados, com 12 expressões · <a href="docs/colosso_ametista_animacoes.mp4">vídeo com todas as animações</a> · <a href="docs/guias/colosso-foice-santuario.md">guia completo</a></sub></p>
+
+<a id="foice"></a>
+<img src="docs/img/secoes/foice.png" alt="Foice de Ametista" width="100%">
+
+<table>
+<tr>
+<td width="60%">
+
+Item 3D independente, com **uns 3,5 blocos**. Os anéis giram, a gema flutua, três estilhaços orbitam a cabeça e a ponta da lâmina flexiona.
+
+- **10 animações próprias:** montagem, golpe, giro, investida, salto, espinhos, ressonância, espíritos e morte.
+- **7 sons:** corte, giro, zumbido, impacto, ressonância, montagem e quebra.
+- **O Colosso a segura pelo código** e dispara a animação certa a cada golpe.
+- **Na sua mão:** 7 de dano. O **clique direito** usa a **Ceifa de Cristal**: um giro que fere tudo num raio de 4 blocos (recarga de 6 s).
+
+</td>
+<td width="40%" align="center"><img src="docs/img/foice.gif" alt="Animações da Foice de Ametista" width="240"></td>
+</tr>
+</table>
+
+<a id="santuario"></a>
+<img src="docs/img/secoes/santuario.png" alt="Santuário do Geodo" width="100%">
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/santuario_mapa.png" alt="Mapa visto de cima de um Santuário do Geodo" width="420"></td>
+<td width="50%">
+
+Estrutura **subterrânea** gerada com o mundo, com um santuário a cada **~500 blocos**, entre **y −20 e −42**. O jogo monta cada um peça por peça, então **nenhum é igual**: são de 4 a 10 salas ao redor de uma arena central.
+
+| Sala | O que tem |
+|---|---|
+| 🏟️ Arena | Colosso adormecido e Altar de Ametista |
+| ⛓️ Cela | Guardião preso: liberte-o com um fragmento |
+| 📚 Arquivo | Estantes, baús e Espíritos de guarda |
+| 💎 Tesouraria | Baú rico com um Selo do Geodo garantido |
+| 🌸 Jardim de Cristal | Brotos de ametista e um Guardião livre |
+
+`/locate structure amethystguardian:geode_sanctuary`
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Ver as peças do santuário</b></summary>
+<br>
+<img src="docs/santuario_pecas.png" alt="Peças do santuário em vista isométrica" width="100%">
+</details>
+
+<a id="equipamentos"></a>
+<img src="docs/img/secoes/equipamentos.png" alt="Equipamentos" width="100%">
 
 <p align="center"><img src="docs/img/itens.png" alt="Todos os itens do mod" width="100%"></p>
 
-### 🐉 Guardião de Ametista (companheiro)
-- **Forma alada:** voa, orbita o alvo, recua quando está ferido e volta para você.
-- **IA por ameaça:** prioriza quem ataca você, creepers, atiradores e chefes. Tem três modos: **Agressivo**, **Defensivo** e **Ficar**.
-- **7 habilidades** com ranks de 1 a 5:
-
-  | Habilidade | Nível | O que faz |
-  |---|---|---|
-  | Nova de Cristal | 2 | Onda em volta: dano e empurrão |
-  | Escudo de Ametista | 2 | Bolha que bloqueia golpes |
-  | Rajada Prismática | 4 | 3 a 5 projéteis teleguiados |
-  | Investida Cristalina | 6 | Avança pela mira ferindo quem atravessa |
-  | Bênção de Ametista | 8 | Cura você e ele, dá Regeneração e limpa efeitos |
-  | Aura Prismática | 11 | Força, Velocidade e Resistência |
-  | Tempestade de Cristais | 14 | Chuva de estilhaços no alvo |
-
-- **Uso automático opcional:** cura quando alguém está ferido, escudo sob ameaça, aura contra grupos.
-- **Outros recursos:** mochila de até 9 espaços, nível máximo 50, posição salva (o menu mostra onde ele está) e menu completo no estilo do jogo.
-
-### 🗿 Colosso de Ametista (chefe)
-- Guardião de ardósia e ametista com chifres de calcita, **400 de vida**, 3 fases e barra de chefe.
-- **Rosto expressivo:** sobrancelhas, olhos e mandíbula animados, com 12 expressões (calmo, bravo, grito, dor, tonto, morto...).
-- **16 animações** com peso, inércia e física de mola: despertar, emergir, ataques, rugido, morte e outras.
-- Detalhes completos em [README_COLOSSO_E_GRIMORIO.md](README_COLOSSO_E_GRIMORIO.md).
-
-<p align="center"><img src="docs/colosso_expressoes.png" alt="Expressões faciais do Colosso" width="100%"></p>
-
-### 🌙 Foice de Ametista
-<p align="center"><img src="docs/img/foice.gif" alt="Animações da Foice de Ametista" width="300"></p>
-
-- Item 3D com **10 animações** próprias e **7 sons**: corte, giro, zumbido, impacto, ressonância, montagem e quebra.
-- **Para o jogador:** 7 de dano. O **clique direito** usa a **Ceifa de Cristal**, um giro que fere tudo num raio de 4 blocos (recarga de 6 s).
-
-### 🏛️ Santuário do Geodo
-<p align="center"><img src="docs/santuario_mapa.png" alt="Mapa de um Santuário do Geodo" width="520"></p>
-
-- **Estrutura subterrânea**, um santuário a cada ~500 blocos, montada de um jeito diferente a cada vez.
-- **Peças:**
-  - **Arena** com o Colosso adormecido;
-  - **Corredores** e **encruzilhadas**;
-  - **Cela** com um Guardião preso;
-  - **Arquivo** e **Tesouraria**;
-  - **Jardim de Cristal**;
-  - **Finais de caminho:** pequeno santuário ou desmoronamento.
-- **Espíritos de Ametista** de guarda e **saque próprio** nos baús.
-
-### ⚔️ Equipamentos
 | Conjunto | Bônus com o conjunto completo |
 |---|---|
-| Armadura de Ametista | Resistência I |
-| Armadura Prismática | Velocidade I |
-| Armadura Abissal | Força I |
-| **Regalia de Ametista** (coroa com leque de cristais, manto, asas de cristal, capa) | Regeneração + Resistência |
+| 🟪 Armadura de Ametista | Resistência I |
+| 🌈 Armadura Prismática | Velocidade I |
+| 🌑 Armadura Abissal | Força I |
+| 👑 **Regalia de Ametista**: coroa com leque de cristais, asas e capa | Regeneração + Resistência |
 
 - **Espadas:** Lâmina de Ametista, Sabre Prismático (Fraqueza), Montante Abissal (Wither), Katana de Cristal (Veneno), Cimitarra de Geodo (rouba vida) e Gume Estelar (Força).
-- **Conjunto Warden de Ametista (27 itens):**
-  - espada e ferramentas, arco, besta e flechas;
-  - Cajado Arcano, Orbe, Varinha e Livro (magias no clique direito);
-  - Escudo (devolve dano), Totem, Maçã, Poção Arcana e Fragmento;
-  - blocos: Altar, Pilar, Braseiro, Estandarte e Trono (dá para sentar).
-- **Cetro e Varinha Régios:** disparam projéteis de ametista.
-- **As armaduras têm peças 3D:** chifres, ombreiras, asas de cristal, capas que balançam.
+- **Conjunto Warden (27 itens):**
+  - ferramentas, besta e flechas;
+  - Cajado, Orbe, Varinha e Livro com magias;
+  - escudo que devolve dano, totem e trono para sentar.
 
 <p align="center">
-  <img src="docs/regalia_preview.png" alt="Regalia de Ametista" width="49%">
-  <img src="docs/warden_ametista_preview.png" alt="Conjunto Warden de Ametista" width="49%">
+<img src="docs/regalia_preview.png" alt="Regalia de Ametista" width="49%">
+<img src="docs/warden_ametista_preview.png" alt="Conjunto Warden de Ametista" width="49%">
+<br><sub>Receitas: <a href="docs/guias/conjunto-warden.md">Conjunto Warden</a> · <a href="docs/guias/regalia.md">Regalia</a> · ou no Grimório, dentro do jogo</sub>
 </p>
 
-### 💍 Acessórios
-**Anel** (Pressa I), **Bracelete** (Força I) e **Amuleto** (Resistência I + Absorção) ficam em **slots próprios** ao lado do inventário.
-A posição dos slots é configurável (direita, esquerda, acima, abaixo ou livre), para não sobrepor outros mods.
+<a id="acessorios"></a>
+<img src="docs/img/secoes/acessorios.png" alt="Acessórios" width="100%">
 
-<p align="center"><img src="docs/slots_acessorios_posicoes.png" alt="Posições dos slots de acessórios" width="70%"></p>
+| Slot | Efeito equipado |
+|---|---|
+| 💍 Anel de Ametista | Pressa I e faíscas nos golpes |
+| 📿 Bracelete de Ametista | Força I |
+| 🔱 Amuleto de Ametista | Resistência I + Absorção a cada 30 s |
 
----
+Os slots ficam ao lado do inventário, numa **posição configurável** para não sobrepor outros mods
+(<kbd>ESC</kbd> → Amethyst Guardian → Slots de acessórios). Mais em [slots de acessórios](docs/guias/slots-de-acessorios.md).
 
-## ⌨️ Teclas e comandos
-
-Todas as teclas podem ser trocadas em **Opções → Controles → Amethyst Guardian** ou no menu do Guardião, na aba Teclas.
+<a id="teclas"></a>
+<img src="docs/img/secoes/teclas.png" alt="Teclas e comandos" width="100%">
 
 | Tecla | Ação | Tecla | Ação |
-|---|---|---|---|
-| **U** | Menu do Guardião | **Z** | Nova de Cristal |
-| **I** | Mochila do Guardião | **X** | Rajada Prismática |
-| **H** | Modo da IA (Agressivo / Defensivo / Ficar) | **C** | Investida Cristalina |
-| **K** | Grimório de Ametista | **V** | Bênção de Ametista |
-| **J** | Conquistas de Ametista | **B** | Tempestade de Cristais |
-| | | **R** | Escudo de Ametista |
-| | | **G** | Aura Prismática |
+|:-:|---|:-:|---|
+| <kbd>U</kbd> | Menu do Guardião | <kbd>Z</kbd> | Nova de Cristal |
+| <kbd>I</kbd> | Mochila do Guardião | <kbd>X</kbd> | Rajada Prismática |
+| <kbd>H</kbd> | Modo da IA | <kbd>C</kbd> | Investida Cristalina |
+| <kbd>K</kbd> | Grimório | <kbd>V</kbd> | Bênção de Ametista |
+| <kbd>J</kbd> | Conquistas | <kbd>B</kbd> | Tempestade de Cristais |
+| | | <kbd>R</kbd> | Escudo de Ametista |
+| | | <kbd>G</kbd> | Aura Prismática |
 
-**Comandos de operador** (`/amethystguardian` ou `/ag`):
-- **Consulta:** `info`, `list`.
-- **Guardião:** `summon`, `remove`, `tp`, `heal`, `cooldown`, `maxout`, `invulnerable`, `rename`.
-- **Progresso:** `level`, `xp set|add`, `skill set|max|reset|cast`.
-- **Comportamento:** `mode aggressive|defensive|stay`, `auto skills|buffs`.
-- **Mochila:** `backpack clear`.
+<sub>Todas podem ser trocadas em Opções → Controles → Amethyst Guardian.</sub>
 
-`/ag help` mostra tudo no jogo.
+<details>
+<summary><b>Comandos de operador</b> (<code>/ag</code>)</summary>
 
----
+```
+/ag info [jogador]        /ag list
+/ag summon|remove|tp|heal|cooldown|maxout <jogador>
+/ag level <jogador> <1-50>
+/ag xp set|add <jogador> <n>
+/ag skill set <jogador> <1-7> <0-5>
+/ag skill max|reset|cast <jogador> ...
+/ag mode <jogador> aggressive|defensive|stay
+/ag auto skills|buffs <jogador> <true|false>
+/ag rename <jogador> <nome>
+/ag backpack clear <jogador>
+/ag invulnerable <jogador> <true|false>
 
-## 🗂️ Versões
+/summon amethystguardian:amethyst_colossus
+/locate structure amethystguardian:geode_sanctuary
+```
+</details>
 
-O histórico completo está em **[CHANGELOG.md](CHANGELOG.md)**. Resumo das últimas:
+<a id="versoes"></a>
+<img src="docs/img/secoes/versoes.png" alt="Versões" width="100%">
 
 | Versão | Novidade |
 |---|---|
-| **1.7.0-alpha** | Santuário do Geodo (estrutura), Colosso adormecido, Guardiões presos para libertar |
-| 1.6.0-alpha | Foice de Ametista como item independente, com animações, sons e Ceifa de Cristal |
+| 🆕 **1.7.0-alpha** | Santuário do Geodo, Colosso adormecido e Guardiões presos para libertar |
+| 1.6.0-alpha | Foice de Ametista independente, com animações, sons e Ceifa de Cristal |
 | 1.5.0-alpha | Rosto expressivo do Colosso e textura no estilo vanilla |
-| 1.4.0-alpha | Ataques novos do Colosso (Gancho, Redemoinho, Investida, Salto, Espinhos) |
-| 0.8.0-alpha | Colosso de Ametista, Grimório e conquistas |
+| 1.4.0-alpha | Golpes novos: Gancho, Redemoinho, Investida, Salto e Espinhos |
+| 0.8.0-alpha | Colosso, Grimório e conquistas |
 | 0.7.0-alpha | Slots de acessórios |
-| 0.6.0-alpha | Conjunto Warden de Ametista (27 itens) |
+| 0.6.0-alpha | Conjunto Warden de Ametista |
 | 0.5.0-alpha | Regalia de Ametista |
 
-> ⚠️ **Alpha:** algumas partes ainda precisam de teste no jogo. Se encontrar um erro, [abra uma *issue*](https://github.com/tribouletobobo-a26y/amethyst-guardian/issues/new/choose) com o `latest.log`.
+<sub>Histórico completo em <a href="CHANGELOG.md">CHANGELOG.md</a>.</sub>
 
----
+<a id="faq"></a>
+<img src="docs/img/secoes/faq.png" alt="Perguntas frequentes" width="100%">
 
-## ❓ Perguntas frequentes
+<details><summary><b>Não acho o Santuário do Geodo.</b></summary><br>Ele só aparece em <b>chunks novos</b>. Num mundo antigo, explore áreas que você ainda não visitou, ou use <code>/locate structure amethystguardian:geode_sanctuary</code>.</details>
+<details><summary><b>Meu Guardião sumiu.</b></summary><br>Aperte <kbd>U</kbd>: se ele estiver longe, o chat mostra a última posição conhecida.</details>
+<details><summary><b>O Colosso não leva dano.</b></summary><br>Ele fica invulnerável enquanto dorme, acorda, sai do chão e ruge. Espere a animação terminar.</details>
+<details><summary><b>Os slots de acessórios ficam em cima de outro mod.</b></summary><br><kbd>ESC</kbd> → Amethyst Guardian → Slots de acessórios: escolha outra posição.</details>
+<details><summary><b>Posso usar num modpack?</b></summary><br>Pode, desde que o modpack seja gratuito e mantenha os créditos (veja a licença).</details>
+<details><summary><b>Encontrei um erro.</b></summary><br><a href="https://github.com/tribouletobobo-a26y/amethyst-guardian/issues/new/choose">Abra uma issue</a> e anexe o arquivo <code>logs/latest.log</code>.</details>
 
-**Não acho o Santuário do Geodo.**
-Ele só aparece em **chunks novos**. Num mundo antigo, explore áreas que você ainda não visitou, ou use `/locate structure amethystguardian:geode_sanctuary`.
+<br>
 
-**Meu Guardião sumiu.**
-Aperte **U**: se ele estiver longe, o chat mostra a última posição conhecida.
+<details>
+<summary><b>📖 Documentação detalhada e ferramentas</b></summary>
 
-**O Colosso não leva dano.**
-Ele fica invulnerável enquanto dorme, acorda, sai do chão e ruge. Espere a animação terminar.
+- **Guias** em [`docs/guias`](docs/guias/):
+  - [Colosso, Foice, Santuário, Grimório e conquistas](docs/guias/colosso-foice-santuario.md)
+  - [Conjunto Warden: itens e receitas](docs/guias/conjunto-warden.md)
+  - [Regalia: itens e receitas](docs/guias/regalia.md)
+  - [Slots de acessórios](docs/guias/slots-de-acessorios.md)
+  - [Habilidades e XP](docs/guias/habilidades-e-xp.md)
+  - [IA, efeitos e menu](docs/guias/ia-vfx-e-menu.md)
+  - [Ritual de invocação](docs/guias/ritual-de-invocacao.md)
+  - [Como publicar no GitHub](docs/guias/como-publicar-no-github.md)
+- **Histórico de desenvolvimento e notas técnicas:** em [`docs/historico`](docs/historico/).
+- **Projetos do Blockbench:** em `blockbench/`.
+- **Geradores em Python:** em `tools/`, para modelos, animações, sons, a estrutura do santuário, o Grimório e as imagens desta página.
 
-**Os slots de acessórios ficam em cima de outro mod.**
-Vá em `ESC` → **Amethyst Guardian** → **Slots de acessórios...** e escolha outra posição.
+</details>
 
-**Posso usar num modpack?**
-Pode, desde que seja gratuito e com os créditos (veja a [licença](LICENSE.txt)).
+<a id="licenca"></a>
+<img src="docs/img/secoes/licenca.png" alt="Licença e créditos" width="100%">
 
----
+<table>
+<tr>
+<td width="50%">
 
-## 📖 Documentação detalhada
+**✅ Pode**
+- Usar de graça
+- Compartilhar o link oficial
+- Fazer vídeos e lives (com crédito)
+- Incluir em modpacks gratuitos
 
-- [Colosso, Foice, Santuário, Grimório e conquistas](README_COLOSSO_E_GRIMORIO.md)
-- [Conjunto Warden de Ametista: itens e receitas](README_WARDEN_AMETISTA.md)
-- [Regalia de Ametista: itens e receitas](README_REGALIA_AMETISTA.md)
-- [Slots de acessórios](README_SLOTS_ACESSORIOS.md)
-- [Habilidades e XP do Guardião](README_HABILIDADES_XP.md) · [IA, VFX e menu](README_IA_VFX_MENU.md)
-- [Ritual de invocação](RITUAL_DE_INVOCACAO.md)
-- [Histórico de desenvolvimento](HISTORICO_DE_DESENVOLVIMENTO.md)
+</td>
+<td width="50%">
 
-**Para quem quer mexer nos modelos:** os projetos do Blockbench ficam em `blockbench/`. Os geradores de modelo, animações, sons
-e estrutura (Python) ficam em `tools/`: `colosso/`, `foice/`, `santuario/`, `modelo_v3/` e `grimorio/`.
+**❌ Não pode**
+- Redistribuir em outro site
+- Vender ou cobrar pelo mod
+- Reutilizar código ou arte sem autorização
+- Remover os créditos
 
----
+</td>
+</tr>
+</table>
 
-## 📜 Licença e créditos
+<div align="center">
 
-**Mod:** oBobo_kk · **Criador:** Triboulet o Bobo · © 2026, todos os direitos reservados.
+**Mod:** oBobo_kk · **Criador:** Triboulet o Bobo · © 2026, todos os direitos reservados · [Licença completa](LICENSE.txt)
 
-- **Pode:** usar de graça, compartilhar o link oficial, gravar vídeos e lives (com crédito) e incluir em modpacks gratuitos.
-- **Não pode:** redistribuir em outro site, vender, reutilizar código ou arte em outro projeto sem autorização, ou remover os créditos.
+<sub>Feito com <a href="https://fabricmc.net/">Fabric</a> e <a href="https://github.com/bernie-g/geckolib">GeckoLib</a>. Este mod não é oficial do Minecraft nem tem ligação com a Mojang ou a Microsoft.</sub>
 
-Leia a [licença completa](LICENSE.txt).
-
-Feito com [Fabric](https://fabricmc.net/) e [GeckoLib](https://github.com/bernie-g/geckolib).
+</div>

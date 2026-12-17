@@ -10,7 +10,7 @@ Três slots novos aparecem ao lado do inventário do jogador (tecla **E**). Cada
 
 > **Mudança:** os acessórios agora **só funcionam equipados no slot**. Carregar no inventário não ativa mais o efeito.
 
-![Posições disponíveis](docs/slots_acessorios_posicoes.png)
+![Posições disponíveis](../slots_acessorios_posicoes.png)
 
 ## Como equipar
 - **Pelo inventário:** pegue o acessório com o cursor e clique no slot dele. Clique de novo (com o cursor vazio) para retirar.

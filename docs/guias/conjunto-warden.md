@@ -4,7 +4,7 @@
 **modelos 3D** para os blocos e o escudo (com projetos `.bbmodel` do Blockbench), **VFX** com as partículas
 do mod e **SFX próprios** (9 sons `.ogg`). Todos têm receita na **bancada de trabalho**.
 
-![Prévia](docs/warden_ametista_preview.png)
+![Prévia](../warden_ametista_preview.png)
 
 Os itens ficam na aba criativa **Warden — Conjunto de Ametista**.
 

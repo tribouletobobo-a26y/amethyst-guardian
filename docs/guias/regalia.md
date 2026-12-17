@@ -4,7 +4,7 @@ Conjunto inspirado na arte "Amethyst Cosmetics": capuz negro com **coroa dourada
 **manto negro com gola dourada e medalhão**, **asas de aglomerados de cristal** nas costas,
 **capa roxa com borda dourada**, além de **Cetro** e **Varinha** que disparam projéteis de ametista.
 
-![Prévia](docs/regalia_preview.png)
+![Prévia](../regalia_preview.png)
 
 ---
 

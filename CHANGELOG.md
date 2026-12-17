@@ -94,4 +94,4 @@ Antes da numeração 0.x, o mod passou por builds internas focadas no **Guardiã
 - **Invocação:** Essência de Cristal com cerimônia.
 - **Equipamentos:** armaduras Ametista, Prismática e Abissal com peças 3D, 6 espadas e o Arco de Ametista.
 
-Detalhes em [HISTORICO_DE_DESENVOLVIMENTO.md](HISTORICO_DE_DESENVOLVIMENTO.md) e nos arquivos `README_*.md`.
+Detalhes em [docs/historico](docs/historico/).

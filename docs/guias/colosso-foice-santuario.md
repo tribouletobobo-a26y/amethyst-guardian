@@ -16,7 +16,7 @@ e pulseiras de bloco de ametista. Há aglomerados de ametista nos ombros e nas c
   (`scythe_socket`), e o código desenha a foice ali, então ela acompanha o braço, o balanço de mola e as poses de cada golpe.
 - 26 ossos, ~2,7 blocos de altura e ~2,9 de largura com os punhos. Caixa de colisão de 2,2 x 2,8.
 
-![Colosso de Ametista](docs/colosso_ametista_animacoes.png)
+![Colosso de Ametista](../colosso_ametista_animacoes.png)
 
 Vídeo das animações (com o rosto em destaque): `docs/colosso_ametista_animacoes.mp4`. Expressões: `docs/colosso_expressoes.png`.
 
@@ -78,7 +78,7 @@ A foice tem as **animações próprias** dela (seção 1b), disparadas junto. Os
 Clique direito: **+2 corações permanentes**, até **+6** no total. O bônus continua depois de morrer.
 
 ## 1b. Foice de Ametista (item independente)
-![Foice de Ametista](docs/foice_ametista.png)
+![Foice de Ametista](../foice_ametista.png)
 
 Vídeo só da foice: `docs/foice_ametista_animacoes.mp4`.
 
@@ -119,14 +119,14 @@ São 15 ossos e 52 cubos (`geckolib/models/item/amethyst_scythe.geo.json`, proje
 (mão, primeira pessoa, inventário, chão e moldura).
 
 ## 1c. Santuário do Geodo (estrutura)
-![Mapa de um santuário](docs/santuario_mapa.png)
+![Mapa de um santuário](../santuario_mapa.png)
 
 Estrutura **subterrânea** gerada com o mundo, no estilo de uma stronghold: **vários santuários espalhados pelo mapa**
 (um a cada ~32 chunks, ou ~500 blocos, em qualquer bioma da superfície), entre **y −20 e −42**, nas camadas de ardósia.
 Cada santuário é montado peça por peça pelo jogo (sistema jigsaw, o mesmo das vilas e cidades antigas), então todos são diferentes.
 Tamanho médio: arena + **4 a 10 salas** (média 6), ligadas por corredores e encruzilhadas.
 
-![Peças](docs/santuario_pecas.png)
+![Peças](../santuario_pecas.png)
 
 | Peça | O que tem |
 |---|---|
