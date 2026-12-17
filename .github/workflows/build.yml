@@ -93,6 +93,7 @@ jobs:
           V="${{ steps.jar.outputs.version }}"
           awk -v v="## [$V]" 'index($0, v) == 1 {p=1; next} /^## / && p {exit} p' CHANGELOG.md > notas.md
           printf '\n---\n**Requisitos:** Minecraft 26.3 · Fabric Loader 0.20.1+ · Fabric API · GeckoLib 5.5.7+ · Java 25\n' >> notas.md
+          { echo "# oBobo_kk — Amethyst Guardian $V"; echo; echo "## O que mudou nesta versão"; cat notas.md; } > "dist/LEIA-ME-$V.md"
           cat notas.md
 
       - name: Publicar versão
@@ -103,5 +104,7 @@ jobs:
           name: oBobo_kk ${{ steps.jar.outputs.version }}
           body_path: notas.md
           prerelease: ${{ contains(steps.jar.outputs.version, 'alpha') || contains(steps.jar.outputs.version, 'beta') }}
-          files: dist/*.jar
+          files: |
+            dist/*.jar
+            dist/*.md
           target_commitish: ${{ github.sha }}

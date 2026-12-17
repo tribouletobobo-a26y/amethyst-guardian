@@ -5,6 +5,22 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 
 ---
 
+## [1.7.1-alpha] — Compila e abre no Minecraft 26.3
+### Corrigido
+- **O mod não compilava no Minecraft 26.3** (29 erros). Ajustado para as mudanças do jogo:
+  - Machado, pá e enxada de ametista agora usam as propriedades de ferramenta do 26.3 (as classes antigas foram removidas do jogo).
+  - Empurrões dos golpes do Colosso e da Ceifa de Cristal refeitos (o empurrão antigo do jogo mudou).
+  - Barra de vida do Colosso, invocação dos Espíritos e assento do Trono atualizados.
+  - A Foice entra direto na aba criativa do mod.
+  - Dano das flechas de ametista, acessório que cai quando o inventário está cheio e rotação da foice na mão do Colosso.
+- **O jogo fechava ao abrir** ("Components not bound yet"): o Escudo e o Totem de Ametista liam dados de itens vanilla cedo demais.
+### Alterado
+- **Ícones novos de todos os itens**, no padrão da imagem de referência (128×128).
+- Foice com ícone 2D no inventário; na mão continua o modelo 3D animado.
+### Limitações conhecidas
+- Machado, pá e enxada de ametista ainda não tiram casca de tronco, não fazem caminho e não aram a terra (no 26.3 isso virou um componente separado).
+- Montante Abissal, Gume Estelar, Livro de Ametista e Botas Régias ainda usam os ícones antigos.
+
 ## [1.7.0-alpha] — Santuário do Geodo
 ### Adicionado
 - **Santuário do Geodo:** estrutura subterrânea gerada com o mundo, entre y −20 e −42, um santuário a cada ~32 chunks.

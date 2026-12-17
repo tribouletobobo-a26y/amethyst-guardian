@@ -6,7 +6,7 @@ icone: geode_seal
 resumo: Onde baixar o .jar, requisitos de cada versão e o histórico de mudanças.
 ---
 ## Baixar
-As versões compiladas (`.jar`) ficam na página de **[Releases do GitHub](https://github.com/tribouletobobo-a26y/amethyst-guardian/releases)** e na aba **[Downloads do site](../index.html#downloads)**.
+As versões compiladas (`.jar`) ficam na página de aba **[Downloads do site](../index.html#downloads)**, cada uma com um LEIA-ME do que mudou.
 
 | Requisito | Versão |
 |---|---|

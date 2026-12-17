@@ -11,7 +11,7 @@ resumo: Como instalar o mod: Fabric Loader, Fabric API, GeckoLib, Java 25 e o .j
 2. **Baixe as dependências** e coloque na pasta `mods`:
     - **Fabric API**, versão para 26.3;
     - **GeckoLib**, versão Fabric 5.5.7 ou mais nova, para 26.3;
-    - o **.jar do oBobo_kk**, que fica na [aba Releases do GitHub](https://github.com/tribouletobobo-a26y/amethyst-guardian/releases).
+    - o **.jar do oBobo_kk**, que fica na [aba Downloads do site](../index.html#downloads).
 3. **Abra a pasta `mods`.** No Windows, aperte <kbd>Win</kbd>+<kbd>R</kbd>, digite `%appdata%\.minecraft` e abra a pasta `mods`. Se ela não existir, crie.
 4. **Abra o jogo** com o perfil do Fabric. O launcher oficial já instala o **Java 25**.
 
