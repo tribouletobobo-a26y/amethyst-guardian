@@ -31,8 +31,8 @@ Primeiro os materiais, depois o **Núcleo Régio**, depois a armadura e as armas
 
 | Arma | Dano | Velocidade | Clique direito |
 |---|:-:|:-:|---|
-| **Cetro Régio** | 8 | 1,4 | Projétil de ametista (recarga 2,5 s). No golpe: Lentidão II e brilho no alvo |
-| **Varinha Régia** | 4 | 2,0 | Projétil rápido (recarga 0,8 s) |
+| **Cetro Régio** | 8 | 1,4 | Leque de 3 projéteis de ametista, 6 de dano cada (recarga 2,5 s). No golpe: Lentidão II e brilho no alvo |
+| **Varinha Régia** | 4 | 2,0 | 1 projétil rápido de 4 de dano (recarga 0,8 s) |
 
 ## Custo total
 O conjunto completo (4 peças + cetro + varinha) pede **3 Núcleos Régios** (coroa, manto e cetro). No total, isso dá:

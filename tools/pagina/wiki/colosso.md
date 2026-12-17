@@ -21,6 +21,8 @@ O **Colosso de Ametista** é um guardião de ardósia e ametista, com chifres de
 <img class="shot" src="../img/colosso.gif" alt="O Colosso atacando com a foice">
 </div>
 
+> Ficha rápida com todos os números: {{entidade:amethyst_colossus}}.
+
 ## Onde encontrar
 - **Adormecido no santuário:** fica como estátua, sem barra de chefe e **invulnerável**. Quando um jogador chega a **11 blocos e à vista**, ele abre os olhos, se apoia nos punhos e levanta rugindo, enquanto a foice se monta na mão dele.
 - **Invocado no altar:** leve um **Selo do Geodo** a um **Altar de Ametista** e dê clique direito. Depois de um ritual de 6 segundos, ele sai do chão a uns 4 blocos do altar. Só pode existir **um Colosso vivo num raio de 96 blocos**.
@@ -45,7 +47,7 @@ Ele bate no peito três vezes, **ruge** e empurra quem estiver perto. Fica invul
 |---|---|---|
 | **Investida** | Abaixa a cabeça, arrasta a foice e dispara em linha reta: 14 de dano e um arremesso forte | Pule de lado. **Se ele bater numa parede, fica atordoado** por alguns segundos |
 | **Salto Esmagador** | Pula em cima de você e cai com uma onda de choque de 15 de dano num raio de 5 blocos, mais forte no centro | Corra para longe do ponto onde ele vai cair |
-| **Chamado dos Espíritos** | Soca o chão e chama 3 **Espíritos de Ametista**, que somem em 30 s | Fique de costas para uma parede e acabe com eles rápido |
+| **Chamado dos Espíritos** | Soca o chão e chama 4 **[Espíritos de Ametista](entidade-amethyst_spirit.html)** (5 na fase 3), que somem em 30 s | Fique de costas para uma parede e acabe com eles rápido |
 
 ### Fase 3 (até 20%): Fúria
 - **+25% de dano** e ataques mais frequentes.

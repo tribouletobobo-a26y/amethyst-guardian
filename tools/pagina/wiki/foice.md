@@ -21,6 +21,8 @@ A **Foice de Ametista** é a arma do [Colosso](colosso.html). É um item 3D inde
 <img class="shot" src="../img/foice.gif" alt="Animações da Foice de Ametista">
 </div>
 
+> Ficha do item: {{item:amethyst_scythe}}.
+
 ## Atributos
 
 | Atributo | Valor |

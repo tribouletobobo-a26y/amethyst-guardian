@@ -15,8 +15,15 @@
 #   {{itens:id1,id2,...}}       cartões de itens (ícone + nome, com link para a receita)
 #   {{todas_receitas}}          todas as receitas, agrupadas
 #   {{catalogo}}                catálogo de todos os itens e blocos
+#   {{item:id}}                 ícone + nome do item, com link para a ficha dele
+#   {{entidade:id}}             nome da criatura, com link para a ficha dela
+#   {{criaturas}}               cartões de todas as criaturas
+# Cada item ganha uma ficha automática (item-<id>.html) e cada criatura uma (entidade-<id>.html),
+# com o texto de tools/pagina/itens_info.py + receitas, saque e "usado em" lidos do mod.
 import os, re, json, glob, shutil, html
-import markdown
+import markdown, sys, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from itens_info import ITENS, ENTIDADES, ICONE
 
 ROOT = os.getcwd()
 SRC = os.path.join(ROOT, 'tools/pagina/wiki')
@@ -60,14 +67,32 @@ def icon_file(k):
         if os.path.exists(os.path.join(TEX, cand + '.png')): return cand
     return None
 
-def icon_html(full, size=32, cls='ic'):
+def item_url(full):
+    ns, k = full.split(':')
+    if ns == 'amethystguardian': return f'item-{k}.html' if k in ITENS else None
+    return 'https://pt.minecraft.wiki/w/Especial:Pesquisar?search=' + urllib.parse.quote(name_of(full))
+
+def icon_html(full, size=32, cls='ic', link=True):
     ns, k = full.split(':')
     nm = html.escape(name_of(full))
-    if ns == 'amethystguardian' and icon_file(k):
-        return f'<img class="{cls}" src="icones/{icon_file(k)}.png" alt="{nm}" title="{nm}" width="{size}" height="{size}">'
-    col = VANILLA.get(k, ('', '#777'))[1]
-    ab = ''.join(w[0] for w in name_of(full).split()[:2]).upper()
-    return f'<span class="{cls} van" style="--c:{col};width:{size}px;height:{size}px" title="{nm}">{ab}</span>'
+    if ns == 'amethystguardian' and icon_file(ICONE.get(k, k)):
+        tag = f'<img class="{cls}" src="icones/{icon_file(ICONE.get(k, k))}.png" alt="{nm}" title="{nm}" width="{size}" height="{size}" loading="lazy">'
+    else:
+        col = VANILLA.get(k, ('', '#777'))[1]
+        ab = ''.join(w[0] for w in name_of(full).split()[:2]).upper()
+        tag = f'<span class="{cls} van" style="--c:{col};width:{size}px;height:{size}px" title="{nm}">{ab}</span>'
+    url = item_url(full) if link else None
+    if not url: return tag
+    ext = ' target="_blank" rel="noopener"' if url.startswith('http') else ''
+    return f'<a class="ilink" href="{url}"{ext}>{tag}</a>'
+
+def item_link(full, size=20):
+    """ícone + nome, tudo num link só"""
+    url = item_url(full); nm = html.escape(name_of(full))
+    inner = f'{icon_html(full, size, "ic sm", link=False)} {nm}'
+    if not url: return inner
+    ext = ' target="_blank" rel="noopener"' if url.startswith('http') else ''
+    return f'<a class="ilink nm" href="{url}"{ext}>{inner}</a>'
 
 # ------------------------------------------------------------------ receitas
 RECIPES = {}
@@ -96,7 +121,7 @@ def recipe_html(rid):
     for r in rows:
         for c in r:
             if c != ' ' and c in key and key[c] not in used: used.append(key[c])
-    legend = ''.join(f'<li>{icon_html(u, 20, "ic sm")} {html.escape(name_of(u))}</li>' for u in used)
+    legend = ''.join(f'<li>{item_link(u)}</li>' for u in used)
     out = f'<span class="cell res">{icon_html(rfull, 40)}{f"<b>{cnt}</b>" if cnt > 1 else ""}</span>'
     return (f'<figure class="recipe" id="r-{rid}"><figcaption>{html.escape(name_of(rfull))}'
             f'{f" <small>(rende {cnt})</small>" if cnt > 1 else ""}</figcaption>'
@@ -126,20 +151,62 @@ def items_html(ids):
     out = ''
     for i in ids:
         full = 'amethystguardian:' + i
-        link = f'receitas.html#r-{i}' if i in RECIPES else None
-        inner = f'{icon_html(full, 48)}<span>{html.escape(name_of(full))}</span>'
+        link = item_url(full)
+        inner = f'{icon_html(full, 48, link=False)}<span>{html.escape(name_of(full))}</span>'
         out += f'<a class="item" href="{link}">{inner}</a>' if link else f'<span class="item">{inner}</span>'
     return f'<div class="items">{out}</div>'
 
+CAT_ORDEM = ['Armadura', 'Arma', 'Arma de longo alcance', 'Munição', 'Arma lendária', 'Arma da Regalia', 'Item mágico', 'Ferramenta',
+             'Defesa', 'Acessório', 'Comida', 'Poção', 'Comida e oferenda', 'Troféu do chefe', 'Invocação', 'Invocação (bloco)', 'Guia',
+             'Material', 'Material da Regalia', 'Bloco', 'Bloco decorativo']
+
+def item_order():
+    pos = {k: i for i, k in enumerate(ITENS)}
+    return sorted(ITENS, key=lambda k: (CAT_ORDEM.index(ITENS[k]['cat']) if ITENS[k]['cat'] in CAT_ORDEM else 99, pos[k]))
+
 def catalog():
-    keys = sorted({k.split('.')[-1] for k in LANG if k.startswith(('item.amethystguardian.', 'block.amethystguardian.')) and k.count('.') == 2})
-    rows = ''
-    for k in keys:
-        full = 'amethystguardian:' + k
-        if not icon_file(k) and k not in RECIPES: continue
-        how = f'<a href="receitas.html#r-{k}">receita</a>' if k in RECIPES else '—'
-        rows += f'<tr><td>{icon_html(full, 32)}</td><td>{html.escape(name_of(full))}</td><td><code>{full}</code></td><td>{how}</td></tr>'
-    return f'<div class="scroll"><table class="cat"><thead><tr><th></th><th>Nome</th><th>ID</th><th>Como obter</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    out = ''; cur = None
+    for k in item_order():
+        full = 'amethystguardian:' + k; c = ITENS[k]['cat']
+        if c != cur:
+            if cur is not None: out += '</tbody></table></div>'
+            out += f'<h3 id="cat-{slug(c)}">{html.escape(c)}</h3><div class="scroll"><table class="cat"><tbody>'; cur = c
+        how = 'receita' if any(r for r in RECIPES.values() if res_id(r) == full) else ('saque' if LOOT_SRC.get(full) else '—')
+        out += (f'<tr><td>{icon_html(full, 32)}</td><td><a href="item-{k}.html"><b>{html.escape(name_of(full))}</b></a>'
+                f'<br><small>{html.escape(ITENS[k]["desc"].split(".")[0].replace("**", ""))}.</small></td><td><code>{full}</code></td><td>{how}</td></tr>')
+    out += '</tbody></table></div>'
+    return out + '<h3 id="criaturas">Criaturas</h3>' + creatures_html()
+
+def creatures_html():
+    out = ''
+    for k, e in ENTIDADES.items():
+        out += (f'<a class="item" href="entidade-{k}.html"><img class="ic" src="icones/{icon_file(e["icone"])}.png" alt="" width="48" height="48">'
+                f'<span>{html.escape(e["nome"])}</span><small>{html.escape(e["cat"])}</small></a>')
+    return f'<div class="items">{out}</div>'
+
+def res_id(r):
+    res = r.get('result', {}); return res.get('id') or res.get('item') if isinstance(res, dict) else res
+
+# ------------------------------------------------------------------ saque (de onde cada item cai)
+LOOT_NOMES = {
+    'chests/geode_sanctuary': ('Baús do Santuário do Geodo', 'santuario.html#saque'),
+    'chests/geode_sanctuary_treasury': ('Baú da tesouraria do Santuário', 'santuario.html#saque'),
+    'entities/amethyst_colossus': ('Derrotar o Colosso de Ametista', 'entidade-amethyst_colossus.html'),
+    'advancement/grimoire': ('Pegar o primeiro fragmento de ametista (conquista Ametista Arcana)', 'conquistas.html'),
+}
+LOOT_SRC = {}
+for f in glob.glob(os.path.join(RES, 'data/amethystguardian/loot_table/*/*.json')):
+    nome = os.path.relpath(f, os.path.join(RES, 'data/amethystguardian/loot_table'))[:-5].replace(os.sep, '/')
+    if nome not in LOOT_NOMES: continue
+    def _walk(x):
+        if isinstance(x, dict):
+            if str(x.get('type', '')).endswith('item') and 'name' in x:
+                LOOT_SRC.setdefault(x['name'], [])
+                if nome not in LOOT_SRC[x['name']]: LOOT_SRC[x['name']].append(nome)
+            for v in x.values(): _walk(v)
+        elif isinstance(x, list):
+            for v in x: _walk(v)
+    _walk(json.load(open(f, encoding='utf-8')))
 
 # ------------------------------------------------------------------ páginas
 def slug(t):
@@ -165,53 +232,49 @@ def shortcodes(body):
     body = re.sub(r'\{\{receita:([a-z0-9_]+)\}\}', lambda m: recipe_html(m.group(1)), body)
     body = re.sub(r'\{\{icone:([a-z0-9_:]+)\}\}', lambda m: icon_html(m.group(1) if ':' in m.group(1) else 'amethystguardian:' + m.group(1), 20, 'ic sm'), body)
     body = re.sub(r'\{\{itens:([a-z0-9_, ]+)\}\}', lambda m: items_html([x.strip() for x in m.group(1).split(',')]), body)
-    body = body.replace('{{todas_receitas}}', all_recipes()).replace('{{catalogo}}', catalog())
+    body = re.sub(r'\{\{item:([a-z0-9_]+)\}\}', lambda m: item_link('amethystguardian:' + m.group(1)), body)
+    body = re.sub(r'\{\{entidade:([a-z0-9_]+)\}\}', lambda m: f'<a href="entidade-{m.group(1)}.html">{html.escape(ENTIDADES[m.group(1)]["nome"])}</a>', body)
+    body = body.replace('{{todas_receitas}}', all_recipes()).replace('{{catalogo}}', catalog()).replace('{{criaturas}}', creatures_html())
     for k, v in esc.items(): body = body.replace(k, v)
     return body
 
 CSS = open(os.path.join(os.path.dirname(__file__), 'wiki.css'), encoding='utf-8').read()
 JS = open(os.path.join(os.path.dirname(__file__), 'wiki.js'), encoding='utf-8').read()
 
-def build():
-    if os.path.exists(OUT): shutil.rmtree(OUT)
-    os.makedirs(os.path.join(OUT, 'icones'))
-    for f in glob.glob(os.path.join(TEX, '*.png')):
-        if not f.endswith('_glowmask.png'): shutil.copy(f, os.path.join(OUT, 'icones'))
-    for f in glob.glob(os.path.join(GUI, '*.png')): shutil.copy(f, os.path.join(OUT, 'icones'))
-    pages = [parse(p) for p in sorted(glob.glob(os.path.join(SRC, '*.md')))]
-    if PUBLICO:
-        pages = [(m, re.sub(re.escape(REPO_FONTE) + r'(?![\w-])', REPO_PUBLICO, re.sub(r'<!--fonte-->.*?<!--/fonte-->\n?', '', b, flags=re.S))) for m, b in pages if m['arquivo'] != 'desenvolvedores.html']
-    pages.sort(key=lambda p: (GROUPS.index(p[0]['grupo']) if p[0]['grupo'] in GROUPS else 99, p[0]['ordem']))
-    order = [p[0] for p in pages]
-    index = []
-    for i, (meta, body) in enumerate(pages):
-        md = markdown.Markdown(extensions=['tables', 'fenced_code', 'toc', 'attr_list', 'md_in_html', 'sane_lists'],
-                               extension_configs={'toc': {'slugify': lambda v, s: slug(v), 'toc_depth': '2-3'}})
-        content = md.convert(shortcodes(body))
-        toc = ''.join(f'<a href="#{t["id"]}">{html.escape(t["name"])}</a>' + ''.join(f'<a class="sub" href="#{c["id"]}">{html.escape(c["name"])}</a>' for c in t.get('children', []))
-                      for t in md.toc_tokens)
-        # menu lateral
-        nav = ''
-        for g in GROUPS:
-            items = [m for m in order if m['grupo'] == g]
-            if not items: continue
-            links = ''
-            for m in items:
-                ic = f'<img src="icones/{icon_file(m["icone"]) or m["icone"]}.png" alt="" width="20" height="20">' if m.get('icone') else ''
-                cur = ' aria-current="page"' if m['arquivo'] == meta['arquivo'] else ''
-                links += f'<a href="{m["arquivo"]}"{cur}>{ic}<span>{html.escape(m["titulo"])}</span></a>'
-            nav += f'<div class="grp"><b>{g}</b>{links}</div>'
-        prev = order[i - 1] if i > 0 else None; nxt = order[i + 1] if i + 1 < len(order) else None
-        pn = (f'<a class="pn prev" href="{prev["arquivo"]}"><small>Anterior</small>{html.escape(prev["titulo"])}</a>' if prev else '<span></span>') + \
-             (f'<a class="pn next" href="{nxt["arquivo"]}"><small>Próxima</small>{html.escape(nxt["titulo"])}</a>' if nxt else '<span></span>')
-        title = meta['titulo']
-        page = f'''<!DOCTYPE html>
+MD_EXT = ['tables', 'fenced_code', 'toc', 'attr_list', 'md_in_html', 'sane_lists']
+
+def md_convert(text):
+    md = markdown.Markdown(extensions=MD_EXT, extension_configs={'toc': {'slugify': lambda v, s: slug(v), 'toc_depth': '2-3'}})
+    content = md.convert(shortcodes(text))
+    toc = ''.join(f'<a href="#{t["id"]}">{html.escape(t["name"])}</a>' + ''.join(f'<a class="sub" href="#{c["id"]}">{html.escape(c["name"])}</a>' for c in t.get('children', []))
+                  for t in md.toc_tokens)
+    return content, toc
+
+def sidebar(order, current):
+    nav = ''
+    for g in GROUPS:
+        items = [m for m in order if m['grupo'] == g]
+        if not items: continue
+        links = ''
+        for m in items:
+            ic = f'<img src="icones/{icon_file(m["icone"]) or m["icone"]}.png" alt="" width="20" height="20">' if m.get('icone') else ''
+            cur = ' aria-current="page"' if m['arquivo'] == current else ''
+            links += f'<a href="{m["arquivo"]}"{cur}>{ic}<span>{html.escape(m["titulo"])}</span></a>'
+        nav += f'<div class="grp"><b>{g}</b>{links}</div>'
+    return nav
+
+def pager(prev, nxt):
+    return (f'<a class="pn prev" href="{prev[0]}"><small>Anterior</small>{html.escape(prev[1])}</a>' if prev else '<span></span>') + \
+           (f'<a class="pn next" href="{nxt[0]}"><small>Próxima</small>{html.escape(nxt[1])}</a>' if nxt else '<span></span>')
+
+def render(title, resumo, crumb, content, toc, nav, pn, edit=''):
+    return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} · Wiki oBobo_kk</title>
-<meta name="description" content="{html.escape(meta.get('resumo', ''))}">
+<meta name="description" content="{html.escape(resumo)}">
 <link rel="icon" href="icones/crystal_essence_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -228,11 +291,11 @@ def build():
 <aside class="side" id="side">{nav}</aside>
 <main>
 <article>
-<p class="crumb">{html.escape(meta['grupo'])}</p>
+<p class="crumb">{crumb}</p>
 <h1>{html.escape(title)}</h1>
 {content}
 <nav class="pager">{pn}</nav>
-{'' if PUBLICO else f'<p class="edit"><a href="{REPO}/edit/main/tools/pagina/wiki/{meta["arquivo"][:-5]}.md">Editar esta página no GitHub</a> · gerada por <code>tools/pagina/wiki.py</code></p>'}
+{edit}
 </article>
 {f'<aside class="toc"><b>Nesta página</b>{toc}</aside>' if toc else ''}
 </main>
@@ -240,15 +303,111 @@ def build():
 <script>{JS}</script>
 </body>
 </html>'''
-        open(os.path.join(OUT, meta['arquivo']), 'w', encoding='utf-8').write(page)
-        # índice de busca: um registro por seção (h2/h3) e um pela página
-        plain = re.sub(r'<[^>]+>', ' ', content)
-        index.append({'t': title, 'u': meta['arquivo'], 'g': meta['grupo'], 'x': (meta.get('resumo', '') + ' ' + re.sub(r'\s+', ' ', plain))[:4000]})
-        for sec in re.finditer(r'<h([23]) id="([^"]+)">(.*?)</h\1>(.*?)(?=<h[23] |$)', content, re.S):
-            index.append({'t': re.sub(r'<[^>]+>', '', sec.group(3)), 'p': title, 'u': f'{meta["arquivo"]}#{sec.group(2)}', 'g': meta['grupo'],
-                          'x': re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', sec.group(4)))[:1500]})
+
+def search_entries(title, url, group, resumo, content):
+    plain = re.sub(r'<[^>]+>', ' ', content)
+    out = [{'t': title, 'u': url, 'g': group, 'x': (resumo + ' ' + re.sub(r'\s+', ' ', plain))[:4000]}]
+    for sec in re.finditer(r'<h([23]) id="([^"]+)">(.*?)</h\1>(.*?)(?=<h[23] |$)', content, re.S):
+        out.append({'t': re.sub(r'<[^>]+>', '', sec.group(3)), 'p': title, 'u': f'{url}#{sec.group(2)}', 'g': group,
+                    'x': re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', sec.group(4)))[:1500]})
+    return out
+
+def infobox(img_html, nome, cat, attrs, ident=None):
+    rows = ''.join(f'<tr><th>{html.escape(str(a))}</th><td>{html.escape(str(v))}</td></tr>' for a, v in attrs)
+    idt = f'<p class="ibid"><code>{ident}</code></p>' if ident else ''
+    return (f'<aside class="infobox"><div class="ibimg">{img_html}</div><b class="ibname">{html.escape(nome)}</b>'
+            f'<span class="ibcat">{html.escape(cat)}</span>{idt}<table>{rows}</table></aside>')
+
+def see_also(ver):
+    if not ver: return ''
+    return '\n\n## Veja também\n' + ''.join(f'- [{t}]({u})\n' for u, t in ver)
+
+def item_page_md(k):
+    full = 'amethystguardian:' + k; it = ITENS[k]
+    md = it['desc'] + '\n'
+    if it.get('uso'): md += '\n## Efeitos e uso\n' + it['uso'] + '\n'
+    md += '\n## Como obter\n'
+    if it.get('obter'): md += it['obter'] + '\n\n'
+    makes = [rid for rid, r in RECIPES.items() if res_id(r) == full]
+    if makes:
+        md += 'Fabricado na **bancada de trabalho**:\n\n<div class="recipes" markdown="0">' + ''.join(recipe_html(r) for r in makes) + '</div>\n\n'
+    loot = LOOT_SRC.get(full, [])
+    if loot:
+        md += 'Pode ser encontrado em:\n\n' + ''.join(f'- [{LOOT_NOMES[l][0]}]({LOOT_NOMES[l][1]})\n' for l in loot) + '\n'
+    if not makes and not loot and not it.get('obter'):
+        md += 'Disponível no modo criativo, na aba do mod.\n'
+    uses = []
+    for rid, r in RECIPES.items():
+        ings = {ing_id(v) for v in r.get('key', {}).values()}
+        if full in ings and res_id(r) not in uses: uses.append(res_id(r))
+    if uses:
+        md += '\n## Usado para fabricar\n' + items_html([u.split(':')[1] for u in uses]) + '\n'
+    md += f'\n## Comando\n```\n/give @s {full}\n```\n'
+    md += see_also(it.get('ver'))
+    return md
+
+def entity_page_md(k):
+    e = ENTIDADES[k]
+    md = e['desc'] + '\n\n'
+    if e.get('img'): md += f'<img class="shot" src="{e["img"]}" alt="{html.escape(e["nome"])}">\n\n'
+    md += e['corpo'] + '\n'
+    if k != 'amethyst_bolt': md += f'\n## Comando\n```\n/summon amethystguardian:{k} ~ ~ ~\n```\n' if k != 'amethyst_spirit' else ''
+    md += see_also(e.get('ver'))
+    return md
+
+def build():
+    if os.path.exists(OUT): shutil.rmtree(OUT)
+    os.makedirs(os.path.join(OUT, 'icones'))
+    for f in glob.glob(os.path.join(TEX, '*.png')):
+        if not f.endswith('_glowmask.png'): shutil.copy(f, os.path.join(OUT, 'icones'))
+    for f in glob.glob(os.path.join(GUI, '*.png')): shutil.copy(f, os.path.join(OUT, 'icones'))
+    pages = [parse(p) for p in sorted(glob.glob(os.path.join(SRC, '*.md')))]
+    if PUBLICO:
+        pages = [(m, re.sub(re.escape(REPO_FONTE) + r'(?![\w-])', REPO_PUBLICO, re.sub(r'<!--fonte-->.*?<!--/fonte-->\n?', '', b, flags=re.S))) for m, b in pages if m['arquivo'] != 'desenvolvedores.html']
+    pages.sort(key=lambda p: (GROUPS.index(p[0]['grupo']) if p[0]['grupo'] in GROUPS else 99, p[0]['ordem']))
+    order = [p[0] for p in pages]
+    index = []
+    def write(name, page): open(os.path.join(OUT, name), 'w', encoding='utf-8').write(page)
+
+    for i, (meta, body) in enumerate(pages):
+        content, toc = md_convert(body)
+        prev = order[i - 1] if i > 0 else None; nxt = order[i + 1] if i + 1 < len(order) else None
+        pn = pager((prev['arquivo'], prev['titulo']) if prev else None, (nxt['arquivo'], nxt['titulo']) if nxt else None)
+        edit = '' if PUBLICO else f'<p class="edit"><a href="{REPO}/edit/main/tools/pagina/wiki/{meta["arquivo"][:-5]}.md">Editar esta página no GitHub</a> · gerada por <code>tools/pagina/wiki.py</code></p>'
+        write(meta['arquivo'], render(meta['titulo'], meta.get('resumo', ''), html.escape(meta['grupo']), content, toc, sidebar(order, meta['arquivo']), pn, edit))
+        index += search_entries(meta['titulo'], meta['arquivo'], meta['grupo'], meta.get('resumo', ''), content)
+
+    # fichas dos itens
+    nav_itens = sidebar(order, 'catalogo.html')
+    ids = item_order()
+    for i, k in enumerate(ids):
+        full = 'amethystguardian:' + k; it = ITENS[k]; nm = name_of(full)
+        content, toc = md_convert(item_page_md(k))
+        box = infobox(icon_html(full, 96, 'ic big', link=False), nm, it['cat'], it.get('attrs', []), full)
+        prev = ids[i - 1] if i > 0 else None; nxt = ids[i + 1] if i + 1 < len(ids) else None
+        pn = pager((f'item-{prev}.html', name_of('amethystguardian:' + prev)) if prev else None,
+                   (f'item-{nxt}.html', name_of('amethystguardian:' + nxt)) if nxt else None)
+        crumb = f'<a href="catalogo.html">Itens</a> › <a href="catalogo.html#cat-{slug(it["cat"])}">{html.escape(it["cat"])}</a>'
+        resumo = re.sub(r'[*\[\]]|\([^)]*\.html[^)]*\)', '', it['desc'])
+        write(f'item-{k}.html', render(nm, resumo, crumb, box + content, toc, nav_itens, pn))
+        index += search_entries(nm, f'item-{k}.html', 'Item · ' + it['cat'], resumo + ' ' + full, content)
+
+    # fichas das criaturas
+    nav_cri = sidebar(order, 'criaturas.html')
+    ek = list(ENTIDADES)
+    for i, k in enumerate(ek):
+        e = ENTIDADES[k]
+        content, toc = md_convert(entity_page_md(k))
+        img = f'<img class="ic big" src="icones/{icon_file(e["icone"])}.png" alt="" width="96" height="96">'
+        box = infobox(img, e['nome'], e['cat'], e.get('attrs', []), f'amethystguardian:{k}' if k != 'amethyst_spirit' else 'minecraft:vex')
+        prev = ek[i - 1] if i > 0 else None; nxt = ek[i + 1] if i + 1 < len(ek) else None
+        pn = pager((f'entidade-{prev}.html', ENTIDADES[prev]['nome']) if prev else None, (f'entidade-{nxt}.html', ENTIDADES[nxt]['nome']) if nxt else None)
+        resumo = re.sub(r'[*\[\]]|\([^)]*\.html[^)]*\)', '', e['desc'])
+        write(f'entidade-{k}.html', render(e['nome'], resumo, '<a href="criaturas.html">Criaturas</a>', box + content, toc, nav_cri, pn))
+        index += search_entries(e['nome'], f'entidade-{k}.html', 'Criatura · ' + e['cat'], resumo, content)
+
     json.dump(index, open(os.path.join(OUT, 'busca.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    print(len(pages), 'páginas,', len(RECIPES), 'receitas,', len(index), 'entradas de busca')
+    print(len(pages), 'páginas,', len(ids), 'fichas de itens,', len(ek), 'fichas de criaturas,', len(RECIPES), 'receitas,', len(index), 'entradas de busca')
 
 if __name__ == '__main__':
     build()

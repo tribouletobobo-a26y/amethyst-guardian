@@ -19,11 +19,13 @@ O **Guardião de Ametista** é um dragão de cristal que voa ao seu lado, luta p
 <img class="shot" src="../img/guardiao.gif" alt="Guardião voando e usando habilidades">
 </div>
 
+> Ficha rápida com todos os números: {{entidade:amethyst_guardian}}.
+
 ## Como ele luta
 
 - **Escolha do alvo:** ele prioriza quem ataca você ou ele, depois creepers, atiradores (esqueletos, blazes, ghasts, bruxas, saqueadores), chefes e inimigos feridos. Também confere a linha de visão.
 - **Movimento:** orbita o alvo na distância ideal para cada tipo de criatura, mantém a altura e **recua para perto de você** quando está com pouca vida.
-- **Ataques:** mordida com preparação e um **projétil de ametista** automático (7 de dano). As habilidades miram à frente do alvo:
+- **Ataques:** mordida com preparação e um **[projétil de ametista](entidade-amethyst_bolt.html)** automático (6 de dano no nível 1, até 15,8 no 50). As habilidades miram à frente do alvo:
     - a Rajada é teleguiada;
     - a Investida corrige a rota;
     - a Tempestade persegue o alvo.
