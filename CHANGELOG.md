@@ -27,7 +27,7 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 - **10 animações:** montagem, parado, golpe, giro, investida, salto, espinhos, ressonância, espíritos e morte.
 - **7 sons novos** e efeitos de rastro, brilho e energia.
 - **O Colosso segura a foice pelo código** (camada `ScytheInHandLayer`) e dispara as animações dela a cada golpe.
-- **A foice cai do Colosso (50%):** 7 de dano, e o clique direito usa a **Ceifa de Cristal**.
+- **A foice cai do Colosso (50%):** 12 de dano (velocidade 1,0), e o clique direito usa a **Ceifa de Cristal**.
 ### Removido
 - A foice embutida no modelo do Colosso.
 

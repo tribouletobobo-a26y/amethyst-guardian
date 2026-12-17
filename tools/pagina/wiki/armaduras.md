@@ -1,0 +1,32 @@
+---
+titulo: Armaduras
+grupo: Itens
+ordem: 1
+icone: amethyst_chestplate
+resumo: Os 4 conjuntos de armadura (Ametista, Prismática, Abissal e Regalia), atributos, bônus de conjunto e receitas.
+---
+O mod tem **4 conjuntos de armadura**, todos com **peças 3D**: chifres, ombreiras, cristais, capas que balançam e asas. Os capacetes deixam o rosto à mostra. Usar o **conjunto completo** dá um bônus contínuo e partículas.
+
+| Conjunto | Defesa (elmo/peito/calça/bota) | Resistência | Durabilidade | Bônus com o conjunto completo |
+|---|---|:-:|---|---|
+| **Ametista** (equilibrada) | 3 / 8 / 6 / 3 | 1 | 363 / 528 / 495 / 429 | Resistência I |
+| **Prismática** (leve e veloz) | 3 / 7 / 5 / 3 | 0,5 | 308 / 448 / 420 / 364 | Velocidade I |
+| **Abissal** (pesada) | 3 / 8 / 6 / 3 | 3 · repulsão 0,1 | 484 / 704 / 660 / 572 | Força I |
+| **Regalia** (nível netherite) | 3 / 8 / 6 / 3 | 3 · repulsão 0,1 | 440 / 640 / 600 / 520 | Regeneração I + Resistência I |
+
+<sub>Encantabilidade: Ametista 18 · Prismática 24 · Abissal 12 · Regalia 22. Ametista, Prismática e Abissal são reparadas com Barra de Ametista Refinada. A Regalia é reparada com Aglomerado de Ametista Lapidado ou Filigrana Dourada.</sub>
+
+## Ametista
+{{itens:amethyst_helmet,amethyst_chestplate,amethyst_leggings,amethyst_boots}}
+<div class="recipes" markdown="0">{{receita:amethyst_helmet}}{{receita:amethyst_chestplate}}{{receita:amethyst_leggings}}{{receita:amethyst_boots}}</div>
+
+## Prismática
+{{itens:prismatic_helmet,prismatic_chestplate,prismatic_leggings,prismatic_boots}}
+<div class="recipes" markdown="0">{{receita:prismatic_helmet}}{{receita:prismatic_chestplate}}{{receita:prismatic_leggings}}{{receita:prismatic_boots}}</div>
+
+## Abissal
+{{itens:abyssal_helmet,abyssal_chestplate,abyssal_leggings,abyssal_boots}}
+<div class="recipes" markdown="0">{{receita:abyssal_helmet}}{{receita:abyssal_chestplate}}{{receita:abyssal_leggings}}{{receita:abyssal_boots}}</div>
+
+## Regalia
+É o conjunto mais caro: veja a página [Regalia de Ametista](regalia.html), com os materiais próprios e o custo total.

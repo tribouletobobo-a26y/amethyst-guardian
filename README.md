@@ -13,6 +13,7 @@
 <br><br>
 
 <a href="https://tribouletobobo-a26y.github.io/amethyst-guardian/"><img alt="Site do mod" src="https://img.shields.io/badge/%F0%9F%8C%90_Site_do_mod-150f20?style=for-the-badge"></a>
+<a href="https://tribouletobobo-a26y.github.io/amethyst-guardian/wiki/"><img alt="Wiki" src="https://img.shields.io/badge/%F0%9F%93%96_Wiki-7b4fd6?style=for-the-badge"></a>
 <a href="https://github.com/tribouletobobo-a26y/amethyst-guardian/releases"><img alt="Downloads" src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Baixar_o_.jar-150f20?style=for-the-badge"></a>
 <a href="https://github.com/tribouletobobo-a26y/amethyst-guardian/issues/new/choose"><img alt="Reportar erro" src="https://img.shields.io/badge/%F0%9F%90%9B_Reportar_erro-150f20?style=for-the-badge"></a>
 
@@ -175,7 +176,7 @@ Item 3D independente, com **uns 3,5 blocos**. Os anéis giram, a gema flutua, tr
 - **10 animações próprias:** montagem, golpe, giro, investida, salto, espinhos, ressonância, espíritos e morte.
 - **7 sons:** corte, giro, zumbido, impacto, ressonância, montagem e quebra.
 - **O Colosso a segura pelo código** e dispara a animação certa a cada golpe.
-- **Na sua mão:** 7 de dano. O **clique direito** usa a **Ceifa de Cristal**: um giro que fere tudo num raio de 4 blocos (recarga de 6 s).
+- **Na sua mão:** 12 de dano (velocidade 1,0). O **clique direito** usa a **Ceifa de Cristal**: um giro que fere tudo num raio de 4 blocos (recarga de 6 s).
 
 </td>
 <td width="40%" align="center"><img src="docs/img/foice.gif" alt="Animações da Foice de Ametista" width="240"></td>
@@ -315,6 +316,7 @@ Os slots ficam ao lado do inventário, numa **posição configurável** para nã
 <details>
 <summary><b>📖 Documentação detalhada e ferramentas</b></summary>
 
+- **[📖 Wiki completa](https://tribouletobobo-a26y.github.io/amethyst-guardian/wiki/)**: todas as receitas, itens, golpes do Colosso, comandos e FAQ (fonte em [`tools/pagina/wiki`](tools/pagina/wiki/)).
 - **Guias** em [`docs/guias`](docs/guias/):
   - [Colosso, Foice, Santuário, Grimório e conquistas](docs/guias/colosso-foice-santuario.md)
   - [Conjunto Warden: itens e receitas](docs/guias/conjunto-warden.md)

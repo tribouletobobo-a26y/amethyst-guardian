@@ -110,7 +110,7 @@ São 15 ossos e 52 cubos (`geckolib/models/item/amethyst_scythe.geo.json`, proje
 - **Sons próprios:** corte, giro, zumbido, impacto, ressonância, montagem e quebra (`sounds/scythe_*.ogg`).
 - **Efeitos:** a lâmina cintila sem parar; deixa rastro no Redemoinho e na Investida; a gema acumula energia na Trilha
   de Espinhos; e uma coluna de luz sobe no Chamado dos Espíritos.
-- **Para o jogador:** cai do Colosso (**50% de chance**) e é uma arma de 7 de dano (reparo com Barra de Ametista Refinada),
+- **Para o jogador:** cai do Colosso (**50% de chance**) e é uma arma de 12 de dano (velocidade 1,0) (reparo com Barra de Ametista Refinada),
   com o mesmo modelo e as mesmas animações. Atacar faz a lâmina chicotear. O **clique direito** usa a **Ceifa de Cristal**:
   um giro que causa 10 de dano em tudo num raio de 4 blocos e empurra, com recarga de 6 s. Segurá-la faz a lâmina cintilar e zumbir.
 
