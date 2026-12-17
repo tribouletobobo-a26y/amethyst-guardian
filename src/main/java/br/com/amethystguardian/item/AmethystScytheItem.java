@@ -16,7 +16,6 @@ import com.geckolib.util.GeckoLibUtil;
 import com.google.common.base.Suppliers;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -114,7 +113,7 @@ public class AmethystScytheItem extends Item implements GeoItem {
             for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(4.0D, 1.5D, 4.0D),
                     e -> e != player && e.isAlive() && !(e instanceof TamableAnimal t && t.isOwnedBy(player)) && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
                 e.hurtServer(server, server.damageSources().playerAttack(player), 10.0F);
-                e.knockback(1.2D, x - e.getX(), z - e.getZ());
+                br.com.amethystguardian.util.Empurrao.afastar(e, 1.2D, x, z);
                 GuardianVfx.burst(server, GuardianVfx.shard(), e.getX(), e.getY() + 1.0D, e.getZ(), 8, 0.2D);
             }
             server.playSound(null, x, y, z, AmethystSounds.SCYTHE_IMPACT, SoundSource.PLAYERS, 0.8F, 1.3F);
@@ -138,8 +137,6 @@ public class AmethystScytheItem extends Item implements GeoItem {
     }
 
     public static void init() {
-        ItemGroupEvents.modifyEntriesEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("warden_amethyst")))
-                .register(entries -> entries.accept(AMETHYST_SCYTHE));
         // golpe comum: a lâmina chicoteia, com som e rastro de cristal
         AttackEntityCallback.EVENT.register((player, level, hand, target, hit) -> {
             ItemStack stack = player.getItemInHand(hand);

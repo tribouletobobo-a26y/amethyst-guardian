@@ -52,7 +52,7 @@ public final class ScytheInHandLayer extends BlockAndItemGeoLayer<AmethystColoss
                                          LivingEntityRenderState renderState, SubmitNodeCollector renderTasks, int packedLight) {
         poseStack.pushPose();
         poseStack.translate(OFFSET_X, OFFSET_Y, OFFSET_Z);
-        poseStack.mulPose(Axis.YP.rotationDegrees(YAW));
+        poseStack.mulPose(new org.joml.Matrix4f().rotation(Axis.YP.rotationDegrees(YAW)));
         poseStack.scale(SCALE, SCALE, SCALE);
         super.submitItemStackRender(poseStack, bone, stackState, displayContext, renderState, renderTasks, packedLight);
         poseStack.popPose();

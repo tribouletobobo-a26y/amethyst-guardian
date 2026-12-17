@@ -32,6 +32,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import br.com.amethystguardian.util.Empurrao;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.LivingEntity;
@@ -100,11 +102,13 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
     private static final BlockParticleOption AMETHYST_BLOCK = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState());
     private static final int EMERGE_TICKS = 60, DEATH_TICKS = 64;
 
-    private final ServerBossEvent bossEvent = new ServerBossEvent(
+    private final ServerBossEvent bossEvent = new ServerBossEvent(java.util.UUID.randomUUID(),
             Component.translatable("entity.amethystguardian.amethyst_colossus"),
             BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
 
     private Move move = Move.NONE;
+    /** último tique em que cada entidade levou espinho (evita acertos repetidos) */
+    private final java.util.Map<Integer, Integer> espinhoAcerto = new java.util.HashMap<>();
     private int hitAnimCooldown;
     private boolean hadTarget;
     private int moveTick, cooldown = 40, chargeCd = 120, leapCd = 160, spikesCd = 80, summonCd = 300, emergeTick, deathTicks;
@@ -438,7 +442,7 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                     for (LivingEntity e : victims(level, c, 2.8D)) {
                         e.hurtServer(level, this.damageSources().mobAttack(this), dmg(13.0F));
                         e.setDeltaMovement(e.getDeltaMovement().add(fwd.scale(0.4D)).add(0, 1.15D, 0));
-                        e.hurtMarked = true;
+                        Empurrao.sincronizar(e);
                     }
                 }
                 if (moveTick >= 26) finish(26);
@@ -458,8 +462,8 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                     GuardianVfx.ring(level, GuardianVfx.flare(), x, y + 1.2D, z, 4.0D, 28);
                     for (LivingEntity e : victims(level, position().add(0, 1, 0), 4.4D)) {
                         e.hurtServer(level, this.damageSources().mobAttack(this), dmg(9.0F));
-                        e.knockback(1.6D, x - e.getX(), z - e.getZ());
-                        e.hurtMarked = true;
+                        Empurrao.afastar(e, 1.6D, x, z);
+                        Empurrao.sincronizar(e);
                     }
                 }
                 if (moveTick == 29) level.sendParticles(ParticleTypes.CRIT, x, y + 3.0D, z, 10, 0.5D, 0.2D, 0.5D, 0.0D);  // tonto: janela de contra-ataque
@@ -493,7 +497,7 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                         if (!dashHits.add(e.getId())) continue;
                         e.hurtServer(level, this.damageSources().mobAttack(this), dmg(14.0F));
                         e.setDeltaMovement(dashDir.scale(1.6D).add(0, 0.6D, 0));
-                        e.hurtMarked = true;
+                        Empurrao.sincronizar(e);
                         level.playSound(null, e.getX(), e.getY(), e.getZ(), AmethystSounds.COLOSSUS_SLAM, SoundSource.HOSTILE, 1.6F, 1.1F);
                     }
                     if (moveTick > 14 && this.horizontalCollision) {      // bateu na parede: fica atordoado
@@ -516,7 +520,6 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                     double reach = 8.5D;                                    // no ar o atrito horizontal é 0,91 por tick: ~17 ticks de voo
                     this.setDeltaMovement(d.x / reach, 0.78D, d.z / reach);
                     this.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
-                    this.hasImpulse = true;
                     level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(blockPosition().below())), x, y + 0.1D, z, 30, 1.2D, 0.1D, 1.2D, 0.2D);
                     level.playSound(null, x, y, z, SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 2.0F, 0.6F);
                 }
@@ -561,7 +564,7 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                     Vec3 b = AmethystScytheItem.bladePos(this, 3.2D, 0.8D, 1.4D);  // os estilhaços da foice sobem como espíritos
                     GuardianVfx.column(level, GuardianVfx.flare(), b.x, b.y, b.z, 3.0D, 18, 0.25D);
                     for (int i = 0; i < 2 + getPhase(); i++) {
-                        Vex vex = EntityType.VEX.create(level, EntitySpawnReason.MOB_SUMMONED);
+                        Vex vex = EntityTypes.VEX.create(level, EntitySpawnReason.MOB_SUMMONED);
                         if (vex == null) continue;
                         double a = i * Math.PI * 2.0D / 3.0D;
                         vex.setPos(x + Math.cos(a) * 2.0D, y + 1.5D, z + Math.sin(a) * 2.0D);
@@ -594,8 +597,8 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                 if (moveTick == 26) {
                     for (Player p : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(24.0D), Player::isAlive)) {
                         if (p.distanceTo(this) < 7.0F) {
-                            p.knockback(2.0D, x - p.getX(), z - p.getZ());
-                            p.hurtMarked = true;
+                            Empurrao.afastar(p, 2.0D, x, z);
+                            Empurrao.sincronizar(p);
                         }
                     }
                 }
@@ -650,9 +653,9 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
             double d = Math.max(0.5D, e.distanceToSqr(x, y, z));
             float scale = (float) Math.max(0.4D, 1.0D - Math.sqrt(d) / (r + 1.0D));
             e.hurtServer(level, this.damageSources().mobAttack(this), damage * scale);
-            e.knockback(1.8D * scale, x - e.getX(), z - e.getZ());
+            Empurrao.afastar(e, 1.8D * scale, x, z);
             e.push(0.0D, 0.5D * scale, 0.0D);
-            e.hurtMarked = true;
+            Empurrao.sincronizar(e);
         }
     }
 
@@ -672,11 +675,13 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
             level.sendParticles(AMETHYST_BLOCK, t.pos.x, t.pos.y + 0.3D, t.pos.z, 8, 0.3D, 0.3D, 0.3D, 0.1D);
             if (t.left % 3 == 0) level.playSound(null, t.pos.x, t.pos.y, t.pos.z, SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.HOSTILE, 1.2F, 0.6F + this.random.nextFloat() * 0.3F);
             for (LivingEntity e : victims(level, t.pos, 1.1D)) {
-                if (e.invulnerableTime > 10) continue;
+                Integer ultimo = espinhoAcerto.get(e.getId());
+                if (ultimo != null && this.tickCount - ultimo < 10) continue;
+                espinhoAcerto.put(e.getId(), this.tickCount);
                 e.hurtServer(level, this.damageSources().mobAttack(this), dmg(10.0F));
                 e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 2));
                 e.push(0.0D, 0.7D, 0.0D);
-                e.hurtMarked = true;
+                Empurrao.sincronizar(e);
             }
             t.pos = t.pos.add(t.dir);
             if (--t.left <= 0) it.remove();

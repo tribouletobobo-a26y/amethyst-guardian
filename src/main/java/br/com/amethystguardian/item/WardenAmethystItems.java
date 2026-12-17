@@ -36,15 +36,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArrowItem;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CrossbowItem;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.item.component.Consumable;
@@ -88,9 +85,9 @@ public final class WardenAmethystItems {
     // ================================================================== armas e ferramentas
     public static final Item AMETHYST_SWORD = simple("amethyst_sword", new Item.Properties().sword(MATERIAL, 3.0F, -2.4F));
     public static final Item AMETHYST_PICKAXE = simple("amethyst_pickaxe", new Item.Properties().pickaxe(MATERIAL, 1.0F, -2.8F));
-    public static final Item AMETHYST_AXE = register("amethyst_axe", p -> new AxeItem(MATERIAL, 6.0F, -3.0F, p), new Item.Properties());
-    public static final Item AMETHYST_SHOVEL = register("amethyst_shovel", p -> new ShovelItem(MATERIAL, 1.5F, -3.0F, p), new Item.Properties());
-    public static final Item AMETHYST_HOE = register("amethyst_hoe", p -> new HoeItem(MATERIAL, -3.0F, 0.0F, p), new Item.Properties());
+    public static final Item AMETHYST_AXE = register("amethyst_axe", Item::new, new Item.Properties().axe(MATERIAL, 6.0F, -3.0F));
+    public static final Item AMETHYST_SHOVEL = register("amethyst_shovel", Item::new, new Item.Properties().shovel(MATERIAL, 1.5F, -3.0F));
+    public static final Item AMETHYST_HOE = register("amethyst_hoe", Item::new, new Item.Properties().hoe(MATERIAL, -3.0F, 0.0F));
 
     // ================================================================== longo alcance
     // O Arco de Ametista já existe (AmethystItems.AMETHYST_BOW) e recebeu a nova textura.
@@ -105,7 +102,7 @@ public final class WardenAmethystItems {
         @Override
         public AbstractArrow createArrow(Level level, ItemStack ammo, LivingEntity shooter, ItemStack weapon) {
             AbstractArrow arrow = super.createArrow(level, ammo, shooter, weapon);
-            arrow.setBaseDamage(arrow.getBaseDamage() + 1.5D);
+            arrow.setBaseDamage(2.0D + 1.5D);   // dano base vanilla da flecha = 2
             track(arrow);
             return arrow;
         }
@@ -218,6 +215,7 @@ public final class WardenAmethystItems {
                             output.accept(i);
                             if (i == AMETHYST_HOE) output.accept(AmethystItems.AMETHYST_BOW);
                         }
+                        output.accept(AmethystScytheItem.AMETHYST_SCYTHE);
                         for (Item i : WardenAmethystBlocks.ITEMS) output.accept(i);
                     })
                     .build());
@@ -241,7 +239,7 @@ public final class WardenAmethystItems {
         ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> {
             if (entity instanceof AbstractArrow arrow && arrow.getOwner() instanceof LivingEntity owner
                     && (owner.getMainHandItem().is(AMETHYST_CROSSBOW) || owner.getOffhandItem().is(AMETHYST_CROSSBOW))) {
-                if (!isTracked(arrow)) arrow.setBaseDamage(arrow.getBaseDamage() + 1.0D);
+                if (!isTracked(arrow)) arrow.setBaseDamage(2.0D + 1.0D);
                 track(arrow);
             }
         });

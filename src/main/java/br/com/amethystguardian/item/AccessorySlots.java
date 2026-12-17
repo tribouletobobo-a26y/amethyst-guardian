@@ -150,7 +150,8 @@ public final class AccessorySlots {
             set(sp, slot, stack.split(1));
             if (!old.isEmpty()) {
                 if (stack.isEmpty()) player.setItemInHand(hand, old);
-                else if (!player.getInventory().add(old)) player.drop(old, false);
+                else if (!player.getInventory().add(old))
+                    player.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(player.level(), player.getX(), player.getY() + 0.5D, player.getZ(), old));
             }
             feedback(sp, true);
             sync(sp);

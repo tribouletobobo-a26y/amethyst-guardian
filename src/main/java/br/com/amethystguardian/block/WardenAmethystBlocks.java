@@ -3,7 +3,6 @@ package br.com.amethystguardian.block;
 import br.com.amethystguardian.AmethystGuardianFabric;
 import br.com.amethystguardian.entity.GuardianVfx;
 import br.com.amethystguardian.sound.AmethystSounds;
-import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
@@ -81,7 +80,6 @@ public final class WardenAmethystBlocks {
 
     /** Bloco que vira para o jogador ao ser colocado (estandarte, trono). */
     public static class FacingDecorBlock extends HorizontalDirectionalBlock {
-        public static final MapCodec<FacingDecorBlock> CODEC = simpleCodec(p -> new FacingDecorBlock(p, Fx.THRONE, Block.box(0, 0, 0, 16, 16, 16)));
         private final Fx fx;
         private final VoxelShape shape;
 
@@ -91,9 +89,6 @@ public final class WardenAmethystBlocks {
             this.shape = shape;
             registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
         }
-
-        @Override
-        protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -205,7 +200,7 @@ public final class WardenAmethystBlocks {
     private static InteractionResult sit(Player player, Level level, BlockPos pos) {
         if (player.isShiftKeyDown() || player.isPassenger()) return InteractionResult.PASS;
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
-        Display.ItemDisplay seat = new Display.ItemDisplay(EntityType.ITEM_DISPLAY, server);
+        Display.ItemDisplay seat = new Display.ItemDisplay(net.minecraft.world.entity.EntityTypes.ITEM_DISPLAY, server);
         seat.setPos(pos.getX() + 0.5D, pos.getY() + 0.45D, pos.getZ() + 0.5D);
         server.addFreshEntity(seat);
         if (!player.startRiding(seat)) {
