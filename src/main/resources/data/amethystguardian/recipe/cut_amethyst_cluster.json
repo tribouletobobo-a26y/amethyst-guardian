@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "AQA",
+    "SAS"
+  ],
+  "key": {
+    "S": "minecraft:amethyst_shard",
+    "A": "minecraft:amethyst_block",
+    "Q": "minecraft:quartz"
+  },
+  "result": {
+    "id": "amethystguardian:cut_amethyst_cluster",
+    "count": 1
+  }
+}

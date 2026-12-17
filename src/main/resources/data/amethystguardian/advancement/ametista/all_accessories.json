@@ -1,0 +1,26 @@
+{
+  "parent": "amethystguardian:ametista/accessory",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:amethyst_amulet"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.all_accessories.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.all_accessories.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

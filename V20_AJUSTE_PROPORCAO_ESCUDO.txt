@@ -1,0 +1,18 @@
+AMETHYST GUARDIAN — V20: PROPORÇÃO DO ESCUDO
+
+Alteração:
+- Removida a escala fixa 0.72 x 1.02 x 0.72.
+- O renderizador agora calcula a altura usando state.boundingBoxHeight.
+- A largura considera player.getBbWidth() com margem para ombros e braços.
+- Escudo acompanha a dimensão do jogador, com pequena folga protetora.
+- Pulsação reduzida para 1.2% para evitar aparência de escala excessiva.
+- Rotação reduzida para movimento mais discreto.
+- Mantida a textura, transparência emissiva, gate pelo efeito e ocultação em primeira pessoa.
+
+Verificação estática:
+- Fórmula dimensional dinâmica presente.
+- Textura referenciada e incluída no pacote.
+- Gate do efeito mantido.
+- Condição de primeira pessoa mantida.
+- Build Gradle não executado; confirmar com JDK 25:
+  .\\gradlew.bat build

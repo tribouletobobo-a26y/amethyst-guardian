@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AOA",
+    "AOA",
+    " T "
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "O": "minecraft:crying_obsidian",
+    "T": "minecraft:stick"
+  },
+  "result": {
+    "id": "amethystguardian:abyssal_greatsword",
+    "count": 1
+  }
+}

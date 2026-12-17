@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CRC",
+    "F F"
+  ],
+  "key": {
+    "C": "amethystguardian:cut_amethyst_cluster",
+    "R": "amethystguardian:regal_core",
+    "F": "amethystguardian:golden_filigree"
+  },
+  "result": {
+    "id": "amethystguardian:regalia_helmet",
+    "count": 1
+  }
+}

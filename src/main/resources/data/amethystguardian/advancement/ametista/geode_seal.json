@@ -1,0 +1,30 @@
+{
+  "parent": "amethystguardian:ametista/altar",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:geode_seal"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.geode_seal.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.geode_seal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "s": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "amethystguardian:geode_seal"
+          }
+        ]
+      }
+    }
+  }
+}

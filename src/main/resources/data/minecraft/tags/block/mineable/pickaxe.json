@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "amethystguardian:amethyst_altar",
+    "amethystguardian:amethyst_pillar",
+    "amethystguardian:amethyst_brazier",
+    "amethystguardian:amethyst_standard",
+    "amethystguardian:amethyst_throne"
+  ]
+}

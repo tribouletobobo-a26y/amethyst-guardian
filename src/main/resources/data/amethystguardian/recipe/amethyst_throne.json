@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SCS",
+    "QWQ",
+    "Q Q"
+  ],
+  "key": {
+    "S": "minecraft:amethyst_shard",
+    "C": "amethystguardian:arcane_crystal",
+    "Q": "minecraft:bone_block",
+    "W": "minecraft:purple_wool"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_throne",
+    "count": 1
+  }
+}

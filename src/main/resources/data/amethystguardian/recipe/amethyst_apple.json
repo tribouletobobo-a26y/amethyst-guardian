@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SAS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:amethyst_shard",
+    "A": "minecraft:apple"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_apple",
+    "count": 1
+  }
+}

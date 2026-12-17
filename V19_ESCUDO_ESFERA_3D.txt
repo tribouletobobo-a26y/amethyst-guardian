@@ -1,0 +1,34 @@
+AMETHYST GUARDIAN — V19: ESFERA 3D DO ESCUDO
+
+IMPLEMENTADO NO CÓDIGO:
+- Nova classe client AmethystShieldRenderLayer.
+- Registro da camada no LivingEntityRenderLayerRegistrationCallback para AvatarRenderer (jogadores).
+- Renderização da malha de esfera UV com a textura:
+  assets/amethystguardian/textures/entity/amethyst_shield_sphere.png
+- Pipeline de entidade translúcida emissiva.
+- Esfera acompanha a posição e a altura do corpo do jogador.
+- Animação contínua: rotação em torno do eixo Y e pulsação suave da escala.
+- Renderização condicionada ao efeito AMETHYST_SHIELD_EFFECT ativo no jogador.
+- Oculta para a câmera em primeira pessoa do próprio jogador.
+- Não cria entidades auxiliares nem partículas/rastros.
+
+PRESERVADO:
+- Duas cargas.
+- Recarga de 15 segundos.
+- Só bloqueia dano de entidades; dano de queda não é bloqueado.
+- HUD e efeito de status já presentes na v18.
+
+VERIFICAÇÃO:
+- Inspeção estática: os 8 testes de presença/conexão do código passaram.
+- A textura existe no caminho exato utilizado pelo renderizador.
+- Build Gradle NÃO executado neste ambiente: há Java 21, mas o projeto exige Java 25.
+- Portanto, não afirmar compilação confirmada. Testar com JDK 25:
+  .\\gradlew.bat build
+
+TESTE NO JOGO:
+1. Instale o ZIP/projeto compilado no Minecraft 26.3 com Fabric.
+2. Ative Seguir e Proteger com o Guardian vinculado.
+3. Confirme as duas cargas no HUD.
+4. Em terceira pessoa, a esfera texturizada deve envolver o jogador e girar/pulsar.
+5. Em primeira pessoa, a esfera não deve cobrir a câmera.
+6. Receba dois ataques de entidades: cada ataque consome uma carga. Queda não consome carga.

@@ -1,0 +1,31 @@
+{
+  "parent": "amethystguardian:ametista/crystal_essence",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:crystal_essence"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.guardian.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.guardian.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tame": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "amethystguardian:amethyst_guardian"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

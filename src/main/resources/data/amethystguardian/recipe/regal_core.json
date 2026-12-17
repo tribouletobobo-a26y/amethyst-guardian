@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FCF",
+    "CEC",
+    "FCF"
+  ],
+  "key": {
+    "F": "amethystguardian:golden_filigree",
+    "C": "amethystguardian:cut_amethyst_cluster",
+    "E": "amethystguardian:crystal_essence"
+  },
+  "result": {
+    "id": "amethystguardian:regal_core",
+    "count": 1
+  }
+}

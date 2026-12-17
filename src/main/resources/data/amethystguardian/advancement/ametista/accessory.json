@@ -1,0 +1,23 @@
+{
+  "parent": "amethystguardian:ametista/arcane_crystal",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:amethyst_ring"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.accessory.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.accessory.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

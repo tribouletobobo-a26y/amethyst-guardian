@@ -1,0 +1,30 @@
+{
+  "parent": "amethystguardian:ametista/root",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:amethyst_grimoire"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.grimoire.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.grimoire.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "g": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "amethystguardian:amethyst_grimoire"
+          }
+        ]
+      }
+    }
+  }
+}

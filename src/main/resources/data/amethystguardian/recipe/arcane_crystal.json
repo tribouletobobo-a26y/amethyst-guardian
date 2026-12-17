@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    "LAL",
+    "SLS"
+  ],
+  "key": {
+    "S": "minecraft:amethyst_shard",
+    "L": "minecraft:lapis_lazuli",
+    "A": "minecraft:amethyst_block"
+  },
+  "result": {
+    "id": "amethystguardian:arcane_crystal",
+    "count": 1
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "amethystguardian:ametista/refined_ingot",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:amethyst_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.colossus_tools.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.colossus_tools.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "amethystguardian:amethyst_sword",
+              "amethystguardian:amethyst_pickaxe",
+              "amethystguardian:amethyst_axe",
+              "amethystguardian:amethyst_shovel",
+              "amethystguardian:amethyst_hoe"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

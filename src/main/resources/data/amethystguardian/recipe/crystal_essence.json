@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QAQ",
+    "ABA",
+    "QAQ"
+  ],
+  "key": {
+    "Q": "minecraft:quartz",
+    "A": "minecraft:amethyst_shard",
+    "B": "minecraft:amethyst_block"
+  },
+  "result": {
+    "id": "amethystguardian:crystal_essence",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+AMETHYST GUARDIAN - ESCUDO DE AMETISTA v11
+
+Implementado nesta versão:
+- HUD customizada de duas cargas na região indicada pelo usuário, acima da barra de fome.
+- Estado da HUD sincronizado do servidor para o cliente por payload dedicado.
+- Duas divisões visuais roxas; cada ataque bloqueado consome uma.
+- Quando as duas cargas acabam, a barra mostra a recarga de 15 segundos.
+- Corrigido o contador da recarga para decrementar uma vez por tick (a versão anterior decrementava duas vezes).
+- Ao completar a recarga, as duas cargas retornam e a HUD é atualizada.
+- Esfera elipsoidal de partículas de ametista ao redor do jogador enquanto o escudo está disponível.
+- Efeito de partículas e som no bloqueio e na restauração das cargas.
+- Atualização periódica do estado para manter a HUD sincronizada.
+
+Limitações/validação:
+- A esfera é feita por partículas orbitais, não por uma malha 3D sólida/translúcida.
+- A compilação e o teste em jogo ainda precisam ser executados no ambiente do usuário com JDK 25.
+- Execute: .\gradlew.bat build

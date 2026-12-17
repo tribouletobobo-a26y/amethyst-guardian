@@ -1,0 +1,218 @@
+{
+  "arcane_cast": {
+    "subtitle": "subtitles.amethystguardian.arcane_cast",
+    "sounds": [
+      {
+        "name": "amethystguardian:arcane_cast",
+        "stream": false
+      }
+    ]
+  },
+  "crystal_hit": {
+    "subtitle": "subtitles.amethystguardian.crystal_hit",
+    "sounds": [
+      {
+        "name": "amethystguardian:crystal_hit",
+        "stream": false
+      }
+    ]
+  },
+  "orb_heal": {
+    "subtitle": "subtitles.amethystguardian.orb_heal",
+    "sounds": [
+      {
+        "name": "amethystguardian:orb_heal",
+        "stream": false
+      }
+    ]
+  },
+  "tome_spikes": {
+    "subtitle": "subtitles.amethystguardian.tome_spikes",
+    "sounds": [
+      {
+        "name": "amethystguardian:tome_spikes",
+        "stream": false
+      }
+    ]
+  },
+  "totem_shatter": {
+    "subtitle": "subtitles.amethystguardian.totem_shatter",
+    "sounds": [
+      {
+        "name": "amethystguardian:totem_shatter",
+        "stream": false
+      }
+    ]
+  },
+  "brazier_ambient": {
+    "subtitle": "subtitles.amethystguardian.brazier_ambient",
+    "sounds": [
+      {
+        "name": "amethystguardian:brazier_ambient",
+        "stream": true
+      }
+    ]
+  },
+  "throne_sit": {
+    "subtitle": "subtitles.amethystguardian.throne_sit",
+    "sounds": [
+      {
+        "name": "amethystguardian:throne_sit",
+        "stream": false
+      }
+    ]
+  },
+  "amethyst_consume": {
+    "subtitle": "subtitles.amethystguardian.amethyst_consume",
+    "sounds": [
+      {
+        "name": "amethystguardian:amethyst_consume",
+        "stream": false
+      }
+    ]
+  },
+  "shield_block": {
+    "subtitle": "subtitles.amethystguardian.shield_block",
+    "sounds": [
+      {
+        "name": "amethystguardian:shield_block",
+        "stream": false
+      }
+    ]
+  },
+  "colossus_slam": {
+    "subtitle": "subtitles.amethystguardian.colossus_slam",
+    "sounds": [
+      {
+        "name": "amethystguardian:colossus_slam",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "colossus_swipe": {
+    "subtitle": "subtitles.amethystguardian.colossus_swipe",
+    "sounds": [
+      {
+        "name": "amethystguardian:colossus_swipe",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "colossus_cast": {
+    "subtitle": "subtitles.amethystguardian.colossus_cast",
+    "sounds": [
+      {
+        "name": "amethystguardian:colossus_cast",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "crystal_fall": {
+    "subtitle": "subtitles.amethystguardian.crystal_fall",
+    "sounds": [
+      {
+        "name": "amethystguardian:crystal_fall",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "colossus_shatter": {
+    "subtitle": "subtitles.amethystguardian.colossus_shatter",
+    "sounds": [
+      {
+        "name": "amethystguardian:colossus_shatter",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "colossus_summon": {
+    "subtitle": "subtitles.amethystguardian.colossus_summon",
+    "sounds": [
+      {
+        "name": "amethystguardian:colossus_summon",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "colossus_emerge": {
+    "subtitle": "subtitles.amethystguardian.colossus_emerge",
+    "sounds": [
+      {
+        "name": "amethystguardian:colossus_emerge",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "colossus_ritual": {
+    "subtitle": "subtitles.amethystguardian.colossus_ritual",
+    "sounds": [
+      {
+        "name": "amethystguardian:colossus_ritual",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "scythe_swing": {
+    "subtitle": "subtitles.amethystguardian.scythe_swing",
+    "sounds": [
+      {
+        "name": "amethystguardian:scythe_swing",
+        "stream": false
+      }
+    ]
+  },
+  "scythe_spin": {
+    "subtitle": "subtitles.amethystguardian.scythe_spin",
+    "sounds": [
+      {
+        "name": "amethystguardian:scythe_spin",
+        "stream": false
+      }
+    ]
+  },
+  "scythe_hum": {
+    "subtitle": "subtitles.amethystguardian.scythe_hum",
+    "sounds": [
+      {
+        "name": "amethystguardian:scythe_hum",
+        "stream": false
+      }
+    ]
+  },
+  "scythe_impact": {
+    "subtitle": "subtitles.amethystguardian.scythe_impact",
+    "sounds": [
+      {
+        "name": "amethystguardian:scythe_impact",
+        "stream": false
+      }
+    ]
+  },
+  "scythe_resonance": {
+    "subtitle": "subtitles.amethystguardian.scythe_resonance",
+    "sounds": [
+      {
+        "name": "amethystguardian:scythe_resonance",
+        "stream": false
+      }
+    ]
+  },
+  "scythe_assemble": {
+    "subtitle": "subtitles.amethystguardian.scythe_assemble",
+    "sounds": [
+      {
+        "name": "amethystguardian:scythe_assemble",
+        "stream": false
+      }
+    ]
+  },
+  "scythe_break": {
+    "subtitle": "subtitles.amethystguardian.scythe_break",
+    "sounds": [
+      {
+        "name": "amethystguardian:scythe_break",
+        "stream": false
+      }
+    ]
+  }
+}

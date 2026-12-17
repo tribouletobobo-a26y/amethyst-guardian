@@ -1,0 +1,34 @@
+{
+  "parent": "amethystguardian:ametista/refined_ingot",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:amethyst_crossbow"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.ranged.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.ranged.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "r": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "amethystguardian:amethyst_crossbow",
+              "amethystguardian:amethyst_bow",
+              "amethystguardian:amethyst_arrow"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

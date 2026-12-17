@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "amethystguardian",
+  "version": "${version}",
+  "name": "oBobo_kk",
+  "description": "Companheiro mágico de ametista com menu RPG, atalho de pausa e habilidades arcanas.",
+  "authors": [
+    "Triboulet o Bobo"
+  ],
+  "license": "LicenseRef-oBobo_kk",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "br.com.amethystguardian.AmethystGuardianFabric"
+    ],
+    "client": [
+      "br.com.amethystguardian.client.AmethystGuardianClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "geckolib": ">=5.5.7"
+  }
+}

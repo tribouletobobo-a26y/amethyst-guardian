@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "amethystguardian:prismatic"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "amethystguardian:prismatic"
+      }
+    ]
+  }
+}

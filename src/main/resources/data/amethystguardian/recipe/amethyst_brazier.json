@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SCS",
+    "BIB",
+    " B "
+  ],
+  "key": {
+    "S": "minecraft:amethyst_shard",
+    "C": "amethystguardian:arcane_crystal",
+    "B": "minecraft:bone",
+    "I": "amethystguardian:refined_amethyst_ingot"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_brazier",
+    "count": 1
+  }
+}

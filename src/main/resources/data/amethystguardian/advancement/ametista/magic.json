@@ -1,0 +1,35 @@
+{
+  "parent": "amethystguardian:ametista/arcane_crystal",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:arcane_staff"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.magic.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.magic.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "m": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "amethystguardian:arcane_staff",
+              "amethystguardian:amethyst_orb",
+              "amethystguardian:amethyst_wand",
+              "amethystguardian:amethyst_tome"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "NIN",
+    " N "
+  ],
+  "key": {
+    "N": "minecraft:gold_nugget",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "amethystguardian:golden_filigree",
+    "count": 2
+  }
+}

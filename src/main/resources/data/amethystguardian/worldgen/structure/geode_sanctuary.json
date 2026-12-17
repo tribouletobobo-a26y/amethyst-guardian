@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#amethystguardian:has_geode_sanctuary",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "bury",
+  "start_pool": "amethystguardian:geode_sanctuary/start",
+  "size": 5,
+  "start_height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "absolute": -42
+    },
+    "max_inclusive": {
+      "absolute": -20
+    }
+  },
+  "max_distance_from_center": 80,
+  "use_expansion_hack": false
+}

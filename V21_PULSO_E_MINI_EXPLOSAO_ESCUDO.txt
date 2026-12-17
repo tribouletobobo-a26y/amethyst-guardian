@@ -1,0 +1,15 @@
+AMETHYST GUARDIAN — V21: PULSO E MINI EXPLOSÃO AO CONSUMIR CARGA
+
+Implementado e conferido estaticamente:
+- tryConsumeAmethystShieldCharge chama spawnAmethystShieldVisuals a cada carga consumida.
+- O método aplica temporariamente o efeito de escudo com amplificador 1 por 8 ticks.
+- A camada AmethystShieldRenderLayer lê o amplificador sincronizado e executa uma expansão/retração de até 19% com curva senoidal.
+- A esfera continua dimensionada pelo tamanho do jogador, mantendo o ajuste V20.
+- A mini explosão envia 6 fragmentos de ametista e 7 brilhos, com dispersão pequena e velocidade baixa.
+- O som de ametista existente foi preservado.
+- Primeira pessoa continua sem esfera.
+- As cargas e o cooldown não foram alterados.
+
+Verificação estática: 8 verificações passaram.
+Compilação Gradle não executada neste ambiente. Testar com JDK 25:
+  .\\gradlew.bat build

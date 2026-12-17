@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "Q",
+    "A",
+    "Q"
+  ],
+  "key": {
+    "Q": "minecraft:bone_block",
+    "A": "minecraft:amethyst_block"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_pillar",
+    "count": 2
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "amethystguardian:block/amethyst_standard"
+    },
+    "facing=east": {
+      "model": "amethystguardian:block/amethyst_standard",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "amethystguardian:block/amethyst_standard",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "amethystguardian:block/amethyst_standard",
+      "y": 270
+    }
+  }
+}

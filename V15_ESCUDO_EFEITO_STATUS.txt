@@ -1,0 +1,15 @@
+AMETHYST GUARDIAN v15 — EFEITO DE STATUS DO ESCUDO
+
+Incluído nesta revisão:
+- Registrado MobEffect benéfico amethystguardian:amethyst_shield.
+- O efeito é aplicado/renovado no jogador enquanto o Guardião está vivo, em modo Seguir/Proteger e possui ao menos uma carga.
+- O efeito aparece no painel vanilla de efeitos do inventário (E), com nome em pt-BR e ícone próprio.
+- O efeito tem amplificador 0 (Nível I); as duas cargas continuam representadas pela HUD compacta já existente.
+- Removidas as partículas periódicas emitidas no jogador e as partículas de impacto do escudo: não devem deixar rastros.
+- O som de ametista ao bloquear foi mantido.
+
+Ainda pendente:
+- Render layer 3D translúcida fixa ao jogador, visível apenas em terceira pessoa. Esta versão não afirma que a esfera 3D já está pronta.
+- A HUD de cargas e a lógica de bloqueio precisam ser testadas em jogo.
+
+Compilar com JDK 25: .\gradlew.bat build

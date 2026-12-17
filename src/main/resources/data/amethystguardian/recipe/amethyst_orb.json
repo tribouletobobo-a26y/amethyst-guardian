@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "ICI",
+    " B "
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "I": "amethystguardian:refined_amethyst_ingot",
+    "C": "amethystguardian:arcane_crystal",
+    "B": "minecraft:bone"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_orb",
+    "count": 1
+  }
+}

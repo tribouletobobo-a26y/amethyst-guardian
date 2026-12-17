@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FFF",
+    "S S",
+    "C C"
+  ],
+  "key": {
+    "F": "amethystguardian:golden_filigree",
+    "S": "amethystguardian:shadow_silk",
+    "C": "amethystguardian:cut_amethyst_cluster"
+  },
+  "result": {
+    "id": "amethystguardian:regalia_leggings",
+    "count": 1
+  }
+}

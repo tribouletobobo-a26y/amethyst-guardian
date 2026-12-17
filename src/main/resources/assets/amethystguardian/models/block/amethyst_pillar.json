@@ -1,0 +1,770 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bone": "amethystguardian:block/amethyst_bone_trim",
+    "panel": "amethystguardian:block/amethyst_panel",
+    "crystal": "amethystguardian:block/amethyst_crystal_block",
+    "particle": "amethystguardian:block/amethyst_panel"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        3,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            1,
+            13,
+            15,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "base"
+    },
+    {
+      "from": [
+        2,
+        3,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12,
+            14,
+            13
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            2,
+            12,
+            14,
+            13
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            2,
+            12,
+            14,
+            13
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            2,
+            12,
+            14,
+            13
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "base2"
+    },
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#panel"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#panel"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#panel"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#panel"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#panel"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#panel"
+        }
+      },
+      "name": "fuste"
+    },
+    {
+      "from": [
+        3,
+        4,
+        3
+      ],
+      "to": [
+        5,
+        12,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            4,
+            13,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            5,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            11,
+            4,
+            13,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            5,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            5,
+            5
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            3,
+            11,
+            5,
+            13
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "friso"
+    },
+    {
+      "from": [
+        11,
+        4,
+        3
+      ],
+      "to": [
+        13,
+        12,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            5,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            11,
+            4,
+            13,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            11,
+            4,
+            13,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            5,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            11,
+            3,
+            13,
+            5
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            11,
+            11,
+            13,
+            13
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "friso"
+    },
+    {
+      "from": [
+        3,
+        4,
+        11
+      ],
+      "to": [
+        5,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            4,
+            13,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            5,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            5,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            11,
+            4,
+            13,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            3,
+            11,
+            5,
+            13
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            5,
+            5
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "friso"
+    },
+    {
+      "from": [
+        11,
+        4,
+        11
+      ],
+      "to": [
+        13,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            5,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            11,
+            4,
+            13,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            5,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            11,
+            4,
+            13,
+            12
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            11,
+            11,
+            13,
+            13
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            11,
+            3,
+            13,
+            5
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "friso"
+    },
+    {
+      "from": [
+        2,
+        12,
+        2
+      ],
+      "to": [
+        14,
+        13,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            2,
+            3,
+            14,
+            4
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "capitel"
+    },
+    {
+      "from": [
+        1,
+        13,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            15,
+            3
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            15,
+            3
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            1,
+            0,
+            15,
+            3
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            1,
+            0,
+            15,
+            3
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "capitel2"
+    },
+    {
+      "from": [
+        6.5,
+        6,
+        3.5
+      ],
+      "to": [
+        9.5,
+        10,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            6,
+            9.5,
+            10
+          ],
+          "texture": "#crystal"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            6,
+            9.5,
+            10
+          ],
+          "texture": "#crystal"
+        },
+        "east": {
+          "uv": [
+            12,
+            6,
+            12.5,
+            10
+          ],
+          "texture": "#crystal"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            6,
+            4,
+            10
+          ],
+          "texture": "#crystal"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            3.5,
+            9.5,
+            4
+          ],
+          "texture": "#crystal"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            12,
+            9.5,
+            12.5
+          ],
+          "texture": "#crystal"
+        }
+      },
+      "name": "gema_n"
+    },
+    {
+      "from": [
+        6.5,
+        6,
+        12
+      ],
+      "to": [
+        9.5,
+        10,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            6,
+            9.5,
+            10
+          ],
+          "texture": "#crystal"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            6,
+            9.5,
+            10
+          ],
+          "texture": "#crystal"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            6,
+            4,
+            10
+          ],
+          "texture": "#crystal"
+        },
+        "west": {
+          "uv": [
+            12,
+            6,
+            12.5,
+            10
+          ],
+          "texture": "#crystal"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            12,
+            9.5,
+            12.5
+          ],
+          "texture": "#crystal"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            3.5,
+            9.5,
+            4
+          ],
+          "texture": "#crystal"
+        }
+      },
+      "name": "gema_s"
+    }
+  ]
+}

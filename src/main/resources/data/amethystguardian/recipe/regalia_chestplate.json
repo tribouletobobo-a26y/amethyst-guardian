@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "C C",
+    "SRS",
+    "FSF"
+  ],
+  "key": {
+    "C": "amethystguardian:cut_amethyst_cluster",
+    "S": "amethystguardian:shadow_silk",
+    "R": "amethystguardian:regal_core",
+    "F": "amethystguardian:golden_filigree"
+  },
+  "result": {
+    "id": "amethystguardian:regalia_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "amethystguardian:ametista/geode_seal",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:geode_seal"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.colossus_summon.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.colossus_summon.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

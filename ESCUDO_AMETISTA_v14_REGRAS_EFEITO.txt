@@ -1,0 +1,15 @@
+AMETHYST GUARDIAN v14 - REGRAS DO ESCUDO
+
+Implementado nesta revisão:
+- Escudo bloqueia somente dano com entidade causadora ou entidade direta (ataques corpo a corpo e projéteis).
+- Dano de queda e outras fontes ambientais não consomem cargas e não são bloqueados.
+- Dois ícones 9x9 movidos para a região superior direita dos ícones de comida.
+- Aura discreta de partículas orbitais ao redor do corpo do jogador enquanto as cargas estão disponíveis e o Guardião está em modo Seguir/Proteger.
+- Mantidas duas cargas e recarga de 15 segundos.
+
+Ainda não implementado:
+- Painel/lista customizada no inventário "E" mostrando buffs do mod com nome, nível e duração/cargas. A versão atual mantém a HUD de cargas.
+- A esfera ainda é representada por partículas orbitais discretas, não uma geometria 3D translúcida dedicada.
+
+Compile e teste no Minecraft 26.3 com JDK 25:
+  .\gradlew.bat build

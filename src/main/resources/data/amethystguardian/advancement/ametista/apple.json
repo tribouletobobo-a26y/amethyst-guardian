@@ -1,0 +1,28 @@
+{
+  "parent": "amethystguardian:ametista/arcane_crystal",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:amethyst_apple"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.apple.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.apple.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "amethystguardian:amethyst_apple"
+        }
+      }
+    }
+  }
+}

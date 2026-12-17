@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  C",
+    " B ",
+    "B  "
+  ],
+  "key": {
+    "C": "amethystguardian:arcane_crystal",
+    "B": "minecraft:bone"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_wand",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "amethystguardian:ametista/root",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:refined_amethyst_ingot"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.refined_ingot.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.refined_ingot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "i": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "amethystguardian:refined_amethyst_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

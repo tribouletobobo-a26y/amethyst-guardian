@@ -1,0 +1,709 @@
+{
+ "meta": {
+  "format_version": "4.10",
+  "model_format": "java_block",
+  "box_uv": false
+ },
+ "name": "amethyst_standard",
+ "parent": "block/block",
+ "ambientocclusion": true,
+ "front_gui_light": false,
+ "visible_box": [
+  1,
+  1,
+  0
+ ],
+ "variable_placeholders": "",
+ "variable_placeholder_buttons": [],
+ "resolution": {
+  "width": 16,
+  "height": 16
+ },
+ "elements": [
+  {
+   "name": "base",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "from": [
+    5,
+    0,
+    5
+   ],
+   "to": [
+    11,
+    1,
+    11
+   ],
+   "autouv": 0,
+   "color": 5,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5,
+      15,
+      11,
+      16
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      5,
+      15,
+      11,
+      16
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      5,
+      15,
+      11,
+      16
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      5,
+      15,
+      11,
+      16
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "5db01d85-261d-4c2e-b17f-9c3e4df8eb22"
+  },
+  {
+   "name": "mastro",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "from": [
+    7,
+    1,
+    7
+   ],
+   "to": [
+    9,
+    30,
+    9
+   ],
+   "autouv": 0,
+   "color": 1,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "16ae5b8f-8786-47ac-bce3-be13d204f7df"
+  },
+  {
+   "name": "travessa",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "from": [
+    1,
+    28,
+    7
+   ],
+   "to": [
+    15,
+    29.5,
+    9
+   ],
+   "autouv": 0,
+   "color": 3,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1,
+      0,
+      15,
+      0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      1,
+      0,
+      15,
+      0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      7,
+      0,
+      9,
+      0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      7,
+      0,
+      9,
+      0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      1,
+      7,
+      15,
+      9
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      1,
+      7,
+      15,
+      9
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "95726aa6-cf12-42f7-a878-18d389bc5b47"
+  },
+  {
+   "name": "ponteira",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "from": [
+    0,
+    27.5,
+    6.5
+   ],
+   "to": [
+    1.5,
+    30,
+    9.5
+   ],
+   "autouv": 0,
+   "color": 4,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14.5,
+      0,
+      16,
+      0
+     ],
+     "texture": 1
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1.5,
+      0
+     ],
+     "texture": 1
+    },
+    "east": {
+     "uv": [
+      6.5,
+      0,
+      9.5,
+      0
+     ],
+     "texture": 1
+    },
+    "west": {
+     "uv": [
+      6.5,
+      0,
+      9.5,
+      0
+     ],
+     "texture": 1
+    },
+    "up": {
+     "uv": [
+      0,
+      6.5,
+      1.5,
+      9.5
+     ],
+     "texture": 1
+    },
+    "down": {
+     "uv": [
+      0,
+      6.5,
+      1.5,
+      9.5
+     ],
+     "texture": 1
+    }
+   },
+   "type": "cube",
+   "uuid": "0670bb4d-d79c-4b4a-9080-86809c563f0d"
+  },
+  {
+   "name": "ponteira",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "from": [
+    14.5,
+    27.5,
+    6.5
+   ],
+   "to": [
+    16,
+    30,
+    9.5
+   ],
+   "autouv": 0,
+   "color": 6,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1.5,
+      0
+     ],
+     "texture": 1
+    },
+    "south": {
+     "uv": [
+      14.5,
+      0,
+      16,
+      0
+     ],
+     "texture": 1
+    },
+    "east": {
+     "uv": [
+      6.5,
+      0,
+      9.5,
+      0
+     ],
+     "texture": 1
+    },
+    "west": {
+     "uv": [
+      6.5,
+      0,
+      9.5,
+      0
+     ],
+     "texture": 1
+    },
+    "up": {
+     "uv": [
+      14.5,
+      6.5,
+      16,
+      9.5
+     ],
+     "texture": 1
+    },
+    "down": {
+     "uv": [
+      14.5,
+      6.5,
+      16,
+      9.5
+     ],
+     "texture": 1
+    }
+   },
+   "type": "cube",
+   "uuid": "901d7771-453b-4bff-b99e-80473af677f6"
+  },
+  {
+   "name": "topo",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "from": [
+    7,
+    30,
+    7
+   ],
+   "to": [
+    9,
+    32,
+    9
+   ],
+   "autouv": 0,
+   "color": 4,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7,
+      0,
+      9,
+      0
+     ],
+     "texture": 2
+    },
+    "south": {
+     "uv": [
+      7,
+      0,
+      9,
+      0
+     ],
+     "texture": 2
+    },
+    "east": {
+     "uv": [
+      7,
+      0,
+      9,
+      0
+     ],
+     "texture": 2
+    },
+    "west": {
+     "uv": [
+      7,
+      0,
+      9,
+      0
+     ],
+     "texture": 2
+    },
+    "up": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": 2
+    },
+    "down": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": 2
+    }
+   },
+   "type": "cube",
+   "uuid": "b4c9d3d2-9b51-4dc1-ba6c-15ba72cbfe4e"
+  },
+  {
+   "name": "tecido",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "from": [
+    2,
+    6,
+    9
+   ],
+   "to": [
+    14,
+    28,
+    9.6
+   ],
+   "autouv": 0,
+   "color": 5,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      16,
+      0,
+      0,
+      16
+     ],
+     "texture": 3
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": 3
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": 3
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": 3
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      1
+     ],
+     "texture": 3
+    },
+    "down": {
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ],
+     "texture": 3
+    }
+   },
+   "type": "cube",
+   "uuid": "66b3e9b7-c0b3-4775-9dd7-240908502e88"
+  }
+ ],
+ "outliner": [
+  "5db01d85-261d-4c2e-b17f-9c3e4df8eb22",
+  "16ae5b8f-8786-47ac-bce3-be13d204f7df",
+  "95726aa6-cf12-42f7-a878-18d389bc5b47",
+  "0670bb4d-d79c-4b4a-9080-86809c563f0d",
+  "901d7771-453b-4bff-b99e-80473af677f6",
+  "b4c9d3d2-9b51-4dc1-ba6c-15ba72cbfe4e",
+  "66b3e9b7-c0b3-4775-9dd7-240908502e88"
+ ],
+ "textures": [
+  {
+   "path": "assets/amethystguardian/textures/block/amethyst_bone_trim.png",
+   "name": "amethyst_bone_trim.png",
+   "folder": "block",
+   "namespace": "amethystguardian",
+   "id": "0",
+   "width": 16,
+   "height": 16,
+   "uv_width": 16,
+   "uv_height": 16,
+   "particle": false,
+   "render_mode": "default",
+   "visible": true,
+   "saved": true,
+   "uuid": "bdf87224-1f95-40aa-ad90-02f8df464051",
+   "relative_path": "../src/main/resources/assets/amethystguardian/textures/block/amethyst_bone_trim.png",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABpElEQVR4XlWT20oDQRBEeyeb26/4EDUXSH5UFEHwZxLQ3NwEjeAP+OxDsrmtnIIKOjDszGxVdXX3TPbz/VnV6/XY7/dRq9UipaR1VVXRbDbjdDpFnudxOByCwTrLMq3B5JC+NoUOOWg0GnE+nyXCGZM9xOPxqC8csPd3T5FQwgEgou92uyjLUsTNeq1IEMB4IlTM58JLADKRUQf0XhQi3fT7SuFiN88VAHHIBEoAsIPq62SiXG8HAwnxz2lABMMAwxpMIhJADgajUbRaLSmzJ4pzdoHXy6VEGNQpubrtdltOttutwI7k4r3NZnJx3espstNILgx1YFAL2ocIa4qFw/5wKHcEcWf+FZFD28bVy3isfafblQucEYSAbqPwKLoORFxOpyJQSEQhsvclYu9AOJUAyhCJfNXpCOAcfQsRh8wAyxAGASZWPVwkAOTPxOXHaqV/dMs8CQCgICa6UGpTSrFaLBSdi4VbnF54btlfq9wDABARheiHxffSQu6JHxF5OXccAUSU/gMkqs/9GiVApMeHZ1lzN/jhN0DvIfOPlBiI+7X+AnyyVTp4+eusAAAAAElFTkSuQmCC"
+  },
+  {
+   "path": "assets/amethystguardian/textures/block/amethyst_panel.png",
+   "name": "amethyst_panel.png",
+   "folder": "block",
+   "namespace": "amethystguardian",
+   "id": "1",
+   "width": 16,
+   "height": 16,
+   "uv_width": 16,
+   "uv_height": 16,
+   "particle": false,
+   "render_mode": "default",
+   "visible": true,
+   "saved": true,
+   "uuid": "f92ca67a-d526-424a-ae3f-cfcd143a2498",
+   "relative_path": "../src/main/resources/assets/amethystguardian/textures/block/amethyst_panel.png",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB60lEQVR4XkWT22oTYRSF90z+yeQ5pK/lRaX4JF609NYLS0F8gAqCFBEFofZkc05MYixpDm3RWnpTb5rjlG8NW38Y/sM+rLXX3hM9X3uTLRYLy7LMlsullUolY61WK5vNZhZFkYUQZIvjWGd8p9OpJUliYT6f29bOMwWMP61kIKhZH2svXx7Zi5dPLU0TG3z4D3R2+lPJAmg4Tj5nQk7T1GqVCyFyLhQKem+/vRcDgEjOwieQpfvur5IQ0KiNdIYe7Fjn+w+68/69daUzibEHMnpd1fJAThjYi8Wizp7sR/e3SiTGk8Rkglqv80vO3DHidDY5FCtE67SvRRmbi/xt/NViLtSME6g48bVvq9pBpCzsAPEmkW/KApGIGHhk4dj6UxEbzjDwIHxoeeeurharARtPXmsOvC6fCdeAYFechD4nAIgB6Juv1i1Ng7X27uVAEGpDv3J1bNu7Gwqm1bwheqsxyYcLRB7O9+dSXfU3L7UThGhJEquVzq5eHYoVgmsOhh/zEnCgVX72lvbf56jc6QaBMGEFgriARivZvSPeawLwgzYlu/DqjAuEEWT/MDIH7AjG+AJEaS549fokH6R+70b1Q5H2QBfxfC5IDgP/M4k5GnzJSyDjv55GkSiejg6EDBJ3/3XxJRF2n8ZHiOWtk6ca0cIAAAAASUVORK5CYII="
+  },
+  {
+   "path": "assets/amethystguardian/textures/block/amethyst_crystal_block.png",
+   "name": "amethyst_crystal_block.png",
+   "folder": "block",
+   "namespace": "amethystguardian",
+   "id": "2",
+   "width": 16,
+   "height": 16,
+   "uv_width": 16,
+   "uv_height": 16,
+   "particle": false,
+   "render_mode": "default",
+   "visible": true,
+   "saved": true,
+   "uuid": "a4338611-bd7a-4da9-a08c-d55e684d962f",
+   "relative_path": "../src/main/resources/assets/amethystguardian/textures/block/amethyst_crystal_block.png",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACN0lEQVR4XkVTyW4TQRSs6ZnxfAV/wJUD4ks4sBgj8x1IrAGMEHsAI/4gQKKwXFhjx46XxCQBR96SmIQ7hNk8RlWTEX1wT7/uqlfvvbJ193hnevLiUXTn/yKOY6x3xjDGoLb9BVEUYWa2ANd10J33YVkW2s2h9qX+Bxw7cgLGdV30FkOB1trbsG1bYJKVyhf0eGsh0Hm1NdK75dFncPGt4UeSJGg1BiBZdfgJ0+lUmS0LGL1PBGJmrpXdJZFef3xOu5lMJmjUe+BeGXxU8Nazgh5vzP3WXqt24TgO6jtfdSaYpExsxGKMmJn5yoMziKJEmT3PQ3OlL6lURgDvjQG+v/qTlsAgLyn/zouiglsLvjJRGUkb4wpyuRxK5YKU/njti5zL4QMquPrwLIJgomlksqmutbes8+X7pxGGCQZvYynprO78L4ENIxGnwVqzy/Z+TeCZ2Txs22D4biLQt7VdxVU+AVTQfxNpVKyZO2Vzv/EkjzhO0FuMlITTYpw94+7QLARzcc7sQfNnVeyl8nmEIWs+0D1Npne/6giCQImlwPd9ZeY3M5OEZWVgkhFM+ZlDbz8vpgT8Yc3ZKCmLDXMco4aSjMpk4/2apnHtUV6jZMzhWDKHsUaaxPPo/VCjJVgjHVckO7U3sPnS10gdsvAysyeDG3MHOhPMM2tOHVpUGfQJ43JiNo6bT/NSQNkyz6G9Cea6dO+UQJkDN9f30jHyMS99PxYza2RDJf+w27Rv+q9M76mMvSL2H0P7qMYk5+MVAAAAAElFTkSuQmCC"
+  },
+  {
+   "path": "assets/amethystguardian/textures/block/amethyst_banner_cloth.png",
+   "name": "amethyst_banner_cloth.png",
+   "folder": "block",
+   "namespace": "amethystguardian",
+   "id": "3",
+   "width": 16,
+   "height": 32,
+   "uv_width": 16,
+   "uv_height": 16,
+   "particle": false,
+   "render_mode": "default",
+   "visible": true,
+   "saved": true,
+   "uuid": "39cc8c03-d369-44eb-82b8-d373cb1429c4",
+   "relative_path": "../src/main/resources/assets/amethystguardian/textures/block/amethyst_banner_cloth.png",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAgCAYAAAAbifjMAAADjklEQVR4Xq2Vy0tUcRTHz9y58+j9sjbtyjIzNauFlln2MKJFIKYiVJS0axVBBEUUQUHUHxBBRWALN9kDi8oevgizqEYnU2lRuej9sJpxRic+xzmXCVr2gzv33t89j+/5nu/vjC/66FpqdHRUXNeVsbEx8fv9wvL5fHpPJBLiOI6kUil9TyaTEgqF1Jbl8qF+S6MEAgGJxWKyeOpaeTn8UILBoIyMjOh9XrBY98yJJAUzN8i+hixxyGTORbM3qSF7BCPzosll0v+7XZ3D4bB+w/nFl7uKytfT2ZRqPZCjHyiFhaM9Z2Zlj2RWSvnpwfESHr/t0MwYAA/oS6avk+ef72gwCwLCpx9uKQesikCNuNTY+/2+wsl0jnxt8YgE+vxQifR8u+chMBQurALfskBi9McDNdhTdFTaBlqUSPasW9wXTixVP4f2AZns2eGVWgpouAiKEZnj8biXPX/Geun72ao2DtEwyp2yRl79atNnUO3KP6yZMAIV5BEwb1q5doBvvGsbIQweTDSgwbHqUI7srd6tAblACLE4UxYEawDgmAp5ry88okY8ExRjMpuY2Nf6CUBtlpkstdn7lZO6Y/lqBJKdm7dpgqVZFUouASFRpYwRRLIoBUPeo03DXgCzITDfciatTpdSK44xTkQkS/3WLjJxqWTTkocH+EJMBHMwIPNArEONLkVPqFN316CiYl1sblRkBLY2g0a7wA/MssEBgoeuN+3qCD9c7GGHMwg1s+PovssGPTbhUB99Xj63RHojQ9L9rlOdgG0LJGiDfRUS2blQGJIl+oXIcU8sKNFOKHecEV2acFdrRolP3t9UHohsUDECKgiBjh0ITTfavwUTVukx5dRhCJrCWRsVBRkpEa0gJjuRJjSdBzaFeMbQJo4NEBAAmyNuXBFYh48dCj7AOGqDMLLa4KDNg/FxMll8A43qhc3tuQe94UHkgjkrNCDcgAibZcliT2Tsg8rvfy0uWS/3n1IeUKIhMsnaQFXRpIcsJLLKEtXiAJPJa0PDJGs123AFER3IHGvaGRyefbqtHWABmXNhA5Ws2FhAeyexCgkH4JqgaB8isYEBdJyBjQP2ZLbjPP7/JSJ9XTdSJ6uGFKIRiB4Y5bSPBKbGc9erpKC0Un29ACz+JzHaUdHgDVmmlY248801GiivZKvn91cAW5GOK6kzdR9VDzaVzl6t9LJmrn8GMDT02hSXmfW/rj+Zu5no2WQlvwAAAABJRU5ErkJggg=="
+  }
+ ]
+}

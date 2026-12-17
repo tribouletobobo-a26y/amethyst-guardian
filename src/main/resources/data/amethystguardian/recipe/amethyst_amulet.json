@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    " S ",
+    " C "
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "C": "amethystguardian:arcane_crystal"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_amulet",
+    "count": 1
+  }
+}

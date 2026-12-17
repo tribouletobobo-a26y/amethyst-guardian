@@ -1,0 +1,1 @@
+Esta versão foi sucedida pela V19. Consulte V19_ESCUDO_ESFERA_3D.txt para o estado atual do escudo e da camada de renderização.

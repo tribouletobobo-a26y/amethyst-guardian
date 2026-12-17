@@ -1,0 +1,30 @@
+{
+  "parent": "amethystguardian:ametista/root",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:arcane_crystal"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.arcane_crystal.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.arcane_crystal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "amethystguardian:arcane_crystal"
+          }
+        ]
+      }
+    }
+  }
+}

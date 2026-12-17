@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "KDK",
+    " C "
+  ],
+  "key": {
+    "C": "amethystguardian:arcane_crystal",
+    "K": "minecraft:calcite",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "amethystguardian:geode_seal",
+    "count": 1
+  }
+}

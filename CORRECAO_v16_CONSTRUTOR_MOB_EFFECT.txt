@@ -1,0 +1,12 @@
+VERSÃO 16 — CORREÇÃO DE COMPILAÇÃO
+
+Erro da v15:
+MobEffect(MobEffectCategory, int) tem acesso protected em Minecraft 26.3.
+
+Correção:
+- Criada uma subclasse interna AmethystShieldMobEffect que estende MobEffect.
+- O construtor da subclasse chama super(MobEffectCategory.BENEFICIAL, 0xB879E8).
+- O registro AMETHYST_SHIELD_EFFECT agora instancia AmethystShieldMobEffect.
+
+Nenhuma regra de dano, cargas ou HUD foi alterada.
+A compilação ainda precisa ser executada com JDK 25 no ambiente do projeto.

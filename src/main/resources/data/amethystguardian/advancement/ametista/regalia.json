@@ -1,0 +1,42 @@
+{
+  "parent": "amethystguardian:ametista/root",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:regalia_helmet"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.regalia.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.regalia.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "set": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "amethystguardian:regalia_helmet"
+          },
+          {
+            "items": "amethystguardian:regalia_chestplate"
+          },
+          {
+            "items": "amethystguardian:regalia_leggings"
+          },
+          {
+            "items": "amethystguardian:regalia_boots"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

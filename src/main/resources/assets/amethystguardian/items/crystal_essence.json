@@ -1,0 +1,21 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {"type":"minecraft:model","model":"amethystguardian:item/crystal_essence_icon"}
+      },
+      {
+        "when": "ground",
+        "model": {"type":"minecraft:model","model":"amethystguardian:item/crystal_essence_ground"}
+      },
+      {
+        "when": "fixed",
+        "model": {"type":"minecraft:model","model":"amethystguardian:item/crystal_essence_ground"}
+      }
+    ],
+    "fallback": {"type":"minecraft:model","model":"amethystguardian:item/crystal_essence_hand"}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  C",
+    " F ",
+    "B  "
+  ],
+  "key": {
+    "C": "amethystguardian:cut_amethyst_cluster",
+    "F": "amethystguardian:golden_filigree",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "amethystguardian:regal_wand",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "amethystguardian:ametista/root",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:crystal_essence"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.crystal_essence.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.crystal_essence.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "amethystguardian:crystal_essence"
+          }
+        ]
+      }
+    }
+  }
+}

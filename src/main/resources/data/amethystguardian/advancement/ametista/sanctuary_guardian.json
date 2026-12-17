@@ -1,0 +1,23 @@
+{
+  "parent": "amethystguardian:ametista/sanctuary_found",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:amethyst_fragment"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.sanctuary_guardian.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.sanctuary_guardian.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

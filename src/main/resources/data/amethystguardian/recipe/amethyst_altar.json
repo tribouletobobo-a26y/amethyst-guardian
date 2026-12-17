@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SCS",
+    "IAI",
+    "QQQ"
+  ],
+  "key": {
+    "S": "minecraft:amethyst_shard",
+    "C": "amethystguardian:arcane_crystal",
+    "I": "amethystguardian:refined_amethyst_ingot",
+    "A": "minecraft:amethyst_block",
+    "Q": "minecraft:bone_block"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_altar",
+    "count": 1
+  }
+}

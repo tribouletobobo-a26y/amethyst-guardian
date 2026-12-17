@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " AS",
+    "A S",
+    " AS"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_bow",
+    "count": 1
+  }
+}

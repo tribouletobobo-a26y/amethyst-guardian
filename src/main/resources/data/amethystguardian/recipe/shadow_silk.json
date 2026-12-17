@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SIS",
+    "IWI",
+    "SIS"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "I": "minecraft:ink_sac",
+    "W": "minecraft:black_wool"
+  },
+  "result": {
+    "id": "amethystguardian:shadow_silk",
+    "count": 3
+  }
+}

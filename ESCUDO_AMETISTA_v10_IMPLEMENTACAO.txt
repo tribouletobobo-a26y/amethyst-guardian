@@ -1,0 +1,18 @@
+AMETHYST GUARDIAN - ESCUDO DE AMETISTA v10
+
+Implementado nesta versão:
+- Duas cargas no servidor por Guardião.
+- Cada golpe elegível recebido pelo dono consome uma carga e tem o dano totalmente cancelado.
+- Após consumir a segunda carga, inicia recarga de 300 ticks (15 segundos).
+- Ao terminar a recarga, as duas cargas são restauradas.
+- Efeito visual e som de ametista no bloqueio.
+- O escudo só funciona com o Guardião vivo, vinculado ao jogador e em modo Seguir/Proteger.
+- Fontes de dano que ignoram invulnerabilidade não são bloqueadas.
+
+Ainda pendente nesta versão:
+- HUD visual sincronizada com as cargas no local marcado pelo usuário.
+- Esfera persistente ao redor do jogador enquanto houver cargas.
+- Teste de compilação e teste dentro do Minecraft 26.3.
+
+A compilação não foi executada neste ambiente. Testar com JDK 25:
+  .\gradlew.bat build

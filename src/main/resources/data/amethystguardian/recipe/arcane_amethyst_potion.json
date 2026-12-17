@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "SGS",
+    " C "
+  ],
+  "key": {
+    "N": "minecraft:nether_wart",
+    "S": "minecraft:amethyst_shard",
+    "G": "minecraft:glass_bottle",
+    "C": "amethystguardian:arcane_crystal"
+  },
+  "result": {
+    "id": "amethystguardian:arcane_amethyst_potion",
+    "count": 1
+  }
+}

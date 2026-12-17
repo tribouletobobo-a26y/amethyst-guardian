@@ -1,0 +1,11 @@
+VERSÃO 13 — AJUSTE VISUAL DO ESCUDO
+
+- HUD substituída por dois ícones pixelados 9x9, no tamanho dos ícones de fome.
+- Ícones posicionados acima da região da barra de comida, sem painel ou barra larga.
+- Durante cooldown, aparece apenas um filete de progresso de 1 px.
+- Removida a esfera contínua de partículas do servidor que cobria a câmera em primeira pessoa.
+- Efeitos no bloqueio reduzidos para partículas discretas de bruxa/crit, junto ao corpo e próximos aos pés.
+- Mantidos bloqueio de dois ataques, sincronização, recarga e som.
+
+Nota: a esfera persistente de renderização ainda não é desenhada como geometria 3D; esta versão prioriza não obstruir a visão em primeira pessoa.
+Compilar/testar no ambiente Minecraft 26.3 com JDK 25.

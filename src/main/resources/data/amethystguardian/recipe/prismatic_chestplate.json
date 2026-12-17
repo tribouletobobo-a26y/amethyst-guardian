@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "A A",
+    "AXA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "X": "minecraft:diamond"
+  },
+  "result": {
+    "id": "amethystguardian:prismatic_chestplate",
+    "count": 1
+  }
+}

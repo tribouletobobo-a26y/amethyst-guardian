@@ -1,0 +1,23 @@
+{
+  "parent": "amethystguardian:ametista/colossus_kill",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:amethyst_heart"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.amethyst_heart.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.amethyst_heart.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

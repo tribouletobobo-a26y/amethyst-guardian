@@ -1,0 +1,574 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bone": "amethystguardian:block/amethyst_bone_trim",
+    "panel": "amethystguardian:block/amethyst_panel",
+    "crystal": "amethystguardian:block/amethyst_crystal_block",
+    "cloth": "amethystguardian:block/amethyst_banner_cloth",
+    "particle": "amethystguardian:block/amethyst_banner_cloth"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        1,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            15,
+            11,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            5,
+            15,
+            11,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            5,
+            15,
+            11,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            5,
+            15,
+            11,
+            16
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "base"
+    },
+    {
+      "from": [
+        7,
+        1,
+        7
+      ],
+      "to": [
+        9,
+        30,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0,
+            9,
+            15
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            7,
+            0,
+            9,
+            15
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            9,
+            15
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            9,
+            15
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "mastro"
+    },
+    {
+      "from": [
+        1,
+        28,
+        7
+      ],
+      "to": [
+        15,
+        29.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            15,
+            0
+          ],
+          "texture": "#bone"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            15,
+            0
+          ],
+          "texture": "#bone"
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            9,
+            0
+          ],
+          "texture": "#bone"
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            9,
+            0
+          ],
+          "texture": "#bone"
+        },
+        "up": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": "#bone"
+        },
+        "down": {
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ],
+          "texture": "#bone"
+        }
+      },
+      "name": "travessa"
+    },
+    {
+      "from": [
+        0,
+        27.5,
+        6.5
+      ],
+      "to": [
+        1.5,
+        30,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.5,
+            0,
+            16,
+            0
+          ],
+          "texture": "#panel"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            0
+          ],
+          "texture": "#panel"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            0,
+            9.5,
+            0
+          ],
+          "texture": "#panel"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            0,
+            9.5,
+            0
+          ],
+          "texture": "#panel"
+        },
+        "up": {
+          "uv": [
+            0,
+            6.5,
+            1.5,
+            9.5
+          ],
+          "texture": "#panel"
+        },
+        "down": {
+          "uv": [
+            0,
+            6.5,
+            1.5,
+            9.5
+          ],
+          "texture": "#panel"
+        }
+      },
+      "name": "ponteira"
+    },
+    {
+      "from": [
+        14.5,
+        27.5,
+        6.5
+      ],
+      "to": [
+        16,
+        30,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1.5,
+            0
+          ],
+          "texture": "#panel"
+        },
+        "south": {
+          "uv": [
+            14.5,
+            0,
+            16,
+            0
+          ],
+          "texture": "#panel"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            0,
+            9.5,
+            0
+          ],
+          "texture": "#panel"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            0,
+            9.5,
+            0
+          ],
+          "texture": "#panel"
+        },
+        "up": {
+          "uv": [
+            14.5,
+            6.5,
+            16,
+            9.5
+          ],
+          "texture": "#panel"
+        },
+        "down": {
+          "uv": [
+            14.5,
+            6.5,
+            16,
+            9.5
+          ],
+          "texture": "#panel"
+        }
+      },
+      "name": "ponteira"
+    },
+    {
+      "from": [
+        7,
+        30,
+        7
+      ],
+      "to": [
+        9,
+        32,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0,
+            9,
+            0
+          ],
+          "texture": "#crystal"
+        },
+        "south": {
+          "uv": [
+            7,
+            0,
+            9,
+            0
+          ],
+          "texture": "#crystal"
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            9,
+            0
+          ],
+          "texture": "#crystal"
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            9,
+            0
+          ],
+          "texture": "#crystal"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#crystal"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#crystal"
+        }
+      },
+      "name": "topo"
+    },
+    {
+      "from": [
+        2,
+        6,
+        9
+      ],
+      "to": [
+        14,
+        28,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#cloth"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cloth"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
+          "texture": "#cloth"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
+          "texture": "#cloth"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#cloth"
+        },
+        "down": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#cloth"
+        }
+      },
+      "name": "tecido"
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2,
+        0
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    }
+  }
+}

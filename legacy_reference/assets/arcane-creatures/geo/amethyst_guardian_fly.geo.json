@@ -1,0 +1,27 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.amethyst_guardian.fly",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2.2,
+        "visible_bounds_height": 2.2,
+        "visible_bounds_offset": [0, 0.8, 0]
+      },
+      "bones": [
+        {"name":"root","pivot":[0,0,0]},
+        {"name":"body","parent":"root","pivot":[0,9,0],"cubes":[{"origin":[-3.5,6,-3],"size":[7,6,6],"uv":[0,0]}]},
+        {"name":"chest_core","parent":"body","pivot":[0,9,-3.1],"cubes":[{"origin":[-1.5,8,-3.7],"size":[3,3,1],"uv":[32,0]}]},
+        {"name":"head","parent":"root","pivot":[0,14,-2],"cubes":[{"origin":[-3,12,-5],"size":[6,5,5],"uv":[0,18]}]},
+        {"name":"crown_crystal","parent":"head","pivot":[0,17,-2],"cubes":[{"origin":[-1,16,-3],"size":[2,4,2],"uv":[32,8]}]},
+        {"name":"wing_left","parent":"body","pivot":[3,10,0],"cubes":[{"origin":[3,8,-1],"size":[7,2,2],"uv":[0,32]},{"origin":[7,8,-1],"size":[4,1,2],"uv":[0,38]}]},
+        {"name":"wing_right","parent":"body","pivot":[-3,10,0],"cubes":[{"origin":[-10,8,-1],"size":[7,2,2],"uv":[0,32]},{"origin":[-11,8,-1],"size":[4,1,2],"uv":[0,38]}]},
+        {"name":"crystal_left","parent":"body","pivot":[-2,12,0],"cubes":[{"origin":[-3,11,-1],"size":[2,3,2],"uv":[40,8]}]},
+        {"name":"crystal_right","parent":"body","pivot":[2,12,0],"cubes":[{"origin":[1,11,-1],"size":[2,3,2],"uv":[40,8]}]},
+        {"name":"tail_crystal","parent":"body","pivot":[0,9,3],"cubes":[{"origin":[-1,8,3],"size":[2,3,3],"uv":[48,8]}]}
+      ]
+    }
+  ]
+}

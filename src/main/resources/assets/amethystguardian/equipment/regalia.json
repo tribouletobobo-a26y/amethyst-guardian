@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "amethystguardian:regalia"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "amethystguardian:regalia"
+      }
+    ]
+  }
+}

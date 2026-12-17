@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "I",
+    "I",
+    "B"
+  ],
+  "key": {
+    "I": "amethystguardian:refined_amethyst_ingot",
+    "B": "minecraft:bone"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_sword",
+    "count": 1
+  }
+}

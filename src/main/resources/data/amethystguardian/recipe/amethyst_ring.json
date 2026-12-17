@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " C ",
+    "I I",
+    " I "
+  ],
+  "key": {
+    "C": "amethystguardian:arcane_crystal",
+    "I": "amethystguardian:refined_amethyst_ingot"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_ring",
+    "count": 1
+  }
+}

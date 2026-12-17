@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "WCW",
+    "WBW"
+  ],
+  "key": {
+    "B": "minecraft:bone",
+    "W": "minecraft:purple_wool",
+    "C": "amethystguardian:arcane_crystal"
+  },
+  "result": {
+    "id": "amethystguardian:amethyst_standard",
+    "count": 1
+  }
+}

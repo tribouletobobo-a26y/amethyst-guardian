@@ -1,0 +1,10 @@
+CORREÇÃO v12
+
+Erro corrigido:
+HudElementRegistry usa um callback com dois parâmetros na versão Fabric API 0.169.0+26.3:
+(GuiGraphicsExtractor graphics, DeltaTracker tickCounter).
+
+O registro da HUD agora passa os dois parâmetros e encaminha o graphics ao renderizador.
+Nenhuma lógica do escudo, cargas, recarga, payload ou partículas foi alterada.
+
+Compilação ainda precisa ser executada no ambiente do usuário com JDK 25.

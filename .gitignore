@@ -1,0 +1,15 @@
+# Gradle / Loom
+.gradle/
+build/
+out/
+run/
+*.class
+# IDEs
+.idea/
+*.iml
+.vscode/
+# Python das ferramentas
+__pycache__/
+*.pyc
+# Arquivos temporários do javac
+javac.*.args

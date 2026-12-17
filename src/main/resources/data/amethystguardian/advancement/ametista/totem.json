@@ -1,0 +1,28 @@
+{
+  "parent": "amethystguardian:ametista/arcane_crystal",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:amethyst_totem"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.totem.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.totem.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:used_totem",
+      "conditions": {
+        "item": {
+          "items": "amethystguardian:amethyst_totem"
+        }
+      }
+    }
+  }
+}

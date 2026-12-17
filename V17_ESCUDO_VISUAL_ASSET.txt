@@ -1,0 +1,12 @@
+V17 — TEXTURA DO ESCUDO DE AMETISTA (ASSET)
+
+Adicionado:
+assets/amethystguardian/textures/entity/amethyst_shield_sphere.png
+
+Textura RGBA 128x128, com membrana translúcida violeta, veios luminosos e facetas cristalinas.
+É um asset pronto para a malha esférica de renderização.
+
+IMPORTANTE:
+Esta entrega ainda NÃO conecta a textura a um RenderLayer/player renderer.
+O projeto base v16 não tinha camada de renderização do escudo no jogador. A implementação da camada precisa ser adicionada e compilada contra a API exata de renderização do Minecraft 26.3.
+Não afirmar que a esfera já aparece no jogo até essa integração.

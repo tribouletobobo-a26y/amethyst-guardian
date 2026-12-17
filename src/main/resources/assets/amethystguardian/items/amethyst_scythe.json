@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "amethystguardian:item/amethyst_scythe",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}
