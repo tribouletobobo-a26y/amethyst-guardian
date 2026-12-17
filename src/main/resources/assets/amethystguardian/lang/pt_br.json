@@ -158,5 +158,9 @@
   "block.amethystguardian.polished_amethyst": "Ametista Polida",
   "block.amethystguardian.chiseled_amethyst": "Ametista Entalhada",
   "block.amethystguardian.geode_amethyst": "Bloco de Geodo",
-  "block.amethystguardian.amethyst_lantern": "Lanterna de Ametista"
+  "block.amethystguardian.amethyst_lantern": "Lanterna de Ametista",
+  "entity.amethystguardian.amethyst_skeleton": "Esqueleto de Ametista",
+  "entity.amethystguardian.geode_golem": "Golem de Geodo",
+  "entity.amethystguardian.crystal_spider": "Aranha de Cristal",
+  "entity.amethystguardian.phantom_sentinel": "Sentinela Fantasma"
 }

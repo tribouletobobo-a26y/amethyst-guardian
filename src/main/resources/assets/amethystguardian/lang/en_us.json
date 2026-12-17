@@ -158,5 +158,9 @@
   "block.amethystguardian.polished_amethyst": "Polished Amethyst",
   "block.amethystguardian.chiseled_amethyst": "Chiseled Amethyst",
   "block.amethystguardian.geode_amethyst": "Geode Block",
-  "block.amethystguardian.amethyst_lantern": "Amethyst Lantern"
+  "block.amethystguardian.amethyst_lantern": "Amethyst Lantern",
+  "entity.amethystguardian.amethyst_skeleton": "Amethyst Skeleton",
+  "entity.amethystguardian.geode_golem": "Geode Golem",
+  "entity.amethystguardian.crystal_spider": "Crystal Spider",
+  "entity.amethystguardian.phantom_sentinel": "Phantom Sentinel"
 }

@@ -1,0 +1,37 @@
+package br.com.amethystguardian.criatura;
+
+import br.com.amethystguardian.AmethystGuardianFabric;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+
+/** Registro das criaturas do Santuário do Geodo (1.8.0). Elas nascem com as salas da estrutura. */
+public final class SanctuaryCreatures {
+    private SanctuaryCreatures() {}
+
+    private static <T extends net.minecraft.world.entity.Entity> EntityType<T> registrar(String nome, EntityType.Builder<T> builder) {
+        Identifier id = Identifier.fromNamespaceAndPath(AmethystGuardianFabric.MOD_ID, nome);
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, builder.build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+    }
+
+    public static final EntityType<AmethystSkeletonEntity> AMETHYST_SKELETON = registrar("amethyst_skeleton",
+            EntityType.Builder.<AmethystSkeletonEntity>of(AmethystSkeletonEntity::new, MobCategory.MONSTER).sized(0.6F, 2.0F).clientTrackingRange(8));
+    public static final EntityType<GeodeGolemEntity> GEODE_GOLEM = registrar("geode_golem",
+            EntityType.Builder.<GeodeGolemEntity>of(GeodeGolemEntity::new, MobCategory.MONSTER).sized(1.4F, 2.6F).clientTrackingRange(10));
+    public static final EntityType<CrystalSpiderEntity> CRYSTAL_SPIDER = registrar("crystal_spider",
+            EntityType.Builder.<CrystalSpiderEntity>of(CrystalSpiderEntity::new, MobCategory.MONSTER).sized(1.3F, 0.8F).clientTrackingRange(8));
+    public static final EntityType<PhantomSentinelEntity> PHANTOM_SENTINEL = registrar("phantom_sentinel",
+            EntityType.Builder.<PhantomSentinelEntity>of(PhantomSentinelEntity::new, MobCategory.MONSTER).sized(0.8F, 2.0F).clientTrackingRange(8));
+
+    public static void init() {
+        FabricDefaultAttributeRegistry.register(AMETHYST_SKELETON, AmethystSkeletonEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(GEODE_GOLEM, GeodeGolemEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(CRYSTAL_SPIDER, CrystalSpiderEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(PHANTOM_SENTINEL, PhantomSentinelEntity.createAttributes());
+    }
+}

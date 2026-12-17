@@ -13,14 +13,24 @@ LOOT = NS + ':chests/geode_sanctuary'
 LOOT_RICH = NS + ':chests/geode_sanctuary_treasury'
 SPIRIT_NAME = '{"translate":"entity.amethystguardian.amethyst_spirit"}'
 
+ANDAR = 'a'                 # andar que está sendo gerado: os pools 'corridors'/'rooms' ganham o sufixo do andar
+POR_ANDAR = ('corridors', 'rooms')
+
+def esticar(v):
+    """salas desenhadas em 15x15 ficam com 19x19: as bordas (0, 1, 13, 14) vão para a parede; o miolo anda 2 blocos"""
+    return v if v <= 1 else v + 4 if v >= 13 else v + 2
+
 class Piece:
     def __init__(self, name, sx, sy, sz, seed=1):
         self.name, self.size = name, (sx, sy, sz)
-        self.b = {}; self.ent = []; self.rng = random.Random(seed)
+        self.b = {}; self.ent = []; self.rng = random.Random(seed); self.mapa = False; self.ao_salvar = None
     def set(self, x, y, z, name, props=None, nbt=None):
+        if self.mapa: x, z = esticar(x), esticar(z)
         sx, sy, sz = self.size
         if 0 <= x < sx and 0 <= y < sy and 0 <= z < sz: self.b[(x, y, z)] = (name, props or {}, nbt)
-    def get(self, x, y, z): return self.b.get((x, y, z), ('minecraft:air', {}, None))[0]
+    def get(self, x, y, z):
+        if self.mapa: x, z = esticar(x), esticar(z)
+        return self.b.get((x, y, z), ('minecraft:air', {}, None))[0]
     def box(self, x0, y0, z0, x1, y1, z1, name, props=None):
         for x in range(x0, x1 + 1):
             for y in range(y0, y1 + 1):
@@ -35,14 +45,15 @@ class Piece:
                 self.set(x, y, 0, wall()); self.set(x, y, sz - 1, wall())
             for z in range(sz):
                 self.set(0, y, z, wall()); self.set(sx - 1, y, z, wall())
-    def door(self, x, z, facing, w=3, h=3, pool=None, entry=False, prio=0):
-        """abre a porta na parede e põe o jigsaw no centro do chão da abertura"""
+    def door(self, x, z, facing, w=3, h=3, pool=None, entry=False, prio=0, y0=1):
+        """abre a porta na parede e põe o jigsaw no centro do chão da abertura (y0 = altura do chão da porta + 1)"""
+        if pool in POR_ANDAR: pool = pool + '_' + ANDAR
         half = w // 2
         for d in range(-half, half + 1):
-            for y in range(1, 1 + h):
+            for y in range(y0, y0 + h):
                 if facing in ('north', 'south'): self.set(x + d, y, z, 'minecraft:air')
                 else: self.set(x, y, z + d, 'minecraft:air')
-        self.set(x, 1, z, 'minecraft:jigsaw', {'orientation': facing + '_up'},
+        self.set(x, y0, z, 'minecraft:jigsaw', {'orientation': facing + '_up'},
                  {'id': 'minecraft:jigsaw', 'name': DOOR, 'target': 'minecraft:empty' if entry else DOOR,
                   'pool': 'minecraft:empty' if entry else POOL + pool, 'final_state': 'minecraft:air', 'joint': 'aligned',
                   'placement_priority': prio, 'selection_priority': prio})
@@ -51,12 +62,18 @@ class Piece:
     def cluster(self, x, y, z, facing='up', kind='amethyst_cluster'):
         self.set(x, y, z, 'minecraft:' + kind, {'facing': facing, 'waterlogged': 'false'})
     def entity(self, x, y, z, nbt):
+        if self.mapa: x, z = esticar(x), esticar(z)
         self.ent.append({'pos': [x + 0.5, float(y), z + 0.5], 'blockPos': [x, y, z], 'nbt': nbt})
     def spirit(self, x, y, z):
         self.entity(x, y, z, {'id': 'minecraft:vex', 'CustomName': SPIRIT_NAME, 'PersistenceRequired': Byte(1)})
+    def mob(self, x, y, z, kind):
+        """criaturas do santuário (1.8.0): amethyst_skeleton, geode_golem, crystal_spider, phantom_sentinel"""
+        self.entity(x, y, z, {'id': NS + ':' + kind, 'PersistenceRequired': Byte(1), 'Rotation': [Float(self.rng.uniform(0, 360)), Float(0.0)]})
     def guardian(self, x, y, z):
         self.entity(x, y, z, {'id': NS + ':amethyst_guardian', 'SanctuaryWild': Byte(1), 'PersistenceRequired': Byte(1)})
     def save(self):
+        if self.ao_salvar:
+            self.mapa = False; f = self.ao_salvar; self.ao_salvar = None; f(self)
         palette = []; idx = {}; blocks = []
         for (x, y, z), (name, props, nbt) in sorted(self.b.items()):
             key = (name, tuple(sorted(props.items())))
@@ -199,6 +216,10 @@ def coluna(p, x, z, h, base=ENTALHADA):
 
 # ======================================================================= VESTÍBULO (peça inicial)
 CAMINHO_PASSOS = 4          # quantos trechos do caminho principal até a arena
+# caminho principal com 3 andares: A (vestíbulo, trechos 1-2) -> escadaria -> B (trecho 3) -> escadaria -> C (trecho 4 e arena)
+ANDAR_DO_CAMINHO = {1: 'a', 2: 'a', 3: 'b', 4: 'c'}
+PROXIMO = {1: 'caminho_2', 2: 'escadaria_1', 3: 'escadaria_2', 4: 'arena'}
+DESNIVEL = 14               # diferença de altura entre andares
 
 def vestibulo():
     p = Piece('vestibule', 11, 7, 11, 5); w = walls(p.rng)
@@ -233,7 +254,8 @@ def caminho(i):
         p.set(0, 3, z, 'minecraft:amethyst_block'); p.cluster(1, 3, z, 'east')
         p.set(6, 3, z, 'minecraft:amethyst_block'); p.cluster(5, 3, z, 'west')
     if p.rng.random() < 0.5: p.spirit(3, 3, 10)
-    proximo = 'caminho_%d' % (i + 1) if i < CAMINHO_PASSOS else 'arena'
+    p.mob(3, 1, 14 if i % 2 else 6, 'amethyst_skeleton')
+    proximo = PROXIMO[i]
     p.door(3, 20, 'south', entry=True)
     p.door(3, 0, 'north', pool=proximo, prio=10)
     lado = 'east' if i % 2 else 'west'                           # um desvio para o labirinto em cada trecho
@@ -242,7 +264,7 @@ def caminho(i):
 
 # ======================================================================= CORREDOR
 def corridor():
-    p = Piece('corridor', 5, 6, 13, 21); w = walls(p.rng)
+    p = Piece('corridor_' + ANDAR, 5, 6, 13, 21 + ord(ANDAR)); w = walls(p.rng)
     p.shell(w, FLOOR, CEIL); faixa(p, 4)
     p.box(1, 1, 0, 3, 4, 0, 'minecraft:air'); p.box(1, 1, 12, 3, 4, 12, 'minecraft:air')
     for z in range(1, 12): p.set(2, 0, z, POLIDA if z % 3 else ENTALHADA)
@@ -252,12 +274,13 @@ def corridor():
     lustre(p, 2, 6, 1)
     if p.rng.random() < 0.5: p.set(1, 1, 5, 'minecraft:cobweb')
     caveira(p, 3, 1, 10) if p.rng.random() < 0.4 else None
+    if p.rng.random() < 0.12: p.mob(2, 1, 8, 'amethyst_skeleton')
     p.door(2, 0, 'north', entry=True); p.door(2, 12, 'south', pool='rooms')
     return p.save()
 
 # ======================================================================= ENCRUZILHADA
 def junction():
-    p = Piece('junction', 9, 7, 9, 31); w = walls(p.rng)
+    p = Piece('junction_' + ANDAR, 9, 7, 9, 31 + ord(ANDAR)); w = walls(p.rng)
     p.shell(w, FLOOR, CEIL); faixa(p, 4)
     for x in range(1, 8):                                       # estrela de ametista no piso
         for z in range(1, 8):
@@ -267,15 +290,47 @@ def junction():
     p.set(4, 1, 4, BRAZIER)
     lustre(p, 2, 4, 1); lustre(p, 6, 4, 1)
     p.spirit(4, 3, 4)
+    if p.rng.random() < 0.4: p.mob(4, 1, 6, 'geode_golem')
     p.door(4, 0, 'north', entry=True)
     p.door(8, 4, 'east', pool='corridors'); p.door(4, 8, 'south', pool='corridors'); p.door(0, 4, 'west', pool='corridors')
     return p.save()
 
 # ======================================================================= SALAS
+SALA_ALTURA = 11
+
+# criaturas de cada tipo de sala: (tipo, quantidade mín, máx)
+CRIATURAS = {'room_cage': [('amethyst_skeleton', 1, 2)], 'room_archive': [('phantom_sentinel', 1, 2)],
+             'room_treasury': [('geode_golem', 1, 1), ('amethyst_skeleton', 0, 1)], 'room_garden': [('crystal_spider', 1, 2)],
+             'room_chapel': [('phantom_sentinel', 1, 2)], 'room_crypt': [('crystal_spider', 2, 3), ('amethyst_skeleton', 1, 1)],
+             'room_alchemy': [('crystal_spider', 1, 1), ('phantom_sentinel', 0, 1)], 'room_dining': [('amethyst_skeleton', 1, 2)]}
+
+def anel(p):
+    """decora a faixa nova entre a parede e o miolo da sala (19x19): colunas nos cantos, arandelas, teias e as criaturas"""
+    sx, sy, sz = p.size
+    def livre(x, z, h=4): return all(p.get(x, y, z) == 'minecraft:air' for y in range(1, 1 + h))
+    for (x, z) in ((3, 3), (15, 3), (3, 15), (15, 15)):
+        if livre(x, z, 6): coluna(p, x, z, sy - 2)
+    for k in (6, 12):                                         # arandelas nas 4 paredes, só onde não há porta
+        for (x, z, f, wx, wz) in ((k, 1, 'south', k, 0), (k, sz - 2, 'north', k, sz - 1), (1, k, 'east', 0, k), (sx - 2, k, 'west', sx - 1, k)):
+            if p.get(wx, 3, wz) != 'minecraft:air' and livre(x, z, 3): arandela(p, x, z, f, 4)
+    for (x, z) in ((2, 2), (16, 2), (2, 16), (16, 16)):
+        if p.rng.random() < 0.5 and p.get(x, sy - 2, z) == 'minecraft:air': p.set(x, sy - 2, z, 'minecraft:cobweb')
+    base = p.name.rsplit('_', 1)[0]
+    lugares = [(x, z) for x in range(4, 15) for z in range(4, 15) if livre(x, z, 3) and p.get(x, 0, z) != 'minecraft:water']
+    p.rng.shuffle(lugares)
+    for (kind, lo, hi) in CRIATURAS.get(base, []):
+        for _ in range(p.rng.randint(lo, hi)):
+            if lugares:
+                x, z = lugares.pop(); p.mob(x, 2 if kind == 'phantom_sentinel' else 1, z, kind)
+
 def room_base(name, seed, piso=True):
-    p = Piece(name, 15, 9, 15, seed); w = walls(p.rng)
-    p.shell(w, FLOOR, CEIL); faixa(p, 5); faixa(p, 1, 'minecraft:polished_deepslate')
-    if piso: borda_piso(p)
+    """sala de 19x11x19; o conteúdo é desenhado no plano antigo de 15x15 e esticado (ver esticar)"""
+    nome = name + '_' + ANDAR
+    p = Piece(nome, 19, SALA_ALTURA, 19, seed + {'a': 0, 'b': 1000, 'c': 2000}[ANDAR]); w = walls(p.rng)
+    p.shell(w, FLOOR, CEIL); faixa(p, 6); faixa(p, 1, 'minecraft:polished_deepslate')
+    if piso:
+        piso_xadrez(p, 2, 2, 16, 16, 'minecraft:deepslate_tiles', 'minecraft:polished_deepslate'); borda_piso(p)
+    p.mapa = True; p.ao_salvar = anel
     for (x, z) in ((2, 2), (12, 2), (2, 12), (12, 12)): p.set(x, 1, z, BRAZIER)
     p.door(7, 0, 'north', entry=True)
     return p
@@ -310,7 +365,7 @@ def room_archive():                                          # biblioteca: estan
     p = room_base('room_archive', 51)
     piso_xadrez(p, 2, 2, 12, 12, POLIDA, 'minecraft:polished_deepslate')
     for z in range(2, 13):                                       # estantes nas paredes (com estantes entalhadas misturadas)
-        for y in range(1, 6):
+        for y in range(1, 8):
             if z == 7: continue
             for x, f in ((1, 'east'), (13, 'west')):
                 if p.rng.random() < 0.25: p.set(x, y, z, 'minecraft:chiseled_bookshelf', {'facing': f, **{'slot_%d_occupied' % k: 'true' if p.rng.random() < 0.6 else 'false' for k in range(6)}})
@@ -328,7 +383,7 @@ def room_archive():                                          # biblioteca: estan
     p.chest(6, 1, 13, 'north'); p.chest(8, 1, 13, 'north')
     p.spirit(5, 3, 7); p.spirit(9, 3, 7)
     lustre(p, 7, 5, 2); lustre(p, 7, 9, 2)
-    p.set(7, 8, 7, 'minecraft:amethyst_block'); p.cluster(7, 7, 7, 'down')
+    p.set(7, 9, 7, 'minecraft:amethyst_block'); p.cluster(7, 8, 7, 'down')
     return p.save()
 
 def room_treasury():                                         # tesouraria: pedestal com baú rico, montes de ouro, potes e estandartes
@@ -365,8 +420,8 @@ def room_garden():                                           # jardim de cristal
                 q = p.rng.random()
                 if q < 0.35: p.set(x, 1, z, 'minecraft:moss_carpet')
                 elif q < 0.45: p.set(x, 1, z, 'minecraft:azalea' if p.rng.random() < 0.5 else 'minecraft:flowering_azalea')
-            if p.rng.random() < 0.1: p.set(x, 8, z, 'minecraft:amethyst_block'); p.cluster(x, 7, z, 'down')
-            elif p.rng.random() < 0.04: p.set(x, 7, z, 'minecraft:spore_blossom')
+            if p.rng.random() < 0.1: p.set(x, 9, z, 'minecraft:amethyst_block'); p.cluster(x, 8, z, 'down')
+            elif p.rng.random() < 0.04: p.set(x, 9, z, 'minecraft:spore_blossom')
     for x in range(9, 12):                                       # laguinho
         for z in range(9, 12):
             p.set(x, 0, z, 'minecraft:water', {'level': '0'}); p.set(x, 1, z, 'minecraft:air')
@@ -417,7 +472,7 @@ def room_crypt():                                            # cripta: sarcófag
         if p.get(x, 1, z) == 'minecraft:air': p.set(x, 1, z, p.rng.choice(['minecraft:cobweb', 'minecraft:bone_block', 'minecraft:skeleton_skull']))
     for (x, z) in ((1, 4), (1, 10), (13, 4), (13, 10)):          # nichos com caveiras
         caveira(p, x, 2, z); p.set(x, 1, z, 'minecraft:bone_block', {'axis': 'y'})
-    for y in range(6, 8): p.set(2, y, 7, 'minecraft:cobweb'); p.set(12, y, 7, 'minecraft:cobweb')
+    for y in range(7, 10): p.set(2, y, 7, 'minecraft:cobweb'); p.set(12, y, 7, 'minecraft:cobweb')
     lustre(p, 7, 7, 2)
     p.chest(7, 1, 13, 'north')
     p.spirit(7, 3, 4)
@@ -485,7 +540,90 @@ def alcove():                                                # pequeno santuári
     p.door(3, 0, 'north', entry=True)
     return p.save()
 
-PIECES = [vestibulo()] + [caminho(i) for i in range(1, CAMINHO_PASSOS + 1)] + [arena(), corridor(), junction(), room_cage(), room_archive(), room_treasury(), room_garden(), room_chapel(), room_crypt(), room_alchemy(), room_dining(), rubble_end(), alcove()]
+
+
+# ======================================================================= ESCADARIAS (ligam os andares)
+def escada_reta(nome, de_cima, para, prio=0, seed=7):
+    """escadaria reta de 7 x 21 x 22: patamar de cima (chão y=14), rampa de 14 degraus, patamar de baixo (chão y=0).
+    de_cima=True: entra por cima e o próximo pool fica embaixo (desce); False: entra por baixo (sobe)."""
+    p = Piece(nome, 7, DESNIVEL + 7, 22, seed); w = walls(p.rng); H = DESNIVEL + 7
+    p.box(0, 0, 0, 6, H - 1, 21, 'minecraft:deepslate_tiles')
+    for x in range(7):
+        for y in range(H):
+            for z in range(22): p.set(x, y, z, w())
+    def chao(z): return DESNIVEL if z <= 3 else 0 if z >= 18 else DESNIVEL - (z - 3)
+    for z in range(1, 21):
+        f = chao(z)
+        for x in range(1, 6):
+            if 4 <= z <= 17: escada(p, x, f, z, 'north', bloco=ESC if x in (1, 5) else 'minecraft:polished_deepslate_stairs')
+            else: p.set(x, f, z, POLIDA if (x + z) % 2 else 'minecraft:polished_deepslate')
+            for y in range(f + 1, f + 6): p.set(x, y, z, 'minecraft:air')
+        for x in (0, 6):
+            if p.get(x, f + 4, z) != 'minecraft:air': p.set(x, f + 4, z, TIJOLO)
+    for z in (2, 7, 12, 17, 20):
+        f = chao(z); lanterna(p, 3, f + 5, z, True)
+    for z in (6, 11, 16):
+        f = chao(z); p.set(0, f + 2, z, 'minecraft:amethyst_block'); p.cluster(1, f + 2, z, 'east')
+    if p.rng.random() < 0.35: p.mob(3, DESNIVEL + 1, 2, 'amethyst_skeleton')
+    topo = dict(x=3, z=0, facing='north', y0=DESNIVEL + 1); baixo = dict(x=3, z=21, facing='south', y0=1)
+    entrada, saida = (topo, baixo) if de_cima else (baixo, topo)
+    p.door(entrada['x'], entrada['z'], entrada['facing'], entry=True, y0=entrada['y0'])
+    p.door(saida['x'], saida['z'], saida['facing'], pool=para, prio=prio, y0=saida['y0'])
+    return p.save()
+
+ANEL = [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (4, 5), (3, 5), (2, 5), (1, 5), (1, 4), (1, 3), (1, 2)]
+def escada_caracol(nome, de_cima, para, seed=9):
+    """escada em caracol num poço de 7 x 21 x 7: uma volta em torno de um pilar de ametista, de y=0 até y=14"""
+    H = DESNIVEL + 7; p = Piece(nome, 7, H, 7, seed); w = walls(p.rng)
+    for x in range(7):
+        for y in range(H):
+            for z in range(7): p.set(x, y, z, w())
+    for (x, z) in ANEL:
+        for y in range(1, H - 1): p.set(x, y, z, 'minecraft:air')
+    for y in range(0, H - 1):
+        for x in range(2, 5):
+            for z in range(2, 5): p.set(x, y, z, ENTALHADA if y % 4 == 0 else POLIDA)
+    for i, (x, z) in enumerate(ANEL):
+        h = 0 if i == 0 else DESNIVEL if i == 15 else i
+        for y in range(0, h): p.set(x, y, z, 'minecraft:polished_deepslate')
+        if 1 <= i <= 14:
+            nx, nz = ANEL[i + 1]; f = 'east' if nx > x else 'west' if nx < x else 'south' if nz > z else 'north'
+            escada(p, x, h, z, f)
+        else: p.set(x, h, z, POLIDA)
+    for (x, z, y) in ((3, 0, 5), (6, 3, 10), (3, 6, 15), (0, 3, 18)): p.set(x, y, z, 'minecraft:amethyst_block')
+    for (x, y, z) in ((2, 6, 2), (4, 11, 4), (2, 16, 4)): p.set(x, y, z, 'minecraft:amethyst_block')
+    for (x, z) in ((1, 1), (5, 5)): lanterna(p, x, H - 2, z, True)
+    lanterna(p, 5, H - 2, 1, True); lanterna(p, 1, H - 2, 5, True)
+    baixo = dict(x=1, z=0, facing='north', y0=1); topo = dict(x=0, z=2, facing='west', y0=DESNIVEL + 1)
+    entrada, saida = (topo, baixo) if de_cima else (baixo, topo)
+    p.door(entrada['x'], entrada['z'], entrada['facing'], w=1, entry=True, y0=entrada['y0'])
+    p.door(saida['x'], saida['z'], saida['facing'], w=1, pool=para, y0=saida['y0'])
+    return p.save()
+
+# ======================================================================= montagem das peças de todos os andares
+SALAS = {'a': [('room_archive', 3), ('room_chapel', 3), ('room_dining', 3), ('room_garden', 2), ('junction', 3)],
+         'b': [('room_cage', 3), ('room_alchemy', 3), ('room_treasury', 2), ('room_archive', 1), ('room_dining', 1), ('junction', 3)],
+         'c': [('room_crypt', 3), ('room_cage', 2), ('room_treasury', 2), ('room_garden', 1), ('room_chapel', 1), ('junction', 3)]}
+FUNCOES = {'room_cage': lambda: room_cage(), 'room_archive': lambda: room_archive(), 'room_treasury': lambda: room_treasury(),
+           'room_garden': lambda: room_garden(), 'room_chapel': lambda: room_chapel(), 'room_crypt': lambda: room_crypt(),
+           'room_alchemy': lambda: room_alchemy(), 'room_dining': lambda: room_dining(), 'junction': lambda: junction()}
+PIECES = []
+ANDAR = 'a'; PIECES.append(vestibulo())
+for i in range(1, CAMINHO_PASSOS + 1):
+    ANDAR = ANDAR_DO_CAMINHO[i]; PIECES.append(caminho(i))
+ANDAR = 'c'; PIECES.append(arena())
+for ANDAR in 'abc':
+    PIECES.append(corridor())
+    for n, _ in SALAS[ANDAR]: PIECES.append(FUNCOES[n]())
+PIECES += [escada_reta('stairs_main_1', True, 'caminho_3', prio=10, seed=201), escada_reta('stairs_main_2', True, 'caminho_4', prio=10, seed=202)]
+DESCE = {'a': 'b', 'b': 'c'}; SOBE = {'b': 'a', 'c': 'b'}
+for de, para in DESCE.items():
+    PIECES += [escada_reta('stairs_down_%s%s' % (de, para), True, 'corridors_' + para, seed=210 + ord(de)),
+               escada_caracol('spiral_down_%s%s' % (de, para), True, 'corridors_' + para, seed=220 + ord(de))]
+for de, para in SOBE.items():
+    PIECES += [escada_reta('stairs_up_%s%s' % (de, para), False, 'corridors_' + para, seed=230 + ord(de)),
+               escada_caracol('spiral_up_%s%s' % (de, para), False, 'corridors_' + para, seed=240 + ord(de))]
+PIECES += [rubble_end(), alcove()]
 
 # ======================================================================= pools, estrutura, conjunto, loot, tag
 def wj(path, obj):
@@ -497,16 +635,24 @@ def pool(name, elems, fallback='minecraft:empty'):
                                   'projection': 'rigid', 'processors': 'minecraft:empty'}} for loc, w in elems]})
 pool('start', [('vestibule', 1)])
 for i in range(1, CAMINHO_PASSOS + 1): pool('caminho_%d' % i, [('path_%d' % i, 1)])
+pool('escadaria_1', [('stairs_main_1', 1)]); pool('escadaria_2', [('stairs_main_2', 1)])
 pool('arena', [('arena', 1)])
-pool('corridors', [('corridor', 1)], POOL + 'ends')     # no limite de profundidade o jogo usa a reserva
 pool('ends', [('rubble_end', 1)])
 pool('alcoves', [('alcove', 1)])
-pool('rooms', [('room_cage', 2), ('room_archive', 3), ('room_treasury', 2), ('room_garden', 3), ('room_chapel', 2), ('room_crypt', 2), ('room_alchemy', 2), ('room_dining', 2), ('junction', 4)], POOL + 'alcoves')
+for a in 'abc':                                          # cada andar tem os seus corredores (com escadas para cima/baixo) e salas
+    esc = []
+    if a in DESCE: esc += [('stairs_down_%s%s' % (a, DESCE[a]), 1), ('spiral_down_%s%s' % (a, DESCE[a]), 1)]
+    if a in SOBE: esc += [('stairs_up_%s%s' % (a, SOBE[a]), 1), ('spiral_up_%s%s' % (a, SOBE[a]), 1)]
+    pool('corridors_' + a, [('corridor_' + a, 5)] + esc, POOL + 'ends')     # no limite de profundidade o jogo usa a reserva
+    pool('rooms_' + a, [(n + '_' + a, w) for n, w in SALAS[a]], POOL + 'alcoves')
+for velho in ('corridors', 'rooms'):
+    f = os.path.join(DATA, 'worldgen/template_pool/geode_sanctuary/%s.json' % velho)
+    if os.path.exists(f): os.remove(f)
 wj('worldgen/structure/geode_sanctuary.json', {
     'type': 'minecraft:jigsaw', 'biomes': '#' + NS + ':has_geode_sanctuary', 'step': 'underground_structures',
-    'spawn_overrides': {}, 'terrain_adaptation': 'bury', 'start_pool': POOL + 'start', 'size': 10,
-    'start_height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': -42}, 'max_inclusive': {'absolute': -20}},
-    'max_distance_from_center': 116, 'use_expansion_hack': False})
+    'spawn_overrides': {}, 'terrain_adaptation': 'bury', 'start_pool': POOL + 'start', 'size': 12,
+    'start_height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': -12}, 'max_inclusive': {'absolute': 4}},
+    'max_distance_from_center': 120, 'use_expansion_hack': False})
 wj('worldgen/structure_set/geode_sanctuary.json', {
     'structures': [{'structure': NS + ':geode_sanctuary', 'weight': 1}],
     'placement': {'type': 'minecraft:random_spread', 'spacing': 44, 'separation': 18, 'salt': 740192381}})
@@ -534,6 +680,9 @@ wj('loot_table/chests/geode_sanctuary_treasury.json', {'type': 'minecraft:chest'
         item(NS + ':amethyst_fragment', 10, 2, 5)]},
     {'rolls': 1, 'entries': [item(NS + ':geode_seal', 1)]}]})
 print('peças:', ', '.join(p.name for p in PIECES))
+_d = os.path.join(DATA, 'structure', 'geode_sanctuary'); _vivas = {p.name + '.nbt' for p in PIECES}
+for _f in os.listdir(_d):
+    if _f.endswith('.nbt') and _f not in _vivas: os.remove(os.path.join(_d, _f))      # peças antigas que não existem mais
 
 # tabelas de saque no formato do Minecraft 26.3
 import subprocess, sys as _sys

@@ -59,33 +59,48 @@ def assemble(seed, depth_max=_ST['size']):
             if done: break
         if not done: bad += 1
     return placed, boxes, ok, bad
+COR_MOB = {'amethyst_colossus': (255, 80, 80), 'vex': (120, 200, 255), 'amethyst_skeleton': (235, 235, 245),
+           'geode_golem': (255, 170, 60), 'crystal_spider': (200, 90, 255), 'phantom_sentinel': (90, 255, 200)}
+NOME_ANDAR = {0: 'Andar de cima', 1: 'Andar do meio', 2: 'Andar de baixo'}
 if __name__ == '__main__':
-    stats = []
+    stats = []; mobs = {}
     for seed in range(40):
         placed, boxes, ok, bad = assemble(seed)
         rooms = sum(1 for p in placed if p[0].startswith('room'))
-        stats.append((rooms, len(placed)))
+        stats.append((rooms, len(placed), len({round(-o[1] / 14) for n, r, o in placed if n.startswith('room')})))
         assert any(p[0] == 'arena' for p in placed), 'semente %d sem arena' % seed
-    print('salas por santuário (40 sementes): mín %d, média %.1f, máx %d; peças média %.1f' % (min(s[0] for s in stats), sum(s[0] for s in stats) / 40, max(s[0] for s in stats), sum(s[1] for s in stats) / 40))
+        for n, r, o in placed:
+            for e in PIECES[n][0]['entities']:
+                k = e['nbt']['id'].split(':')[1]; mobs[k] = mobs.get(k, 0) + 1
+    print('salas por santuário (40 sementes): mín %d, média %.1f, máx %d; peças média %.1f; andares com salas: mín %d' % (
+        min(s[0] for s in stats), sum(s[0] for s in stats) / 40, max(s[0] for s in stats), sum(s[1] for s in stats) / 40, min(s[2] for s in stats)))
+    print('criaturas por santuário (média):', {k: round(v / 40, 1) for k, v in mobs.items()})
     placed, boxes, ok, bad = assemble(int(sys.argv[1]) if len(sys.argv) > 1 else 3)
     xs = [b[0] for b in boxes] + [b[3] for b in boxes]; zs = [b[2] for b in boxes] + [b[5] for b in boxes]
-    mx, mz = min(xs), min(zs); S = 6
-    im = Image.new('RGB', ((max(xs) - mx + 3) * S, (max(zs) - mz + 3) * S + 20), (20, 20, 26)); dr = ImageDraw.Draw(im); from PIL import ImageFont; _f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 13)
+    mx, mz = min(xs), min(zs); S = 5; Wp = (max(xs) - mx + 3) * S; Hp = (max(zs) - mz + 3) * S
+    from PIL import ImageFont; _f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 16)
+    im = Image.new('RGB', (Wp * 3 + 40, Hp + 60), (20, 20, 26)); dr = ImageDraw.Draw(im)
+    def andar(y): return max(0, min(2, round(-y / 14)))
     for (name, r, o) in placed:
-        t, _ = PIECES[name]; pal = t['palette']; top = {}
-        for b in t['blocks']:
-            nm = pal[b['state']]['Name'].split(':')[1]
-            x, y, z = rot_pt(tuple(b['pos']), t['size'], r)
-            if nm != 'air' and y < t['size'][1] - 1 and y >= 1: top[(x, z)] = max(top.get((x, z), ('', -1)), (nm, y), key=lambda v: v[1])
-            elif nm == 'air' and (x, z) not in top: top[(x, z)] = ('floor', 0)
-        for (x, z), (nm, y) in top.items():
-            c = (88, 88, 96) if nm == 'floor' else COL.get(nm, (120, 120, 120))
-            X, Z = (o[0] + x - mx + 1) * S, (o[2] + z - mz + 1) * S
-            dr.rectangle((X, Z + 20, X + S - 1, Z + 20 + S - 1), fill=c)
-        for e in t['entities']:
-            x, y, z = rot_pt(tuple(e['blockPos']), t['size'], r); nm = e['nbt']['id'].split(':')[1]
-            col = {'amethyst_colossus': (255, 80, 80), 'amethyst_guardian': (80, 255, 160), 'vex': (120, 200, 255)}[nm]
-            X, Z = (o[0] + x - mx + 1) * S + S / 2, (o[2] + z - mz + 1) * S + S / 2 + 20; rr = 7 if 'colossus' in nm else 4
-            dr.ellipse((X - rr, Z - rr, X + rr, Z + rr), fill=col, outline=(0, 0, 0))
-    dr.text((6, 3), 'Santuário do Geodo (vista de cima) — vermelho: Colosso, azul: Espírito', fill=(230, 210, 255), font=_f)
+        t, _ = PIECES[name]; pal = t['palette']; sy = t['size'][1]
+        andares = {andar(o[1])} | ({andar(o[1] + 14)} if name.startswith(('stairs', 'spiral')) else set())
+        for A in andares:
+            ox = A * (Wp + 20); top = {}
+            for b in t['blocks']:
+                nm = pal[b['state']]['Name'].split(':')[1]
+                x, y, z = rot_pt(tuple(b['pos']), t['size'], r)
+                if andar(o[1] + y) != A and name.startswith(('stairs', 'spiral')): continue
+                if nm != 'air' and y < sy - 1 and y >= 1: top[(x, z)] = max(top.get((x, z), ('', -1)), (nm, y), key=lambda v: v[1])
+                elif nm == 'air' and (x, z) not in top: top[(x, z)] = ('floor', 0)
+            for (x, z), (nm, y) in top.items():
+                c = (88, 88, 96) if nm == 'floor' else COL.get(nm, (120, 120, 120))
+                if name.startswith(('stairs', 'spiral')) and nm == 'floor': c = (150, 120, 60)
+                X, Z = ox + (o[0] + x - mx + 1) * S, (o[2] + z - mz + 1) * S + 50
+                dr.rectangle((X, Z, X + S - 1, Z + S - 1), fill=c)
+            for e in t['entities']:
+                x, y, z = rot_pt(tuple(e['blockPos']), t['size'], r); nm = e['nbt']['id'].split(':')[1]
+                X, Z = ox + (o[0] + x - mx + 1) * S + S / 2, (o[2] + z - mz + 1) * S + S / 2 + 50; rr = 7 if 'colossus' in nm else 4
+                dr.ellipse((X - rr, Z - rr, X + rr, Z + rr), fill=COR_MOB.get(nm, (255, 255, 255)), outline=(0, 0, 0))
+    for A in range(3): dr.text((A * (Wp + 20) + 8, 24), NOME_ANDAR[A], fill=(230, 210, 255), font=_f)
+    dr.text((8, 3), 'Santuário do Geodo — os 3 andares vistos de cima (marrom: escadas)', fill=(255, 255, 255), font=_f)
     im.save(sys.argv[2] if len(sys.argv) > 2 else '/tmp/sanctuary.png'); print('peças:', len(placed), 'portas sem encaixe:', bad)

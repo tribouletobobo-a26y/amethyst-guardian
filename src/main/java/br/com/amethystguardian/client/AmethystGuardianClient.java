@@ -94,6 +94,15 @@ public final class AmethystGuardianClient implements ClientModInitializer {
                 br.com.amethystguardian.boss.ColossusBoss.AMETHYST_COLOSSUS,
                 AmethystColossusRenderer::new
         );
+        // criaturas do Santuário do Geodo (1.8.0)
+        EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.AMETHYST_SKELETON,
+                ctx -> new SanctuaryCreatureRenderer<>(ctx, "amethyst_skeleton", 0.5F));
+        EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.GEODE_GOLEM,
+                ctx -> new SanctuaryCreatureRenderer<>(ctx, "geode_golem", 1.1F));
+        EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.CRYSTAL_SPIDER,
+                ctx -> new SanctuaryCreatureRenderer<>(ctx, "crystal_spider", 0.8F));
+        EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.PHANTOM_SENTINEL,
+                ctx -> new SanctuaryCreatureRenderer<>(ctx, "phantom_sentinel", 0.4F));
         // Grimório: clique direito no item abre o livro-guia (somente no cliente).
         net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, world, hand) -> {
             if (world.isClientSide() && player.getItemInHand(hand).is(br.com.amethystguardian.item.WardenAmethystItems.GRIMOIRE)) {
