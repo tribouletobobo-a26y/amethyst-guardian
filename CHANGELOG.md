@@ -5,6 +5,10 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 
 ---
 
+## [1.7.3-alpha] — Corrige o erro ao entrar no mundo
+### Corrigido
+- **O jogo dava erro ao criar ou abrir um mundo** ("Components not bound yet"): o Escudo de Ametista copiava o bloqueio do escudo vanilla antes de ele existir. Agora o bloqueio está escrito no próprio mod, com os mesmos valores do escudo vanilla: 0,25 s para levantar, bloqueia 100% de frente e toma dano de durabilidade a partir de 3 de dano.
+
 ## [1.7.2-alpha] — Mundo volta a carregar
 ### Corrigido
 - **"Erros nos pacotes de dados" ao criar ou abrir um mundo.** O Minecraft 26.3 mudou o formato dos arquivos de dados, e o mod foi atualizado:
