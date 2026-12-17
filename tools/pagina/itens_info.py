@@ -292,13 +292,22 @@ São rápidos, mas têm pouca vida. Fique de costas para uma parede para não se
     # criaturas do santuário (1.8.0)
     'amethyst_skeleton': dict(
         nome='Esqueleto de Ametista', cat='Monstro', icone='amethyst_skeleton_icon', img='../img/criatura_amethyst_skeleton.png',
-        desc='Esqueleto arqueiro de ossos lilás, com **coroa de cristais**, olhos roxos acesos e um **arco de cristal**. Atira flechas de ametista de longe.',
-        attrs=[('Vida', 24), ('Dano da flecha', 5), ('Alcance', 'Uns 12 a 16 blocos'), ('Morto-vivo', 'Sim (Julgamento funciona)')],
+        desc='Esqueleto arqueiro com **coroa de cristais**, **coração de cristal** aceso entre as costelas, capa rasgada, aljava de flechas de cristal e um **arco de cristal**. Mantém distância e atira mirando na sua frente.',
+        attrs=[('Vida', 24), ('Dano da flecha', 5), ('Rajada', '3 flechas de 4 a cada ~10 s'), ('Coronhada', '3 e empurra'), ('Distância', 'Fica a 7–14 blocos'), ('Morto-vivo', 'Sim (Julgamento funciona)')],
         corpo='''## Onde aparece
 Em todos os andares do [Santuário do Geodo](santuario.html): nas **prisões** e **refeitórios** (1 a 2), no **caminho principal**, às vezes nos **corredores** e no topo das **escadarias**.
 
+## Como ele luta
+- **Distância:** fica a uns 7 a 14 blocos. Enquanto recarrega anda de lado, e recua se você se aproxima.
+- **Mira na frente:** se você corre em linha reta, a flecha vai onde você vai estar.
+- **Rajada:** quando ele pega **três flechas** da aljava e o coração brilha, vem um leque de 3 flechas.
+- **Colado nele:** ou **salta para trás** e atira logo em seguida, ou dá uma **coronhada** com o arco que empurra.
+- Quando apanha, chama os outros esqueletos por perto.
+
 ## Como lidar
-Ele puxa o arco antes de atirar: quando ele mirar, saia da frente ou levante o escudo. Chegue perto por trás de colunas e estantes, que cortam a mira dele.
+- Mude de direção quando ele soltar a corda; correr reto é o pior que dá para fazer.
+- Use o escudo na rajada.
+- Colunas e estantes cortam a mira e o fazem vir atrás de você: espere atrás de uma e ataque quando ele virar a quina.
 
 ## O que solta
 0 a 2 ossos, 0 a 2 fragmentos de ametista e, às vezes, um [Fragmento de Ametista](item-amethyst_fragment.html).''',

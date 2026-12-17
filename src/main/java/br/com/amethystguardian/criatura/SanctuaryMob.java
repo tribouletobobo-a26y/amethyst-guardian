@@ -44,11 +44,16 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
         }
     }
 
-    /** true para quem tem as animações extras run/leap/summon. */
-    protected boolean animacoesExtras() { return false; }
+    /** true para quem tem a animação "run" (correndo). */
+    protected boolean corre() { return false; }
+
+    /** Animações a mais que o servidor dispara com triggerAnim("attack", nome). */
+    protected String[] animacoesExtras() { return new String[0]; }
 
     @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) { CreatureAnims.registrar(this, nome, controllers, animacoesExtras()); }
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        CreatureAnims.registrar(this, nome, controllers, corre(), animacoesExtras());
+    }
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() { return geoCache; }

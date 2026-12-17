@@ -50,7 +50,8 @@ public class CrystalSpiderEntity extends SanctuaryMob {
                 .add(Attributes.ARMOR, 3.0D).add(Attributes.MOVEMENT_SPEED, 0.32D).add(Attributes.FOLLOW_RANGE, 24.0D);
     }
 
-    @Override protected boolean animacoesExtras() { return true; }
+    @Override protected boolean corre() { return true; }
+    @Override protected String[] animacoesExtras() { return new String[] {"leap", "summon"}; }
 
     @Override
     protected void registerGoals() {
