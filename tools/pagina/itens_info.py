@@ -314,13 +314,20 @@ Em todos os andares do [Santuário do Geodo](santuario.html): nas **prisões** e
         ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
     'geode_golem': dict(
         nome='Guardião de Geodo', cat='Monstro', icone='geode_golem_icon', img='../img/criatura_geode_golem.png',
-        desc='Fera de quatro patas, baixa e larga, que carrega um **geodo aberto nas costas**: basalto liso por fora, anel de calcita e um aglomerado de cristais de ametista no meio. Lenta, mas cada pisão joga você longe.',
-        attrs=[('Vida', 90), ('Dano', 11), ('Armadura', 10), ('Empurrão', 'Forte'), ('Resistência a empurrão', 'Total')],
+        desc='Cavaleiro de pedra **baixo e largo**, de armadura de ametista com **frisos de ouro em espiral**, chifres de calcita e um **olho de cristal** no visor. Carrega um **escudo-torre de geodo** e uma **manopla de cristal**.',
+        attrs=[('Vida', 90), ('Soco', 11), ('Empurrão de escudo', '5 e joga longe'), ('Pancada no chão', 'até 9, em área'), ('Armadura', 10), ('Resistência a empurrão', 'Total')],
         corpo='''## Onde aparece
 Protege as **tesourarias** e às vezes as **encruzilhadas** do [Santuário do Geodo](santuario.html).
 
+## Como ele luta
+- **Soco e empurrão:** soca duas vezes com a manopla e na terceira empurra você com o escudo.
+- **Pancada no chão:** a cada uns 12 segundos ele **ergue os dois punhos** e bate no chão. Acerta quem está a até 4 blocos e joga para cima.
+- **Escudo:** quando leva flechas, ou às vezes quando você bate de frente, **levanta o escudo** por 2 segundos. Nesse tempo os tiros de frente não fazem nada e os golpes de frente perdem 80% do dano.
+
 ## Como lidar
-Ele empina nas patas de trás antes de pisar com força: recue nessa hora e ataque logo depois. Lute longe de buracos e de lava, porque o golpe empurra muito. Arcos e magia funcionam bem.
+- **Pule** na hora em que ele descer os punhos: quem está no ar não leva a pancada.
+- Com o escudo levantado, **dê a volta**: pelos lados e por trás ele leva o dano inteiro.
+- Não adianta ficar só no arco: ele avança com o escudo na frente.
 
 ## O que solta
 2 a 5 fragmentos de ametista, 1 a 3 calcitas, 1 a 2 [Fragmentos de Ametista](item-amethyst_fragment.html) e, às vezes, uma [Barra de Ametista Refinada](item-refined_amethyst_ingot.html).''',

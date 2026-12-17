@@ -4,7 +4,7 @@ from PIL import Image
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ovo_base.png')
 TEX = os.path.join(RAIZ, 'src/main/resources/assets/amethystguardian/textures/item')
-CORES = {'amethyst_skeleton': ('dcd5e6', 'a982e0', '4e4558'), 'geode_golem': ('e6e6df', '5e566b', '8d6acc'),
+CORES = {'amethyst_skeleton': ('dcd5e6', 'a982e0', '4e4558'), 'geode_golem': ('ebc65e', '372a45', '8d6acc'),
          'crystal_spider': ('8d6acc', '3d3547', 'c7a5f0'), 'phantom_sentinel': ('5a3896', 'd0c8ef', '24133c'),
          'amethyst_mite': ('b48cf0', '2b2535', 'e6d2ff')}
 def hx(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))

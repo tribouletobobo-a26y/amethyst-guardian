@@ -29,7 +29,7 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         boolean ferido = super.hurtServer(level, source, amount);
-        if (ferido && this.isAlive()) this.triggerAnim("attack", "hit");
+        if (ferido && this.isAlive() && animaDano()) this.triggerAnim("attack", "hit");
         return ferido;
     }
 
@@ -43,6 +43,9 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
             if (golpe != ultimoGolpe) ultimoGolpe = golpe;
         }
     }
+
+    /** false enquanto a criatura não deve tocar "hit" ao levar dano (ex.: segurando o escudo). */
+    protected boolean animaDano() { return true; }
 
     /** true para quem tem a animação "run" (correndo). */
     protected boolean corre() { return false; }
