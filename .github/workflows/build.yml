@@ -74,6 +74,36 @@ jobs:
           name: oBobo_kk-${{ steps.jar.outputs.version }}
           path: dist/*.jar
 
+      # Liga um servidor de teste com o mod, cria um mundo e lê o registro: se algum arquivo de dados
+      # (estrutura, loot, receita, conquista, tag...) tiver erro, a etapa falha e a versão NÃO é publicada.
+      - name: Testar o mundo (servidor de teste)
+        run: |
+          mkdir -p run && echo "eula=true" > run/eula.txt
+          printf 'level-seed=740192381\nonline-mode=false\nspawn-protection=0\n' > run/server.properties
+          (./gradlew runServer --no-daemon > server.log 2>&1 &)
+          for i in $(seq 1 120); do
+            sleep 5
+            if grep -qE 'Done \(|Failed to load datapacks|Errors in currently selected data packs|Exception in server tick loop|Crash report' server.log; then break; fi
+          done
+          sleep 5; pkill -f 'net.fabricmc' || true; pkill -f GradleWorkerMain || true; sleep 3
+          tail -n 40 server.log
+          python3 - <<'PY'
+          import re, sys
+          L = open('server.log', encoding='utf-8', errors='replace').read().splitlines()
+          ruins = []
+          for i, l in enumerate(L):
+              if re.search(r'(/ERROR\]|/WARN\].*(amethystguardian|Couldn|Failed|parse|Unknown|Invalid|No key)|Exception|Errors in currently|Failed to load datapacks)', l) and not re.search(r'Ambiguity between|Unable to load the|realms|Narrator|OpenAL|joystick|Authentication', l):
+                  ruins.append('\n'.join(L[i:i + 4]))
+          ok = any('Done (' in l for l in L)
+          print('mundo criado:', ok, '| avisos/erros:', len(ruins))
+          for k in range(0, min(len(ruins), 100), 10):
+              msg = '\n\n'.join(ruins[k:k + 10])[:9000].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              print('::error title=Erro ao carregar o mundo::' + msg)
+          if not ok and not ruins:
+              msg = '\n'.join(L[-60:])[:9000].replace('%', '%25').replace('\n', '%0A'); print('::error title=Servidor não terminou::' + msg)
+          sys.exit(0 if ok and not any('ERROR' in r or 'Exception' in r or 'Errors in' in r for r in ruins) else 1)
+          PY
+
       - name: Precisa publicar?
         id: pub
         env:
