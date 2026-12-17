@@ -748,10 +748,10 @@ wj('worldgen/structure/geode_sanctuary.json', {
     # (1.8.7) as criaturas voltam a nascer dentro das peças do santuário (como os blazes na fortaleza do Nether):
     # o jogo usa esta lista no lugar dos monstros normais. As que nascem assim somem quando o jogador vai para longe.
     'spawn_overrides': {'monster': {'bounding_box': 'piece', 'spawns': [
-        {'type': NS + ':amethyst_skeleton', 'weight': 40, 'minCount': 1, 'maxCount': 2},
-        {'type': NS + ':crystal_spider', 'weight': 25, 'minCount': 1, 'maxCount': 2},
-        {'type': NS + ':phantom_sentinel', 'weight': 15, 'minCount': 1, 'maxCount': 1},
-        {'type': NS + ':geode_golem', 'weight': 6, 'minCount': 1, 'maxCount': 1}]}},
+        {'type': NS + ':amethyst_skeleton', 'weight': 40, 'count': {'type': 'minecraft:uniform', 'min_inclusive': 1, 'max_inclusive': 2}},
+        {'type': NS + ':crystal_spider', 'weight': 25, 'count': {'type': 'minecraft:uniform', 'min_inclusive': 1, 'max_inclusive': 2}},
+        {'type': NS + ':phantom_sentinel', 'weight': 15, 'count': 1},
+        {'type': NS + ':geode_golem', 'weight': 6, 'count': 1}]}},
     'terrain_adaptation': 'bury', 'start_pool': POOL + 'start', 'size': 16,
     'start_height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': -12}, 'max_inclusive': {'absolute': 4}},
     'max_distance_from_center': 116, 'use_expansion_hack': False})
