@@ -25,8 +25,8 @@ public final class SanctuaryTest {
         for (int i = 0; i < lugares.length; i++) {
             int x = lugares[i][0], z = lugares[i][1];
             // o /place só funciona em chunks carregados: carrega (e gera) a área toda antes
-            for (int cx = (x - 136) >> 4; cx <= (x + 136) >> 4; cx++)
-                for (int cz = (z - 136) >> 4; cz <= (z + 136) >> 4; cz++) level.getChunk(cx, cz);
+            for (int cx = (x - 176) >> 4; cx <= (x + 176) >> 4; cx++)
+                for (int cz = (z - 176) >> 4; cz <= (z + 176) >> 4; cz++) level.getChunk(cx, cz);
             System.out.println("[TESTE SANTUARIO] area carregada " + (i + 1));
             server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
                     "place structure amethystguardian:geode_sanctuary " + x + " 0 " + z);

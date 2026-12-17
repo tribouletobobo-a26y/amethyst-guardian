@@ -363,7 +363,7 @@ def corridor():
         for x in (0, 4):
             if p.get(x, 1, z) in PEDRA_PAREDE: p.set(x, 1, z, RACHADO if p.rng.random() < 0.25 else TIJOLO)
             if p.get(x, 4, z) in PEDRA_PAREDE: p.set(x, 4, z, POLIDA)
-    if p.rng.random() < 0.12: p.mob(2, 1, 8, 'amethyst_skeleton')
+    if p.rng.random() < 0.06: p.mob(2, 1, 8, 'amethyst_skeleton')
     p.door(2, 0, 'north', entry=True); p.door(2, 12, 'south', pool='rooms')
     return p.save()
 
@@ -378,8 +378,8 @@ def junction():
     for (x, z) in ((2, 2), (6, 2), (2, 6), (6, 6)): coluna(p, x, z, 5)
     p.set(4, 1, 4, BRAZIER)
     lustre(p, 2, 4, 1); lustre(p, 6, 4, 1)
-    p.spirit(4, 3, 4)
-    if p.rng.random() < 0.4: p.mob(4, 1, 6, 'geode_golem')
+    if p.rng.random() < 0.5: p.spirit(4, 3, 4)
+    if p.rng.random() < 0.15: p.mob(4, 1, 6, 'geode_golem')
     p.door(4, 0, 'north', entry=True)
     p.door(8, 4, 'east', pool='corridors'); p.door(4, 8, 'south', pool='corridors'); p.door(0, 4, 'west', pool='corridors')
     arquitetura(p, lampadas=4, pilastras=0, teto=False)
@@ -389,10 +389,10 @@ def junction():
 SALA_ALTURA = 11
 
 # criaturas de cada tipo de sala: (tipo, quantidade mín, máx)
-CRIATURAS = {'room_cage': [('amethyst_skeleton', 1, 2)], 'room_archive': [('phantom_sentinel', 1, 2)],
-             'room_treasury': [('geode_golem', 1, 1), ('amethyst_skeleton', 0, 1)], 'room_garden': [('crystal_spider', 1, 2)],
-             'room_chapel': [('phantom_sentinel', 1, 2)], 'room_crypt': [('crystal_spider', 2, 3), ('amethyst_skeleton', 1, 1)],
-             'room_alchemy': [('crystal_spider', 1, 1), ('phantom_sentinel', 0, 1)], 'room_dining': [('amethyst_skeleton', 1, 2)]}
+CRIATURAS = {'room_cage': [('amethyst_skeleton', 1, 1)], 'room_archive': [('phantom_sentinel', 0, 1)],
+             'room_treasury': [('geode_golem', 1, 1)], 'room_garden': [('crystal_spider', 0, 1)],
+             'room_chapel': [('phantom_sentinel', 1, 1)], 'room_crypt': [('crystal_spider', 1, 2), ('amethyst_skeleton', 0, 1)],
+             'room_alchemy': [('crystal_spider', 0, 1)], 'room_dining': [('amethyst_skeleton', 0, 1)]}
 
 def anel(p):
     """decora a faixa nova entre a parede e o miolo da sala (19x19): colunas nos cantos, arandelas, teias e as criaturas"""
@@ -658,7 +658,7 @@ def escada_reta(nome, de_cima, para, prio=0, seed=7):
         f = chao(z); lanterna(p, 3, f + 5, z, True)
     for z in (6, 11, 16):
         f = chao(z); p.set(0, f + 2, z, 'minecraft:amethyst_block'); p.cluster(1, f + 2, z, 'east')
-    if p.rng.random() < 0.35: p.mob(3, DESNIVEL + 1, 2, 'amethyst_skeleton')
+    if p.rng.random() < 0.15: p.mob(3, DESNIVEL + 1, 2, 'amethyst_skeleton')
     topo = dict(x=3, z=0, facing='north', y0=DESNIVEL + 1); baixo = dict(x=3, z=21, facing='south', y0=1)
     entrada, saida = (topo, baixo) if de_cima else (baixo, topo)
     p.door(entrada['x'], entrada['z'], entrada['facing'], entry=True, y0=entrada['y0'])

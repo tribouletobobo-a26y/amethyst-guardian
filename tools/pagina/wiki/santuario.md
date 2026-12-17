@@ -41,14 +41,14 @@ As salas têm **19×19 blocos e 11 de altura**. Desde a 1.8.5 todas têm acabame
 
 | Sala | O que tem | Criaturas |
 |---|---|---|
-| **Prisão** | Cela central com um **cristal selado**, celas pequenas nas paredes com correntes, ossos e caveiras, baú, atril e barril | 1 a 2 Esqueletos |
-| **Biblioteca** | Paredes de estantes (com estantes entalhadas), estantes centrais com velas, mesas de leitura com bancos, mesa de encantamento, atril e 2 baús | 1 a 2 Sentinelas |
-| **Tesouraria** | Pedestal com o **baú rico**, montes de ouro, potes decorados, trono, estandartes, 4 lustres e 2 baús | 1 Guardião de Geodo e às vezes 1 Esqueleto |
-| **Jardim de Cristal** | Musgo, azaleias, flor de esporos, **laguinho** com borda de geodo, brotos e aglomerados de ametista e cristal gigante no centro | 1 a 2 Aranhas |
-| **Capela** | Fileiras de **bancos**, tapete até o altar, presbitério entalhado com velas e estandartes, **vitrais roxos** e lustres | 1 a 2 Sentinelas |
-| **Cripta** | 4 **sarcófagos** de ametista com velas, nichos com caveiras e ossos, teias, lustre e baú | 2 a 3 Aranhas e 1 Esqueleto |
-| **Laboratório** | Bancada com **suportes de poção**, velas e potes, caldeirões com água, prateleiras de parede, barris e baú | 1 Aranha e às vezes 1 Sentinela |
-| **Refeitório** | **Mesa comprida** com bancos, bolos com vela, fornos e defumadores, barris empilhados, prateleira e 3 lustres | 1 a 2 Esqueletos |
+| **Prisão** | Cela central com um **cristal selado**, celas pequenas nas paredes com correntes, ossos e caveiras, baú, atril e barril | 1 Esqueleto |
+| **Biblioteca** | Paredes de estantes (com estantes entalhadas), estantes centrais com velas, mesas de leitura com bancos, mesa de encantamento, atril e 2 baús | até 1 Sentinela |
+| **Tesouraria** | Pedestal com o **baú rico**, montes de ouro, potes decorados, trono, estandartes, 4 lustres e 2 baús | 1 Guardião de Geodo |
+| **Jardim de Cristal** | Musgo, azaleias, flor de esporos, **laguinho** com borda de geodo, brotos e aglomerados de ametista e cristal gigante no centro | até 1 Aranha |
+| **Capela** | Fileiras de **bancos**, tapete até o altar, presbitério entalhado com velas e estandartes, **vitrais roxos** e lustres | 1 Sentinela |
+| **Cripta** | 4 **sarcófagos** de ametista com velas, nichos com caveiras e ossos, teias, lustre e baú | 1 a 2 Aranhas e às vezes 1 Esqueleto |
+| **Laboratório** | Bancada com **suportes de poção**, velas e potes, caldeirões com água, prateleiras de parede, barris e baú | às vezes 1 Aranha |
+| **Refeitório** | **Mesa comprida** com bancos, bolos com vela, fornos e defumadores, barris empilhados, prateleira e 3 lustres | às vezes 1 Esqueleto |
 
 | Peça | O que tem |
 |---|---|
