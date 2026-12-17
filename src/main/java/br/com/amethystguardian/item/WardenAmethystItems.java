@@ -124,6 +124,19 @@ public final class WardenAmethystItems {
              "block_sound": {"sound_id": "minecraft:item.shield.block"},
              "disabled_sound": {"sound_id": "minecraft:item.shield.break"}}""";
 
+    /** Tenta o bloqueio completo; se o formato do jogo mudar, cai para versões mais simples em vez de travar o mundo. */
+    private static <T> T bloqueioDoEscudo(net.minecraft.core.component.DataComponentType<T> tipo, net.minecraft.core.HolderLookup.Provider registros) {
+        String[] tentativas = {BLOQUEIO_DO_ESCUDO,
+                "{\"block_delay_seconds\": 0.25, \"damage_reductions\": [{\"base\": 0.0, \"factor\": 1.0}], \"item_damage\": {\"threshold\": 3.0, \"base\": 1.0, \"factor\": 1.0}}",
+                "{}"};
+        RuntimeException erro = null;
+        for (String json : tentativas) {
+            try { return componente(tipo, json, registros); }
+            catch (RuntimeException e) { erro = e; br.com.amethystguardian.AmethystGuardianFabric.LOGGER.warn("Escudo de Ametista: bloqueio não leu ({}), tentando versão mais simples", e.getMessage()); }
+        }
+        throw erro;
+    }
+
     /** Lê o componente do texto JSON na hora em que os registros do jogo já existem (carregamento dos dados do mundo). */
     private static <T> T componente(net.minecraft.core.component.DataComponentType<T> tipo, String json, net.minecraft.core.HolderLookup.Provider registros) {
         var ops = net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, registros);
@@ -132,7 +145,7 @@ public final class WardenAmethystItems {
 
     /** Escudo de Ametista: mesmo bloqueio do escudo comum + reflexo de cristal no atacante. */
     public static final Item AMETHYST_SHIELD = simple("amethyst_shield", new Item.Properties().durability(820)
-            .delayedComponent(DataComponents.BLOCKS_ATTACKS, ctx -> componente(DataComponents.BLOCKS_ATTACKS, BLOQUEIO_DO_ESCUDO, ctx)));
+            .delayedComponent(DataComponents.BLOCKS_ATTACKS, ctx -> bloqueioDoEscudo(DataComponents.BLOCKS_ATTACKS, ctx)));
     /** Totem de Ametista: funciona como o Totem da Imortalidade, com explosão de cristais. */
     public static final Item AMETHYST_TOTEM = simple("amethyst_totem", new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)
             .component(DataComponents.DEATH_PROTECTION, net.minecraft.world.item.component.DeathProtection.TOTEM_OF_UNDYING));
