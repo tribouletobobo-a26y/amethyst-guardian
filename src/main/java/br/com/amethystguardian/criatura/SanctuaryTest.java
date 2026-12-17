@@ -24,8 +24,8 @@ public final class SanctuaryTest {
         int[][] lugares = {{2000, 2000}, {-3000, 1500}, {800, -2500}};
         for (int i = 0; i < lugares.length; i++) {
             int x = lugares[i][0], z = lugares[i][1];
-            int r = server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
-                    "place structure amethystguardian:geode_sanctuary " + x + " 0 " + z) == null ? 0 : 1;
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+                    "place structure amethystguardian:geode_sanctuary " + x + " 0 " + z);
             AABB area = new AABB(x - 160, -64, z - 160, x + 160, 120, z + 160);
             int colossos = level.getEntities(ColossusBoss.AMETHYST_COLOSSUS, area, e -> true).size();
             int esqueletos = level.getEntities(SanctuaryCreatures.AMETHYST_SKELETON, area, e -> true).size();
