@@ -180,8 +180,31 @@ def lanterna_modelo(pendurada):
                    'faces': {'east': {'uv': [12, 0, 15, 6], 'texture': '#l'}, 'west': {'uv': [12, 0, 15, 6], 'texture': '#l'}}})
     return {'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'l': t, 'particle': t}, 'elements': el}
 
+USUARIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usuario')   # arte enviada pelo autor: usada sem alterar
+ICONES_USUARIO = {'amethyst_bricks': 'icone_bricks', 'polished_amethyst': 'icone_polished', 'chiseled_amethyst': 'icone_chiseled',
+                  'geode_amethyst': 'icone_geode', 'amethyst_brick_slab': 'icone_slab', 'amethyst_lantern': 'icone_lantern',
+                  'amethyst_standard': 'icone_standard'}
+
+def texturas_usuario():
+    import shutil
+    for n in ('amethyst_bricks', 'polished_amethyst', 'chiseled_amethyst', 'geode_amethyst'):
+        f = os.path.join(USUARIO, n + '.png')
+        if os.path.exists(f): shutil.copy(f, os.path.join(A, 'textures/block', n + '.png'))
+
+def icones_usuario():
+    import shutil
+    for n, f in ICONES_USUARIO.items():
+        f = os.path.join(USUARIO, f + '.png')
+        if os.path.exists(f): shutil.copy(f, os.path.join(A, 'textures/item', n + '.png'))
+    # lanterna: no inventário aparece o desenho 2D (como a lanterna vanilla); na mão/no chão, o modelo 3D
+    wj(A, 'models/item/amethyst_lantern_icon.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': NS + ':item/amethyst_lantern'}})
+    wj(A, 'items/amethyst_lantern.json', {'model': {'type': 'minecraft:select', 'property': 'minecraft:display_context',
+        'cases': [{'when': ['gui', 'ground', 'fixed'], 'model': {'type': 'minecraft:model', 'model': NS + ':item/amethyst_lantern_icon'}}],
+        'fallback': {'type': 'minecraft:model', 'model': NS + ':block/amethyst_lantern'}}})
+
 def icones():
     """ícones isométricos (só para a wiki/site) em textures/item/<bloco>.png"""
+    texturas_usuario()
     def iso(face_top, face_side, nome, meia=False, escada=False):
         S = 64; out = Image.new('RGBA', (S, S))
         top = face_top.resize((16, 16)); side = face_side.resize((16, 16))
@@ -209,6 +232,7 @@ def icones():
     lt = T('amethyst_lantern'); ic = Image.new('RGBA', (16, 16)); ic.paste(lt.crop((0, 0, 6, 8)).resize((8, 10), Image.NEAREST), (4, 5))
     ic.paste(lt.crop((6, 0, 12, 2)).resize((6, 2), Image.NEAREST), (5, 3)); ic.paste(lt.crop((12, 0, 15, 4)), (6, 0))
     ic.save(os.path.join(A, 'textures/item', 'amethyst_lantern.png'))
+    icones_usuario()
 
 if __name__ == '__main__':
     gerar(); print('blocos decorativos gerados:', ', '.join(NOMES))

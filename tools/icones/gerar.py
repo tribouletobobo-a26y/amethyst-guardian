@@ -13,6 +13,7 @@ TEX = os.path.join(ASSETS, 'textures/item')
 
 if __name__ == '__main__':
     for item, cel in MAPA.items():
+        if item == 'amethyst_standard': continue        # o estandarte usa o desenho novo de tools/blocos/usuario (1.7.7)
         shutil.copy(os.path.join(AQUI, 'final', cel + '.png'), os.path.join(TEX, item + '.png'))
     v3 = {**armas.gerar(), **armaduras.gerar()}
     faltam = ['abyssal_greatsword', 'stellar_edge', 'regalia_boots']

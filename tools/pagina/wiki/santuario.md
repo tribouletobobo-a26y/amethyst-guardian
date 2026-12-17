@@ -25,15 +25,19 @@ O **Santuário do Geodo** é uma estrutura **subterrânea** gerada com o mundo, 
 
 | Sala | O que tem |
 |---|---|
-| **Vestíbulo** (início) | Salão com pilares, braseiro e um baú; dá no caminho principal e em três corredores |
-| **Caminho principal** | 4 trechos longos com cristais, às vezes um Espírito, e um desvio para o labirinto em cada um |
-| **Arena** (fim do caminho, 25×14×25) | Cúpula de ladrilhos de ardósia, anel de calcita, pilares com braseiros, cristais gigantes nas paredes, o **Colosso adormecido** e o **Altar de Ametista** com estandartes |
-| **Corredor** | Cristais nas paredes e no teto |
-| **Encruzilhada** | Quatro pilares, braseiro e um **Espírito de Ametista** de guarda; abre três caminhos |
-| **Cela** | Um **cristal de ametista** selado atrás de grades de ferro, baú e atril |
-| **Arquivo** | Estantes, atril, 2 baús e 2 **Espíritos** |
-| **Tesouraria** | Pedestal com o **baú rico**, trono, estandartes, 2 baús e 3 **Espíritos** |
-| **Jardim de Cristal** | Brotos e aglomerados de ametista, cristal gigante no centro e musgo |
+| **Vestíbulo** (início) | Piso em xadrez, 4 colunas entalhadas, **fonte de geodo** no centro com lustre, baú, barril, estandartes e arandelas; dá no caminho principal e em três corredores |
+| **Caminho principal** | 4 trechos longos com **passadeira roxa**, colunas, arandelas, lustres e cristais; às vezes um Espírito e um desvio para o labirinto em cada um |
+| **Arena** (fim do caminho, 25×14×25) | Cúpula de ladrilhos de ardósia, anel de calcita, pilares com braseiros, cristais gigantes, **lustres de corrente longa**, tapete até o **Altar de Ametista**, o **Colosso adormecido** e estandartes |
+| **Corredor** | Piso polido, cristais nas paredes, lustre no meio; às vezes teias e caveiras |
+| **Encruzilhada** | **Estrela de ametista** no piso, quatro colunas, braseiro, 2 lustres e um **Espírito** de guarda; abre três caminhos |
+| **Prisão** | Cela central com um **cristal selado**, celas pequenas nas paredes com correntes, ossos e caveiras, baú, atril e barril |
+| **Biblioteca** | Paredes de estantes (com estantes entalhadas), estantes centrais com velas, mesas de leitura com bancos, mesa de encantamento, atril, 2 baús e 2 **Espíritos** |
+| **Tesouraria** | Pedestal com o **baú rico**, montes de ouro, potes decorados, trono, estandartes, 4 lustres, 2 baús e 3 **Espíritos** |
+| **Jardim de Cristal** | Musgo, azaleias, flor de esporos, **laguinho** com borda de geodo, brotos e aglomerados de ametista e cristal gigante no centro |
+| **Capela** (nova) | Fileiras de **bancos**, tapete até o altar, presbitério entalhado com velas e estandartes, **vitrais roxos** e lustres |
+| **Cripta** (nova) | 4 **sarcófagos** de ametista com velas, nichos com caveiras e ossos, teias, lustre, baú e um **Espírito** |
+| **Laboratório** (novo) | Bancada com **suportes de poção**, velas e potes, caldeirões com água, prateleiras de parede, barris e baú |
+| **Refeitório** (novo) | **Mesa comprida** com bancos, bolos com vela, fornos e defumadores, barris empilhados, prateleira e 3 lustres |
 | **Pequeno santuário** | Final de caminho com baú e braseiros |
 | **Desmoronamento** | Final de corredor com entulho e um cristal |
 

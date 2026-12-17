@@ -3,7 +3,7 @@ titulo: Blocos
 grupo: Itens
 ordem: 7
 icone: amethyst_brazier
-resumo: Altar, Pilar, Braseiro, Estandarte e Trono de Ametista: o que cada bloco faz e as receitas.
+resumo: Altar, Pilar, Braseiro, Estandarte, Trono e os blocos de construção de ametista: o que cada bloco faz e as receitas.
 ---
 | Bloco | O que faz |
 |---|---|
@@ -14,3 +14,19 @@ resumo: Altar, Pilar, Braseiro, Estandarte e Trono de Ametista: o que cada bloco
 | {{icone:amethyst_throne}} **Trono de Ametista** | **Clique direito para sentar** (agache para levantar). Ao sentar: Regeneração e som de ressonância |
 
 <div class="recipes" markdown="0">{{receita:amethyst_altar}}{{receita:amethyst_pillar}}{{receita:amethyst_brazier}}{{receita:amethyst_standard}}{{receita:amethyst_throne}}</div>
+
+## Blocos de construção (1.7.7)
+
+São os blocos usados na decoração dos santuários. Todos pedem **picareta** e soltam o próprio bloco.
+
+| Bloco | Como fazer |
+|---|---|
+| {{icone:amethyst_bricks}} **Tijolos de Ametista** | 4 Blocos de Ametista em quadrado → 4 tijolos |
+| {{icone:amethyst_brick_stairs}} **Escada de Tijolos de Ametista** | 6 tijolos em escada → 4 escadas |
+| {{icone:amethyst_brick_slab}} **Laje de Tijolos de Ametista** | 3 tijolos em linha → 6 lajes |
+| {{icone:polished_amethyst}} **Ametista Polida** | 4 tijolos em quadrado → 4 polidas |
+| {{icone:chiseled_amethyst}} **Ametista Entalhada** | 2 lajes uma sobre a outra → 1 entalhada |
+| {{icone:geode_amethyst}} **Bloco de Geodo** | Bloco de Ametista no meio, calcita nos lados e basalto liso nos cantos → 4 blocos |
+| {{icone:amethyst_lantern}} **Lanterna de Ametista** | 8 pepitas de ferro em volta de 1 fragmento de ametista. Luz 15, pode ficar pendurada |
+
+<div class="recipes" markdown="0">{{receita:amethyst_bricks}}{{receita:amethyst_brick_stairs}}{{receita:amethyst_brick_slab}}{{receita:polished_amethyst}}{{receita:chiseled_amethyst}}{{receita:geode_amethyst}}{{receita:amethyst_lantern}}</div>

@@ -207,6 +207,14 @@ ITENS = {
                             attrs=[('Sentar', 'Clique direito'), ('Levantar', 'Agachar')],
                             uso='Ao sentar, você ganha **Regeneração** e ouve a ressonância do cristal. Dá a conquista **Majestade**.',
                             ver=[('blocos.html', 'Blocos')]),
+    # blocos de construção (1.7.7)
+    'amethyst_bricks': dict(cat='Bloco de construção', desc='Tijolos de ametista. Base das escadas, lajes e da ametista polida.', attrs=[('Ferramenta', 'Picareta'), ('Resistência', '6')], uso='Aparecem nas faixas das paredes e nas bordas do piso dos santuários.', ver=[('blocos.html', 'Blocos'), ('santuario.html', 'Santuário')]),
+    'amethyst_brick_stairs': dict(cat='Bloco de construção', desc='Escada de tijolos de ametista.', attrs=[('Ferramenta', 'Picareta')], uso='Nos santuários vira **banco** na capela e no refeitório e degrau do pedestal da tesouraria.', ver=[('blocos.html', 'Blocos'), ('santuario.html', 'Santuário')]),
+    'amethyst_brick_slab': dict(cat='Bloco de construção', desc='Laje de tijolos de ametista; duas lajes juntas dão um bloco inteiro.', attrs=[('Ferramenta', 'Picareta')], uso='Nos santuários vira **mesa**, tampa de sarcófago e bancada do laboratório.', ver=[('blocos.html', 'Blocos'), ('santuario.html', 'Santuário')]),
+    'polished_amethyst': dict(cat='Bloco de construção', desc='Ametista polida, lisa e clara. Ótima para pisos em xadrez.', attrs=[('Ferramenta', 'Picareta')], ver=[('blocos.html', 'Blocos'), ('santuario.html', 'Santuário')]),
+    'chiseled_amethyst': dict(cat='Bloco de construção', desc='Ametista entalhada com um cristal em losango no centro.', attrs=[('Ferramenta', 'Picareta')], uso='Usada na base dos pilares, no centro da estrela das encruzilhadas e no presbitério da capela.', ver=[('blocos.html', 'Blocos'), ('santuario.html', 'Santuário')]),
+    'geode_amethyst': dict(cat='Bloco de construção', desc='Bloco de geodo: núcleo de ametista com casca de calcita e basalto.', attrs=[('Ferramenta', 'Picareta')], uso='Fica no fundo da fonte do vestíbulo e no chão da cela do cristal.', ver=[('blocos.html', 'Blocos'), ('santuario.html', 'Santuário')]),
+    'amethyst_lantern': dict(cat='Bloco decorativo', desc='Lanterna de ferro com um cristal de ametista aceso dentro.', attrs=[('Luz', 15), ('Pendurar', 'Coloque embaixo de um bloco ou corrente')], uso='Os lustres e arandelas dos santuários usam esta lanterna.', ver=[('blocos.html', 'Blocos'), ('santuario.html', 'Santuário')]),
 }
 
 # ícone usado no catálogo/infobox quando o id do item não tem textura própria

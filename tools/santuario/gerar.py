@@ -123,6 +123,11 @@ def arena():
         crystal_wall(p, x, z, f, 1, 5)                       # cristais gigantes nas paredes
     for (x, z) in ((3, 3), (21, 3), (3, 21), (21, 21)): p.set(x, 1, z, BRAZIER)
     p.set(c, 1, 17, ALTAR)                                   # altar (invocar de novo com o Selo do Geodo)
+    for z in range(18, 24): tapete(p, c, z)
+    for (x, z) in ((6, 6), (18, 6), (6, 18), (18, 18)):              # lustres altos (correntes longas)
+        for y in range(9, 12): corrente(p, x, y, z)
+        lanterna(p, x, 8, z, True)
+    for (x, z) in ((c - 3, 20), (c + 3, 20)): vela(p, x, 1, z, 4)
     for dx in (-2, 2): p.set(c + dx, 1, 17, STANDARD, {'facing': 'north'})
     p.entity(c, 1, 9, {'id': NS + ':amethyst_colossus', 'ColossusDormant': 1, 'ColossusEmerged': 1, 'ColossusPhase': 1,
                         'PersistenceRequired': Byte(1), 'Rotation': [Float(0.0), Float(0.0)]})
@@ -131,17 +136,82 @@ def arena():
     for (x, z) in ((c - 2, 0), (c + 2, 0), (c - 2, 24), (c + 2, 24)): p.set(x, 4, z, 'minecraft:chiseled_deepslate')
     return p.save()
 
+# ======================================================================= DECORAÇÃO (blocos e enfeites reaproveitados pelas salas)
+# Referências: salas temáticas de YUNG's Better Strongholds (biblioteca, prisão, tesouraria) e de TONI's Better Strongholds
+# (cripta, capela, arsenal, refeitório): cada sala com uma função clara, móveis, iluminação de parede e de teto, piso de dois tons.
+TIJOLO = NS + ':amethyst_bricks'; POLIDA = NS + ':polished_amethyst'; ENTALHADA = NS + ':chiseled_amethyst'; GEODO = NS + ':geode_amethyst'
+ESC = NS + ':amethyst_brick_stairs'; LAJE = NS + ':amethyst_brick_slab'; LANT = NS + ':amethyst_lantern'
+WL = {'waterlogged': 'false'}
+
+def lanterna(p, x, y, z, pendurada=False): p.set(x, y, z, LANT, {'hanging': 'true' if pendurada else 'false', **WL})
+def corrente(p, x, y, z): p.set(x, y, z, 'minecraft:chain', {'axis': 'y', **WL})
+def vela(p, x, y, z, n=None, cor='purple'): p.set(x, y, z, 'minecraft:%s_candle' % cor, {'candles': str(n or p.rng.randint(1, 4)), 'lit': 'true', **WL})
+def escada(p, x, y, z, facing, half='bottom', bloco=ESC): p.set(x, y, z, bloco, {'facing': facing, 'half': half, 'shape': 'straight', **WL})
+def laje(p, x, y, z, tipo='top', bloco=LAJE): p.set(x, y, z, bloco, {'type': tipo, **WL})
+def tapete(p, x, z, cor='purple'): p.set(x, 1, z, 'minecraft:%s_carpet' % cor)
+def caveira(p, x, y, z): p.set(x, y, z, 'minecraft:skeleton_skull', {'rotation': str(p.rng.randint(0, 15))})
+def pote(p, x, y, z): p.set(x, y, z, 'minecraft:decorated_pot', {'facing': p.rng.choice(['north', 'south', 'east', 'west']), 'cracked': 'false', **WL})
+def barril(p, x, y, z): p.set(x, y, z, 'minecraft:barrel', {'facing': 'up', 'open': 'false'})
+
+def lustre(p, x, z, voltas=2):
+    """lustre: corrente descendo do teto e lanterna pendurada (luz de teto)"""
+    top = p.size[1] - 2
+    for k in range(voltas): corrente(p, x, top - k, z)
+    lanterna(p, x, top - voltas, z, True)
+
+def arandela(p, x, z, facing, y=3):
+    """luz de parede: laje presa na parede com lanterna em cima"""
+    laje(p, x, y, z, 'top', 'minecraft:polished_deepslate_slab'); lanterna(p, x, y + 1, z)
+
+def faixa(p, y=5, bloco=TIJOLO):
+    """faixa de tijolos de ametista contornando as paredes"""
+    sx, _, sz = p.size
+    for x in range(sx):
+        for z in (0, sz - 1):
+            if p.get(x, y, z) != 'minecraft:air': p.set(x, y, z, bloco)
+    for z in range(sz):
+        for x in (0, sx - 1):
+            if p.get(x, y, z) != 'minecraft:air': p.set(x, y, z, bloco)
+
+def piso_xadrez(p, x0, z0, x1, z1, a=POLIDA, b='minecraft:polished_deepslate'):
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1): p.set(x, 0, z, a if (x + z) % 2 else b)
+
+def borda_piso(p, bloco=TIJOLO):
+    sx, _, sz = p.size
+    for x in range(1, sx - 1):
+        p.set(x, 0, 1, bloco); p.set(x, 0, sz - 2, bloco)
+    for z in range(1, sz - 1):
+        p.set(1, 0, z, bloco); p.set(sx - 2, 0, z, bloco)
+
+def prateleira(p, x0, x1, z, y, lado):
+    """prateleira na parede (lajes) com velas, potes e livros por cima"""
+    for x in range(x0, x1 + 1):
+        laje(p, x, y, z, 'top', 'minecraft:polished_deepslate_slab')
+        r = p.rng.random()
+        if r < 0.35: vela(p, x, y + 1, z)
+        elif r < 0.55: pote(p, x, y + 1, z)
+        elif r < 0.7: p.set(x, y + 1, z, 'minecraft:amethyst_cluster', {'facing': 'up', **WL})
+
+def coluna(p, x, z, h, base=ENTALHADA):
+    p.set(x, 1, z, base)
+    for y in range(2, 1 + h): p.set(x, y, z, POLIDA if y % 3 else ENTALHADA)
+
 # ======================================================================= VESTÍBULO (peça inicial)
 CAMINHO_PASSOS = 4          # quantos trechos do caminho principal até a arena
 
 def vestibulo():
     p = Piece('vestibule', 11, 7, 11, 5); w = walls(p.rng)
-    p.shell(w, FLOOR, CEIL)
-    for (x, z) in ((2, 2), (8, 2), (2, 8), (8, 8)):
-        for y in range(1, 6): p.set(x, y, z, 'minecraft:polished_deepslate_wall')
-        p.set(x, 1, z, PILLAR)
-    p.set(5, 0, 5, 'minecraft:calcite'); p.set(5, 1, 5, BRAZIER)
-    p.chest(9, 1, 5, 'west')
+    p.shell(w, FLOOR, CEIL); faixa(p, 4)
+    piso_xadrez(p, 1, 1, 9, 9); borda_piso(p)
+    for (x, z) in ((2, 2), (8, 2), (2, 8), (8, 8)): coluna(p, x, z, 4)
+    # fonte de cristal no centro: bacia de tijolos com água e um cristal
+    for (x, z) in ((4, 4), (5, 4), (6, 4), (4, 5), (6, 5), (4, 6), (5, 6), (6, 6)): laje(p, x, 1, z, 'bottom')
+    p.set(5, 1, 5, 'minecraft:water', {'level': '0'}); p.set(5, 0, 5, GEODO)
+    lustre(p, 5, 5, 1)
+    p.chest(9, 1, 5, 'west'); barril(p, 9, 1, 4); pote(p, 9, 1, 6)
+    arandela(p, 1, 3, 'east'); arandela(p, 1, 7, 'east')
+    for z in (1, 9): p.set(1, 1, z, STANDARD, {'facing': 'east'})
     p.door(5, 0, 'north', pool='caminho_1', prio=10)      # caminho principal: montado antes de tudo
     p.door(10, 5, 'east', pool='corridors'); p.door(0, 5, 'west', pool='corridors'); p.door(5, 10, 'south', pool='corridors')
     return p.save()
@@ -150,13 +220,18 @@ def vestibulo():
 def caminho(i):
     nome = 'path_%d' % i
     p = Piece(nome, 7, 7, 21, 100 + i); w = walls(p.rng)
-    p.shell(w, FLOOR, CEIL)
-    for z in range(1, 20):
-        p.set(3, 0, z, 'minecraft:deepslate_tiles' if z % 3 else 'minecraft:calcite')
-    for z in (4, 10, 16):                                        # cristais nas paredes
+    p.shell(w, FLOOR, CEIL); faixa(p, 4)
+    for z in range(1, 20):                                      # passadeira roxa com borda de tijolos
+        p.set(1, 0, z, TIJOLO); p.set(5, 0, z, TIJOLO)
+        p.set(3, 0, z, POLIDA if z % 4 else ENTALHADA); tapete(p, 3, z, 'purple' if z % 4 else 'magenta')
+    for z in (3, 9, 15):                                        # colunas e arandelas alternadas
+        coluna(p, 1, z, 4); coluna(p, 5, z, 4)
+    for z in (6, 12, 18):
+        arandela(p, 1, z, 'east'); arandela(p, 5, z, 'west')
+    for z in (4, 10, 16): lustre(p, 3, z, 1)
+    for z in (7, 13):
         p.set(0, 3, z, 'minecraft:amethyst_block'); p.cluster(1, 3, z, 'east')
         p.set(6, 3, z, 'minecraft:amethyst_block'); p.cluster(5, 3, z, 'west')
-    for z in (7, 13): p.set(3, 6, z, 'minecraft:amethyst_block'); p.cluster(3, 5, z, 'down')
     if p.rng.random() < 0.5: p.spirit(3, 3, 10)
     proximo = 'caminho_%d' % (i + 1) if i < CAMINHO_PASSOS else 'arena'
     p.door(3, 20, 'south', entry=True)
@@ -168,94 +243,225 @@ def caminho(i):
 # ======================================================================= CORREDOR
 def corridor():
     p = Piece('corridor', 5, 6, 13, 21); w = walls(p.rng)
-    p.shell(w, FLOOR, CEIL)
+    p.shell(w, FLOOR, CEIL); faixa(p, 4)
     p.box(1, 1, 0, 3, 4, 0, 'minecraft:air'); p.box(1, 1, 12, 3, 4, 12, 'minecraft:air')
+    for z in range(1, 12): p.set(2, 0, z, POLIDA if z % 3 else ENTALHADA)
     for z in (3, 9):
         p.set(0, 3, z, 'minecraft:amethyst_block'); p.cluster(1, 3, z, 'east')
         p.set(4, 3, z, 'minecraft:amethyst_block'); p.cluster(3, 3, z, 'west')
-    for z in range(1, 12): p.set(2, 0, z, 'minecraft:deepslate_tiles' if z % 2 else 'minecraft:calcite')
-    p.set(2, 5, 6, 'minecraft:amethyst_block'); p.cluster(2, 4, 6, 'down')
+    lustre(p, 2, 6, 1)
+    if p.rng.random() < 0.5: p.set(1, 1, 5, 'minecraft:cobweb')
+    caveira(p, 3, 1, 10) if p.rng.random() < 0.4 else None
     p.door(2, 0, 'north', entry=True); p.door(2, 12, 'south', pool='rooms')
     return p.save()
 
 # ======================================================================= ENCRUZILHADA
 def junction():
     p = Piece('junction', 9, 7, 9, 31); w = walls(p.rng)
-    p.shell(w, FLOOR, CEIL)
-    for (x, z) in ((2, 2), (6, 2), (2, 6), (6, 6)):
-        for y in range(1, 6): p.set(x, y, z, 'minecraft:polished_deepslate_wall')
-        p.set(x, 1, z, PILLAR)
-    p.set(4, 1, 4, BRAZIER); p.set(4, 0, 4, 'minecraft:calcite')
+    p.shell(w, FLOOR, CEIL); faixa(p, 4)
+    for x in range(1, 8):                                       # estrela de ametista no piso
+        for z in range(1, 8):
+            d = abs(x - 4) + abs(z - 4)
+            p.set(x, 0, z, ENTALHADA if d == 0 else POLIDA if d <= 2 else TIJOLO if d == 3 else FLOOR)
+    for (x, z) in ((2, 2), (6, 2), (2, 6), (6, 6)): coluna(p, x, z, 5)
+    p.set(4, 1, 4, BRAZIER)
+    lustre(p, 2, 4, 1); lustre(p, 6, 4, 1)
     p.spirit(4, 3, 4)
     p.door(4, 0, 'north', entry=True)
     p.door(8, 4, 'east', pool='corridors'); p.door(4, 8, 'south', pool='corridors'); p.door(0, 4, 'west', pool='corridors')
     return p.save()
 
 # ======================================================================= SALAS
-def room_base(name, seed):
+def room_base(name, seed, piso=True):
     p = Piece(name, 15, 9, 15, seed); w = walls(p.rng)
-    p.shell(w, FLOOR, CEIL)
+    p.shell(w, FLOOR, CEIL); faixa(p, 5); faixa(p, 1, 'minecraft:polished_deepslate')
+    if piso: borda_piso(p)
     for (x, z) in ((2, 2), (12, 2), (2, 12), (12, 12)): p.set(x, 1, z, BRAZIER)
     p.door(7, 0, 'north', entry=True)
     return p
 
-def room_cage():                                             # cela: um cristal de ametista selado atrás das grades
+def room_cage():                                             # prisão: celas com correntes, ossos e um cristal selado no meio
     p = room_base('room_cage', 41)
-    p.box(5, 0, 5, 9, 0, 9, 'minecraft:amethyst_block')
+    piso_xadrez(p, 2, 2, 12, 12, 'minecraft:polished_deepslate', 'minecraft:cracked_deepslate_tiles')
+    # cela central com o cristal selado
+    p.box(5, 0, 5, 9, 0, 9, GEODO)
     cells = [(x, y, z) for y in range(1, 5) for x in range(5, 10) for z in range(5, 10) if x in (5, 9) or z in (5, 9)]
-    bars(p, cells); p.box(5, 5, 5, 9, 5, 9, 'minecraft:polished_deepslate_slab', {'type': 'bottom', 'waterlogged': 'false'})
+    bars(p, cells); p.box(5, 5, 5, 9, 5, 9, LAJE, {'type': 'bottom', **WL})
     p.box(6, 1, 6, 8, 4, 8, 'minecraft:air')
-    for y in range(1, 4): p.set(7, y, 7, 'minecraft:amethyst_block')   # o Guardião só nasce no ritual
-    p.cluster(7, 4, 7, 'up')
-    p.cluster(6, 1, 6); p.cluster(8, 1, 8)
-    p.chest(1, 1, 7, 'east')
-    p.set(13, 1, 7, 'minecraft:lectern', {'facing': 'west', 'has_book': 'false', 'powered': 'false'})
+    for y in range(1, 4): p.set(7, y, 7, 'minecraft:amethyst_block')
+    p.cluster(7, 4, 7, 'up'); p.cluster(6, 1, 6); p.cluster(8, 1, 8)
+    # celas pequenas nas paredes laterais (3 de cada lado)
+    for zc in (3, 7, 11):
+        for (xw, xb) in ((1, 3), (13, 11)):
+            if zc == 7 and xw == 13: continue                      # porta leste
+            cel = [(xb, y, z) for y in range(1, 4) for z in range(zc - 1, zc + 2)]
+            bars(p, cel)
+            p.set(xw, 1, zc, 'minecraft:bone_block', {'axis': 'y'}) if p.rng.random() < 0.5 else caveira(p, xw, 1, zc)
+            if p.rng.random() < 0.6: p.set(xw, 2, zc - 1, 'minecraft:cobweb')
+            for y in (4, 5): corrente(p, xw + (1 if xw == 1 else -1), y, zc)
+    lustre(p, 4, 4, 1); lustre(p, 10, 10, 1)
+    p.chest(7, 1, 12, 'north')
+    p.set(4, 1, 12, 'minecraft:lectern', {'facing': 'north', 'has_book': 'false', 'powered': 'false'})
+    barril(p, 10, 1, 12)
     p.door(14, 7, 'east', pool='corridors')
     return p.save()
 
-def room_archive():                                          # arquivo: estantes, espíritos de guarda e baús
+def room_archive():                                          # biblioteca: estantes, mesas de leitura com velas e um tapete central
     p = room_base('room_archive', 51)
-    for z in range(2, 13):
-        for y in range(1, 5):
-            if z not in (7,): p.set(1, y, z, 'minecraft:bookshelf'); p.set(13, y, z, 'minecraft:bookshelf')
-    for x in (4, 10):
+    piso_xadrez(p, 2, 2, 12, 12, POLIDA, 'minecraft:polished_deepslate')
+    for z in range(2, 13):                                       # estantes nas paredes (com estantes entalhadas misturadas)
+        for y in range(1, 6):
+            if z == 7: continue
+            for x, f in ((1, 'east'), (13, 'west')):
+                if p.rng.random() < 0.25: p.set(x, y, z, 'minecraft:chiseled_bookshelf', {'facing': f, **{'slot_%d_occupied' % k: 'true' if p.rng.random() < 0.6 else 'false' for k in range(6)}})
+                else: p.set(x, y, z, 'minecraft:bookshelf')
+    for x in (4, 10):                                            # estantes centrais
         for z in range(4, 11, 2):
             for y in range(1, 4): p.set(x, y, z, 'minecraft:bookshelf')
+            vela(p, x, 4, z)
+    for z in range(2, 13): tapete(p, 7, z)
+    for (x, z) in ((6, 5), (8, 9)):                              # mesas de leitura
+        laje(p, x, 1, z, 'top'); vela(p, x, 2, z, 2)
+        escada(p, x, 1, z - 1, 'south'); escada(p, x, 1, z + 1, 'north')
     p.set(7, 1, 11, 'minecraft:lectern', {'facing': 'north', 'has_book': 'false', 'powered': 'false'})
+    p.set(7, 1, 3, 'minecraft:enchanting_table')
     p.chest(6, 1, 13, 'north'); p.chest(8, 1, 13, 'north')
     p.spirit(5, 3, 7); p.spirit(9, 3, 7)
+    lustre(p, 7, 5, 2); lustre(p, 7, 9, 2)
     p.set(7, 8, 7, 'minecraft:amethyst_block'); p.cluster(7, 7, 7, 'down')
     return p.save()
 
-def room_treasury():                                         # tesouraria: pedestal com baús ricos e espíritos
+def room_treasury():                                         # tesouraria: pedestal com baú rico, montes de ouro, potes e estandartes
     p = room_base('room_treasury', 61)
-    p.box(5, 0, 5, 9, 0, 9, 'minecraft:calcite'); p.box(6, 1, 6, 8, 1, 8, 'minecraft:polished_deepslate')
+    piso_xadrez(p, 2, 2, 12, 12, POLIDA, 'minecraft:calcite')
+    p.box(5, 0, 5, 9, 0, 9, 'minecraft:calcite'); p.box(6, 1, 6, 8, 1, 8, ENTALHADA)
+    for (x, z, f) in ((7, 5, 'south'), (7, 9, 'north'), (5, 7, 'east'), (9, 7, 'west')): escada(p, x, 1, z, f)
     p.chest(7, 2, 7, 'north', LOOT_RICH)
-    p.set(6, 2, 7, BRAZIER); p.set(8, 2, 7, BRAZIER)
+    p.set(6, 2, 6, BRAZIER); p.set(8, 2, 8, BRAZIER)
+    for (x, z) in ((2, 5), (2, 9), (12, 5), (12, 9)):            # montes de ouro e potes
+        p.set(x, 1, z, 'minecraft:raw_gold_block' if p.rng.random() < 0.5 else 'minecraft:gold_block')
+        pote(p, x, 2, z)
+    for x in (4, 10):
+        pote(p, x, 1, 2); pote(p, x, 1, 12)
     for x in (3, 11):
         p.set(x, 1, 3, STANDARD, {'facing': 'south'}); p.set(x, 1, 11, STANDARD, {'facing': 'north'})
     p.chest(1, 1, 4, 'east'); p.chest(13, 1, 10, 'west')
     p.set(7, 1, 13, THRONE, {'facing': 'north'})
+    for z in range(10, 13): tapete(p, 7, z, 'magenta')
     p.spirit(4, 3, 7); p.spirit(10, 3, 7); p.spirit(7, 4, 11)
+    lustre(p, 4, 4, 2); lustre(p, 10, 4, 2); lustre(p, 4, 10, 2); lustre(p, 10, 10, 2)
     p.door(7, 14, 'south', pool='corridors')
     return p.save()
 
-def room_garden():                                           # jardim de cristal
-    p = room_base('room_garden', 71)
+def room_garden():                                           # jardim de cristal: musgo, azaleias, lago e cristal gigante
+    p = room_base('room_garden', 71, piso=False)
     for x in range(1, 14):
         for z in range(1, 14):
             r = p.rng.random()
-            if r < 0.18: p.set(x, 0, z, 'minecraft:amethyst_block'); p.cluster(x, 1, z, 'up', 'amethyst_cluster' if p.rng.random() < 0.5 else 'medium_amethyst_bud')
-            elif r < 0.3: p.set(x, 0, z, 'minecraft:calcite')
-            elif r < 0.36: p.set(x, 0, z, 'minecraft:moss_block')
-            if p.rng.random() < 0.12: p.set(x, 8, z, 'minecraft:amethyst_block'); p.cluster(x, 7, z, 'down')
-    for (x, z) in ((7, 7),):                                 # cristal gigante no centro
+            if r < 0.16: p.set(x, 0, z, 'minecraft:amethyst_block'); p.cluster(x, 1, z, 'up', 'amethyst_cluster' if p.rng.random() < 0.5 else 'medium_amethyst_bud')
+            elif r < 0.26: p.set(x, 0, z, 'minecraft:calcite')
+            elif r < 0.6:
+                p.set(x, 0, z, 'minecraft:moss_block')
+                q = p.rng.random()
+                if q < 0.35: p.set(x, 1, z, 'minecraft:moss_carpet')
+                elif q < 0.45: p.set(x, 1, z, 'minecraft:azalea' if p.rng.random() < 0.5 else 'minecraft:flowering_azalea')
+            if p.rng.random() < 0.1: p.set(x, 8, z, 'minecraft:amethyst_block'); p.cluster(x, 7, z, 'down')
+            elif p.rng.random() < 0.04: p.set(x, 7, z, 'minecraft:spore_blossom')
+    for x in range(9, 12):                                       # laguinho
+        for z in range(9, 12):
+            p.set(x, 0, z, 'minecraft:water', {'level': '0'}); p.set(x, 1, z, 'minecraft:air')
+    for (x, z) in ((8, 10), (12, 10), (10, 8), (10, 12)): p.set(x, 0, z, GEODO)
+    for (x, z) in ((7, 7),):                                     # cristal gigante no centro
         for y in range(1, 5): p.set(x, y, z, 'minecraft:amethyst_block')
         for (dx, dz, f) in ((1, 0, 'east'), (-1, 0, 'west'), (0, 1, 'south'), (0, -1, 'north')): p.cluster(x + dx, 3, z + dz, f)
         p.cluster(x, 5, z, 'up')
-    p.box(6, 1, 1, 8, 4, 2, 'minecraft:air')                 # caminho livre da porta
-    p.chest(12, 1, 12, 'west')
+    p.box(6, 1, 1, 8, 4, 2, 'minecraft:air')                     # caminho livre da porta
+    for z in range(1, 3):
+        for x in range(6, 9): p.set(x, 0, z, POLIDA)
+    lustre(p, 4, 4, 1); lustre(p, 10, 4, 1)
+    p.set(2, 1, 10, 'minecraft:potted_flowering_azalea_bush'); p.set(3, 1, 12, 'minecraft:potted_azalea_bush')
+    p.chest(12, 1, 2, 'west')
     p.door(0, 7, 'west', pool='corridors')
+    return p.save()
+
+def room_chapel():                                           # capela: bancos virados para o altar, vitrais e velas
+    p = room_base('room_chapel', 81)
+    piso_xadrez(p, 2, 2, 12, 12, POLIDA, 'minecraft:polished_deepslate')
+    for z in range(1, 14): tapete(p, 7, z)
+    for z in range(4, 11, 2):                                    # fileiras de bancos (escadas viradas para o sul)
+        for x in list(range(3, 6)) + list(range(9, 12)): escada(p, x, 1, z, 'north')
+    p.box(4, 0, 11, 10, 0, 13, ENTALHADA)                       # presbitério
+    p.set(7, 1, 12, ALTAR)
+    for x in (5, 9): p.set(x, 1, 12, STANDARD, {'facing': 'north'})
+    for x in (4, 6, 8, 10): vela(p, x, 1, 13, 4)
+    for z in (3, 6, 9):                                          # vitrais roxos nas paredes laterais
+        for y in (2, 3, 4):
+            p.set(0, y, z, 'minecraft:purple_stained_glass'); p.set(14, y, z, 'minecraft:purple_stained_glass')
+    for z in (4, 8): arandela(p, 1, z, 'east'); arandela(p, 13, z, 'west')
+    lustre(p, 7, 5, 2); lustre(p, 7, 9, 2)
+    p.chest(13, 1, 12, 'west')
+    p.door(14, 2, 'east', pool='corridors')
+    return p.save()
+
+def room_crypt():                                            # cripta: sarcófagos de ametista, ossos, teias e velas
+    p = room_base('room_crypt', 91)
+    piso_xadrez(p, 2, 2, 12, 12, 'minecraft:cracked_deepslate_tiles', 'minecraft:polished_deepslate')
+    for (x0, z0) in ((3, 3), (3, 9), (9, 3), (9, 9)):           # sarcófago: base polida, tampa de laje e velas na cabeceira
+        for dz in range(3):
+            p.set(x0, 1, z0 + dz, POLIDA); p.set(x0 + 1, 1, z0 + dz, POLIDA)
+            laje(p, x0, 2, z0 + dz, 'bottom'); laje(p, x0 + 1, 2, z0 + dz, 'bottom')
+        p.set(x0, 2, z0, ENTALHADA); p.set(x0 + 1, 2, z0, ENTALHADA)
+        vela(p, x0, 3, z0); vela(p, x0 + 1, 3, z0)
+    for _ in range(8):
+        x, z = p.rng.randint(2, 12), p.rng.randint(2, 12)
+        if p.get(x, 1, z) == 'minecraft:air': p.set(x, 1, z, p.rng.choice(['minecraft:cobweb', 'minecraft:bone_block', 'minecraft:skeleton_skull']))
+    for (x, z) in ((1, 4), (1, 10), (13, 4), (13, 10)):          # nichos com caveiras
+        caveira(p, x, 2, z); p.set(x, 1, z, 'minecraft:bone_block', {'axis': 'y'})
+    for y in range(6, 8): p.set(2, y, 7, 'minecraft:cobweb'); p.set(12, y, 7, 'minecraft:cobweb')
+    lustre(p, 7, 7, 2)
+    p.chest(7, 1, 13, 'north')
+    p.spirit(7, 3, 4)
+    p.door(0, 7, 'west', pool='corridors')
+    return p.save()
+
+def room_alchemy():                                          # laboratório: suportes de poção, caldeirões, barris e prateleiras
+    p = room_base('room_alchemy', 101)
+    piso_xadrez(p, 2, 2, 12, 12, 'minecraft:polished_deepslate', 'minecraft:deepslate_tiles')
+    for x in range(3, 12):                                       # bancada central
+        laje(p, x, 1, 7, 'top')
+        r = p.rng.random()
+        if r < 0.35: p.set(x, 2, 7, 'minecraft:brewing_stand', {'has_bottle_0': 'false', 'has_bottle_1': 'false', 'has_bottle_2': 'false'})
+        elif r < 0.6: vela(p, x, 2, 7)
+        elif r < 0.75: pote(p, x, 2, 7)
+    for (x, z) in ((3, 3), (11, 3), (3, 11), (11, 11)): p.set(x, 1, z, 'minecraft:water_cauldron', {'level': '3'})
+    for x in range(2, 13): barril(p, x, 1, 13) if p.rng.random() < 0.5 else None
+    prateleira(p, 2, 12, 1, 3, 'south'); prateleira(p, 2, 6, 13, 3, 'north'); prateleira(p, 8, 12, 13, 3, 'north')
+    for z in (4, 10): p.set(1, 1, z, 'minecraft:bookshelf'); p.set(1, 2, z, 'minecraft:bookshelf')
+    p.set(13, 1, 7, 'minecraft:enchanting_table') if p.rng.random() < 0.5 else p.set(13, 1, 7, 'minecraft:crafting_table')
+    p.cluster(4, 2, 3, 'up'); p.cluster(10, 2, 11, 'up')
+    lustre(p, 5, 7, 2); lustre(p, 9, 7, 2)
+    p.chest(2, 1, 7, 'east')
+    p.door(7, 14, 'south', pool='corridors')
+    return p.save()
+
+def room_dining():                                           # refeitório: mesa comprida, bancos, fornos e barris
+    p = room_base('room_dining', 111)
+    piso_xadrez(p, 2, 2, 12, 12, POLIDA, 'minecraft:polished_deepslate')
+    for z in range(3, 12):                                       # mesa comprida no meio, com bancos dos dois lados
+        laje(p, 7, 1, z, 'top'); escada(p, 6, 1, z, 'east'); escada(p, 8, 1, z, 'west')
+        r = p.rng.random()
+        if r < 0.3: vela(p, 7, 2, z)
+        elif r < 0.4: p.set(7, 2, z, 'minecraft:purple_candle_cake', {'lit': 'true'})
+        elif r < 0.55: pote(p, 7, 2, z)
+    for z in (3, 5, 9, 11):
+        p.set(1, 1, z, 'minecraft:smoker' if z % 4 == 1 else 'minecraft:furnace', {'facing': 'east', 'lit': 'false'})
+    for z in range(3, 12):
+        if p.rng.random() < 0.5: barril(p, 13, 1, z)
+        if p.rng.random() < 0.3: barril(p, 13, 2, z)
+    prateleira(p, 3, 11, 13, 3, 'north')
+    lustre(p, 7, 4, 2); lustre(p, 7, 7, 2); lustre(p, 7, 10, 2)
+    p.chest(3, 1, 13, 'north')
+    p.door(14, 7, 'east', pool='corridors')
     return p.save()
 
 def rubble_end():                                            # fim de corredor desmoronado
@@ -279,7 +485,7 @@ def alcove():                                                # pequeno santuári
     p.door(3, 0, 'north', entry=True)
     return p.save()
 
-PIECES = [vestibulo()] + [caminho(i) for i in range(1, CAMINHO_PASSOS + 1)] + [arena(), corridor(), junction(), room_cage(), room_archive(), room_treasury(), room_garden(), rubble_end(), alcove()]
+PIECES = [vestibulo()] + [caminho(i) for i in range(1, CAMINHO_PASSOS + 1)] + [arena(), corridor(), junction(), room_cage(), room_archive(), room_treasury(), room_garden(), room_chapel(), room_crypt(), room_alchemy(), room_dining(), rubble_end(), alcove()]
 
 # ======================================================================= pools, estrutura, conjunto, loot, tag
 def wj(path, obj):
@@ -295,7 +501,7 @@ pool('arena', [('arena', 1)])
 pool('corridors', [('corridor', 1)], POOL + 'ends')     # no limite de profundidade o jogo usa a reserva
 pool('ends', [('rubble_end', 1)])
 pool('alcoves', [('alcove', 1)])
-pool('rooms', [('room_cage', 2), ('room_archive', 3), ('room_treasury', 2), ('room_garden', 3), ('junction', 3)], POOL + 'alcoves')
+pool('rooms', [('room_cage', 2), ('room_archive', 3), ('room_treasury', 2), ('room_garden', 3), ('room_chapel', 2), ('room_crypt', 2), ('room_alchemy', 2), ('room_dining', 2), ('junction', 4)], POOL + 'alcoves')
 wj('worldgen/structure/geode_sanctuary.json', {
     'type': 'minecraft:jigsaw', 'biomes': '#' + NS + ':has_geode_sanctuary', 'step': 'underground_structures',
     'spawn_overrides': {}, 'terrain_adaptation': 'bury', 'start_pool': POOL + 'start', 'size': 10,

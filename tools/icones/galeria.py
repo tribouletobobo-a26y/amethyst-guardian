@@ -16,7 +16,7 @@ SECOES = [
  ('Acessórios, consumíveis e materiais', ['amethyst_ring', 'amethyst_bracelet', 'amethyst_amulet', 'amethyst_apple', 'arcane_amethyst_potion', 'amethyst_fragment',
    'amethyst_heart', 'geode_seal', 'refined_amethyst_ingot', 'arcane_crystal', 'golden_filigree', 'cut_amethyst_cluster', 'shadow_silk', 'regal_core', 'crystal_essence']),
  ('Estados do arco e da besta', ['amethyst_bow_pulling_0', 'amethyst_bow_pulling_1', 'amethyst_bow_pulling_2', 'amethyst_crossbow_arrow', 'amethyst_crossbow_firework']),
- ('Blocos', ['amethyst_altar', 'amethyst_pillar', 'amethyst_brazier', 'amethyst_standard', 'amethyst_throne']),
+ ('Blocos', ['amethyst_altar', 'amethyst_pillar', 'amethyst_brazier', 'amethyst_standard', 'amethyst_throne', 'amethyst_bricks', 'amethyst_brick_stairs', 'amethyst_brick_slab', 'polished_amethyst', 'chiseled_amethyst', 'geode_amethyst', 'amethyst_lantern']),
 ]
 PASTA = sys.argv[1] if len(sys.argv) > 1 else os.path.join(A, 'textures/item')
 SAIDA = sys.argv[2] if len(sys.argv) > 2 else os.path.join(RAIZ, 'docs/img/itens.png')
