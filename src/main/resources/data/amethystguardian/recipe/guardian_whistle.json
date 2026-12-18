@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "BBB",
+    " B "
+  ],
+  "key": {
+    "F": "amethystguardian:amethyst_fragment",
+    "B": "amethystguardian:crystallized_bone"
+  },
+  "result": {
+    "id": "amethystguardian:guardian_whistle",
+    "count": 1
+  }
+}

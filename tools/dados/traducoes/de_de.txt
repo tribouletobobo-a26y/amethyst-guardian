@@ -210,3 +210,27 @@ Geodenwächter wird verletzt
 Geodenwächter zerfällt
 Schwere Schritte
 Geodenwächter schmettert
+Kristallisierter Knochen
+Kristallseide
+Amethystpulver
+Phantomessenz
+Geodenkern
+Wächterpfeife
+Geodenhammer
+Phantomelixier
+Keiner deiner Wächter ist in dieser Dimension geladen
+Dein Wächter ist dem Ruf gefolgt
+Infusion: %s (%s/%s)
+Dein Wächter hat bereits das Maximum an %s
+Geodenkern, +4 Leben
+Phantomessenz, +1 Schaden
+Kristallseide, +5 % Tempo
+Kristallisierter Knochen, +1 Rüstung
+Gib ihn deinem Wächter: +1 Rüstung (bis 5). Für Pfeife und Hammer.
+Gib sie deinem Wächter: +5 % Tempo (bis 4). Ergibt 3 Fäden.
+Für Amethystpfeile und das Phantomelixier.
+Gib sie deinem Wächter: +1 Schaden (bis 5). Für das Phantomelixier.
+Gib ihn deinem Wächter: +4 Leben (bis 5). Für den Geodenhammer.
+Rechtsklick: ruft deinen Wächter zu dir (30 s Abklingzeit).
+Rechtsklick auf dem Boden: Geodenstampfer, eine Welle, die verletzt und hochschleudert (8 s Abklingzeit).
+Unsichtbarkeit, Nachtsicht und sanfter Fall für 2 Minuten.

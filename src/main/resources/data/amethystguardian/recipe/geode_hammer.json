@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CIC",
+    " B ",
+    " B "
+  ],
+  "key": {
+    "C": "amethystguardian:geode_core",
+    "I": "amethystguardian:refined_amethyst_ingot",
+    "B": "amethystguardian:crystallized_bone"
+  },
+  "result": {
+    "id": "amethystguardian:geode_hammer",
+    "count": 1
+  }
+}

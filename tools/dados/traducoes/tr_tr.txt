@@ -210,3 +210,27 @@ Jeot Muhafızı yaralanır
 Jeot Muhafızı ufalanır
 Ağır ayak sesleri
 Jeot Muhafızı çekiçler
+Kristalleşmiş Kemik
+Kristal İpek
+Ametist Tozu
+Hayalet Özü
+Jeot Çekirdeği
+Muhafız Düdüğü
+Jeot Çekici
+Hayalet İksiri
+Bu boyutta yüklü bir Muhafız'ın yok
+Muhafız'ın çağrına geldi
+Aşılama: %s (%s/%s)
+Muhafız'ın zaten en fazla %s aldı
+Jeot Çekirdeği, +4 can
+Hayalet Özü, +1 hasar
+Kristal İpek, +%5 hız
+Kristalleşmiş Kemik, +1 zırh
+Muhafız'a ver: +1 zırh (en fazla 5). Düdük ve Çekiç yapımında kullanılır.
+Muhafız'a ver: +%5 hız (en fazla 4). 3 ipliğe dönüşür.
+Ametist Ok ve Hayalet İksiri yapımında kullanılır.
+Muhafız'a ver: +1 hasar (en fazla 5). Hayalet İksiri yapımında kullanılır.
+Muhafız'a ver: +4 can (en fazla 5). Jeot Çekici yapımında kullanılır.
+Sağ tık: Muhafız'ını yanına çağırır (30 sn bekleme).
+Yerde sağ tık: Jeot Tepişi, yaralayan ve havaya fırlatan bir dalga (8 sn bekleme).
+2 dakika Görünmezlik, Gece Görüşü ve Yavaş Düşüş.

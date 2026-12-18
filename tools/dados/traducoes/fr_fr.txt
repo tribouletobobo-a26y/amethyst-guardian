@@ -210,3 +210,27 @@ Le gardien de géode est blessé
 Le gardien de géode s'effondre
 Pas lourds
 Le gardien de géode frappe
+Os cristallisé
+Soie de cristal
+Poudre d'améthyste
+Essence fantôme
+Noyau de géode
+Sifflet du Gardien
+Marteau de géode
+Élixir fantôme
+Aucun de vos Gardiens n'est chargé dans cette dimension
+Votre Gardien a répondu à l'appel
+Infusion : %s (%s/%s)
+Votre Gardien a déjà le maximum de %s
+Noyau de géode, +4 points de vie
+Essence fantôme, +1 dégât
+Soie de cristal, +5 % de vitesse
+Os cristallisé, +1 armure
+À donner à votre Gardien : +1 armure (jusqu'à 5). Sert au Sifflet et au Marteau.
+À donner à votre Gardien : +5 % de vitesse (jusqu'à 4). Donne 3 ficelles.
+Sert aux Flèches d'améthyste et à l'Élixir fantôme.
+À donner à votre Gardien : +1 dégât (jusqu'à 5). Sert à l'Élixir fantôme.
+À donner à votre Gardien : +4 points de vie (jusqu'à 5). Sert au Marteau de géode.
+Clic droit : appelle votre Gardien près de vous (recharge de 30 s).
+Clic droit au sol : Piétinement de géode, une onde qui blesse et projette en l'air (recharge de 8 s).
+Invisibilité, Vision nocturne et Chute lente pendant 2 minutes.

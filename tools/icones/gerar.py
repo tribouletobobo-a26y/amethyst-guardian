@@ -27,3 +27,4 @@ import subprocess as _sp, sys as _sys
 _sp.run([_sys.executable, os.path.join(AQUI, 'arcos.py')], check=True)
 # (1.9.15) os 4 ícones que eram simples foram redesenhados: substituem os de v3
 _sp.run([_sys.executable, os.path.join(AQUI, 'detalhes', 'desenhar.py')], check=True)
+_sp.run([_sys.executable, os.path.join(AQUI, 'detalhes', 'materiais.py')], check=True)   # (1.9.18) materiais das criaturas

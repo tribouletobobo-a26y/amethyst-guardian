@@ -210,3 +210,27 @@ Il guardiano di geode è ferito
 Il guardiano di geode crolla
 Passi pesanti
 Il guardiano di geode martella
+Osso cristallizzato
+Seta di cristallo
+Polvere d'ametista
+Essenza fantasma
+Nucleo di geode
+Fischietto del Guardiano
+Martello di geode
+Elisir fantasma
+Nessun tuo Guardiano è caricato in questa dimensione
+Il tuo Guardiano ha risposto al richiamo
+Infusione: %s (%s/%s)
+Il tuo Guardiano ha già il massimo di %s
+Nucleo di geode, +4 salute
+Essenza fantasma, +1 danno
+Seta di cristallo, +5% velocità
+Osso cristallizzato, +1 armatura
+Dallo al Guardiano: +1 armatura (fino a 5). Serve per il Fischietto e il Martello.
+Dalla al Guardiano: +5% velocità (fino a 4). Diventa 3 fili.
+Serve per le Frecce d'ametista e l'Elisir fantasma.
+Dalla al Guardiano: +1 danno (fino a 5). Serve per l'Elisir fantasma.
+Dallo al Guardiano: +4 salute (fino a 5). Serve per il Martello di geode.
+Clic destro: richiama il Guardiano vicino a te (ricarica di 30 s).
+Clic destro a terra: Pestone di geode, un'onda che ferisce e lancia in aria (ricarica di 8 s).
+Invisibilità, Visione notturna e Caduta lenta per 2 minuti.

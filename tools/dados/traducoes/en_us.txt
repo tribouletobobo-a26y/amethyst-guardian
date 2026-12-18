@@ -210,3 +210,27 @@ Geode Guardian hurts
 Geode Guardian crumbles
 Heavy footsteps
 Geode Guardian smashes
+Crystallized Bone
+Crystal Silk
+Amethyst Dust
+Phantom Essence
+Geode Core
+Guardian Whistle
+Geode Hammer
+Phantom Elixir
+None of your Guardians is loaded in this dimension
+Your Guardian answered the call
+Infusion: %s (%s/%s)
+Your Guardian is already at the maximum of %s
+Geode Core, +4 health
+Phantom Essence, +1 damage
+Crystal Silk, +5%% speed
+Crystallized Bone, +1 armor
+Give to your Guardian: +1 armor (up to 5). Makes the Whistle and the Hammer.
+Give to your Guardian: +5%% speed (up to 4). Turns into 3 string.
+Makes Amethyst Arrows and the Phantom Elixir.
+Give to your Guardian: +1 damage (up to 5). Makes the Phantom Elixir.
+Give to your Guardian: +4 health (up to 5). Makes the Geode Hammer.
+Right-click: calls your Guardian to you (30 s cooldown).
+Right-click on the ground: Geode Stomp, a wave that hurts and launches enemies (8 s cooldown).
+Invisibility, Night Vision and Slow Falling for 2 minutes.

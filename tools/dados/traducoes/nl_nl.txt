@@ -210,3 +210,27 @@ Geodewachter raakt gewond
 Geodewachter brokkelt af
 Zware voetstappen
 Geodewachter beukt
+Gekristalliseerd bot
+Kristalzijde
+Amethistpoeder
+Spookessentie
+Geodekern
+Wachterfluit
+Geodehamer
+Spookelixer
+Geen van je wachters is in deze dimensie geladen
+Je wachter heeft de oproep beantwoord
+Infusie: %s (%s/%s)
+Je wachter heeft al het maximum aan %s
+Geodekern, +4 gezondheid
+Spookessentie, +1 schade
+Kristalzijde, +5% snelheid
+Gekristalliseerd bot, +1 bepantsering
+Geef aan je wachter: +1 bepantsering (tot 5). Voor de fluit en de hamer.
+Geef aan je wachter: +5% snelheid (tot 4). Wordt 3 draden.
+Voor amethistpijlen en het spookelixer.
+Geef aan je wachter: +1 schade (tot 5). Voor het spookelixer.
+Geef aan je wachter: +4 gezondheid (tot 5). Voor de geodehamer.
+Rechtsklik: roept je wachter naar je toe (30 s afkoeltijd).
+Rechtsklik op de grond: Geodestamp, een golf die verwondt en omhoog slingert (8 s afkoeltijd).
+Onzichtbaarheid, nachtzicht en langzaam vallen voor 2 minuten.

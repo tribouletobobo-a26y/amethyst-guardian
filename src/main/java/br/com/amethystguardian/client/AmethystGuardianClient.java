@@ -41,6 +41,8 @@ public final class AmethystGuardianClient implements ClientModInitializer {
     private static KeyMapping openGrimoireKey;
     private static KeyMapping openAdvancementsKey;
     private static KeyMapping openConfigKey;
+    private static final java.util.Set<String> DICAS = java.util.Set.of("crystallized_bone", "crystal_silk", "amethyst_dust",
+            "phantom_essence", "geode_core", "guardian_whistle", "geode_hammer", "phantom_elixir");
     /** Uma tecla por habilidade (slot 0..4); todas reconfiguráveis em Controles ou no menu do Guardião. */
     private static final KeyMapping[] SKILL_KEYS = new KeyMapping[GuardianSkills.COUNT];
     private static final int[] SKILL_DEFAULT_KEYS = {
@@ -214,6 +216,13 @@ public final class AmethystGuardianClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.JOIN.register((handler, sender, client) ->
                 client.execute(GuardianClientOptions::sincronizar));
         GuardianClientOptions.sincronizar();
+        // (1.9.18) dica de uso nos materiais das criaturas e nos itens feitos com eles
+        net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, contexto, tipo, linhas) -> {
+            var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+            if (!id.getNamespace().equals(AmethystGuardianFabric.MOD_ID) || !DICAS.contains(id.getPath())) return;
+            linhas.add(net.minecraft.network.chat.Component.translatable("tooltip.amethystguardian." + id.getPath())
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
+        });
 
         // Integração oficial da Fabric Screen API: sem mixins ou accessors.
         // O botão é adicionado depois da inicialização do menu de pausa.

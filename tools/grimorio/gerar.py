@@ -42,9 +42,14 @@ c=chapter('O Guardião','crystal_essence')
 page(c,'Ritual de invocação',['crystal_essence','minecraft:budding_amethyst'],
  "Monte no mesmo nível:\n• 1 §dametista brotante§r no centro;\n• 4 §dblocos de ametista§r nas faces;\n• 4 §dblocos de quartzo§r nos cantos.\n\nColoque a §dEssência de Cristal§r sobre a ametista brotante. Segure 1 fragmento de ametista e clique nela com o botão direito: o Guardião surge e fica vinculado a você.")
 page(c,'Convivendo',[],
- "O Guardião segue você, ataca monstros, protege você de agressores e ganha experiência lutando.\n\n§lU§r abre o menu (status, habilidades e opções) a qualquer distância, desde que ele esteja carregado. Se não estiver, a posição dele aparece no chat. §lI§r abre a mochila dele e §lH§r alterna o comportamento: agressivo, defensivo ou ficar.\n\nSe ele cair, ele volta depois de algum tempo. Se você morrer, ele reaparece perto de você.")
+ "O Guardião segue você, ataca monstros, protege você de agressores e ganha experiência lutando.\n\n§lU§r abre o menu (status, habilidades e opções) a qualquer distância, desde que ele esteja carregado. Se não estiver, a posição dele aparece no chat. §lI§r abre a mochila dele e §lH§r alterna o comportamento: agressivo, defensivo ou ficar.\n\nCuide dele: se ele morrer, ele larga a mochila e só volta com um novo ritual, do nível 1.")
 page(c,'Habilidades',[],
  "§lZ§r Nova de Cristal\n§lX§r Rajada Prismática\n§lC§r Investida Cristalina\n§lV§r Bênção de Ametista (cura)\n§lB§r Tempestade de Cristais\n§lR§r Escudo de Ametista (2 cargas que bloqueiam golpes)\n§lG§r Aura Prismática\n\nAs habilidades evoluem com o nível do Guardião. O HUD acima da hotbar mostra a recarga de cada uma.")
+
+page(c,'Infusões',['geode_core','phantom_essence','crystal_silk','crystallized_bone'],
+ "Dê ao seu Guardião, com clique direito, os materiais das criaturas do santuário. Cada um deixa ele mais forte para sempre:\n\n§dNúcleo de Geodo§r: +4 de vida (até 5)\n§dEssência Fantasma§r: +1 de dano (até 5)\n§dSeda de Cristal§r: +5% de velocidade (até 4)\n§dOsso Cristalizado§r: +1 de armadura (até 5)\n\nNo máximo: +20 de vida, +5 de dano, +20% de velocidade e +5 de armadura. As infusões se perdem se ele morrer.")
+page(c,'Apito do Guardião',['guardian_whistle','crystallized_bone'],
+ "Feito com 4 §dOssos Cristalizados§r e 1 Fragmento de Ametista.\n\nClique direito: o seu Guardião aparece atrás de você, de qualquer distância, desde que esteja carregado na mesma dimensão. Recarga de 30 s, 64 usos.")
 
 c=chapter('Armaduras','regalia_chestplate')
 page(c,'Quatro conjuntos',['amethyst_chestplate','prismatic_chestplate','abyssal_chestplate','regalia_chestplate'],
@@ -95,6 +100,10 @@ page(c,'Criaturas',['amethyst_skeleton','crystal_spider','amethyst_mite','phanto
  "§dEsqueleto de Ametista§r: arqueiro que recua, mira à frente do seu passo, dispara rajadas e desvia.\n§dAranha de Cristal§r: salta, morde, recua e invoca §dTraças de Ametista§r.\n§dSentinela Fantasma§r: flutua em círculos acima de você, atira cristais em leque e se teleporta.\n§dGuardião de Geodo§r: gigante de martelo. Golpe para cima, martelada, giro e pisão com onda.\n\nElas dormem longe dos jogadores e renascem nas salas depois de mortas.")
 page(c,'Como enfrentar',['geode_golem','phantom_sentinel'],
  "• Contra o §dEsqueleto§r, chegue perto pelas laterais: de longe ele leva vantagem.\n• Mate as §dTraças§r logo, antes que cerquem você.\n• Use arco ou besta na §dSentinela§r: ela fica no alto. Enquanto some, não leva dano.\n• O §dGuardião de Geodo§r avisa antes de cada golpe. Afaste-se da martelada e pule a onda do pisão. Se estiver cercado, ele gira.")
+page(c,'Materiais das criaturas',['crystallized_bone','crystal_silk','amethyst_dust','phantom_essence','geode_core'],
+ "Abatidas por você, as criaturas podem soltar um material próprio (Pilhagem aumenta a quantidade):\n\n§dEsqueleto§r: Osso Cristalizado (60%)\n§dAranha§r: Seda de Cristal (60%)\n§dTraça§r: Pó de Ametista (40%)\n§dSentinela§r: Essência Fantasma (50%)\n§dGuardião de Geodo§r: Núcleo de Geodo (35%)\n\nUse nas §dInfusões§r do Guardião e nos itens da próxima página.")
+page(c,'O que fazer com eles',['geode_hammer','guardian_whistle','phantom_elixir','amethyst_arrow'],
+ "§dMartelo de Geodo§r (2 Núcleos, Barra Refinada, 2 Ossos): arma pesada; clique direito no chão faz o §dPisão de Geodo§r, uma onda que fere e joga para cima (recarga de 8 s).\n§dApito do Guardião§r (Ossos): chama o Guardião.\n§dElixir Fantasma§r (Essência, Pó, garrafa): Invisibilidade, Visão Noturna e Queda Lenta por 2 min.\n§dPó + 4 flechas§r: 4 Flechas de Ametista.\n§dSeda§r: 3 linhas.")
 page(c,'Saque',['refined_amethyst_ingot','arcane_crystal','geode_seal'],
  "Quanto mais fundo, melhor o baú:\n§dAndar de cima§r: livros, velas, comida, fragmentos. 10% de Selo do Geodo.\n§dAndar do meio§r: ferro, ouro, Barras Refinadas, Cristal Arcano, Poção Arcana. 25% de Selo.\n§dAndar de baixo§r: diamantes, esmeraldas, maçãs e equipamento encantado. 40% de Selo.\n\nO baú do pedestal das §5tesourarias§r tem um §5Selo do Geodo garantido§r e, no andar de baixo, chance de netherita e Essência de Cristal.")
 page(c,'A arena',['amethyst_altar','geode_seal'],
@@ -124,7 +133,8 @@ order=['refined_amethyst_ingot','arcane_crystal','amethyst_fragment','amethyst_g
  'amethyst_sword','amethyst_pickaxe','amethyst_axe','amethyst_shovel','amethyst_hoe','amethyst_blade','prismatic_saber','abyssal_greatsword','crystal_katana',
  'geode_scimitar','stellar_edge','amethyst_bow','amethyst_crossbow','amethyst_arrow','arcane_staff','amethyst_orb','amethyst_wand','amethyst_tome',
  'regal_scepter','regal_wand','amethyst_shield','amethyst_totem','amethyst_amulet','amethyst_ring','amethyst_bracelet','amethyst_apple',
- 'arcane_amethyst_potion','amethyst_altar','amethyst_pillar','amethyst_brazier','amethyst_standard','amethyst_throne']
+ 'arcane_amethyst_potion','amethyst_altar','amethyst_pillar','amethyst_brazier','amethyst_standard','amethyst_throne',
+ 'guardian_whistle','geode_hammer','phantom_elixir','amethyst_arrow_from_dust','string_from_crystal_silk']
 files={os.path.basename(f)[:-5]:f for f in glob.glob(RES+'/data/amethystguardian/recipe/*.json')}
 missing=[k for k in files if k not in order]; order+=missing
 rc=chapter('Receitas','minecraft:crafting_table' if False else 'amethyst_grimoire')
@@ -137,6 +147,12 @@ for n in order:
         rc['pages'].append(dict(kind='recipe',title=key(res),icons=[tex(res)],
             grid=[None,tex(r['ingredient']),None,None,'minecraft:textures/block/furnace_front.png',None,None,None,None],
             legend=[key(r['ingredient']),'block.minecraft.furnace'],count=r['result'].get('count',1)))
+        continue
+    if r['type']=='minecraft:crafting_shapeless':   # sem forma: ingredientes em ordem na grade
+        ing=r['ingredients']; res=r['result']['id']
+        grid=[tex(i) for i in ing]+[None]*(9-len(ing))
+        legend=list(dict.fromkeys(key(i) for i in ing))
+        rc['pages'].append(dict(kind='recipe',title=key(res),icons=[tex(res)],grid=grid,legend=legend,count=r['result'].get('count',1)))
         continue
     rows=[row.ljust(3) for row in r['pattern']]+['   ']*(3-len(r['pattern']))
     grid=[]; keys=[]

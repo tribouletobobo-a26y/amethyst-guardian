@@ -38,6 +38,10 @@ for nome, d in sons.items():
         if n.startswith('amethystguardian:') and not os.path.exists(os.path.join(A, 'sounds', n.split(':', 1)[1] + '.ogg')):
             falta.append('arquivo de som não existe: ' + n)
     if 'subtitle' in d and d['subtitle'] not in en: falta.append('en_us: ' + d['subtitle'])
+# % solto (sem ser %s ou %%) faz o jogo mostrar o código no lugar do texto
+for l, d in langs.items():
+    for k, v in d.items():
+        if re.search(r'%(?![s%]|\d+\$s)', v.replace('%%', '')): falta.append(f'{l}: % solto em {k} (use %%)')
 for x in falta: print('SEM NOME', x)
 print(f'{len(precisa)} nomes conferidos em {len(langs)} idiomas')
 sys.exit(1 if falta else 0)

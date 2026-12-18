@@ -238,6 +238,32 @@ public final class WardenAmethystItems {
     /** Grimório de Ametista: livro-guia do mod (abre com clique direito ou tecla K). */
     public static final Item GRIMOIRE = simple("amethyst_grimoire", new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
+    // ================================================================== materiais das criaturas do santuário (1.9.18)
+    /** Esqueleto de Ametista. Infusão: +1 de armadura no Guardião. Faz o Apito. */
+    public static final Item CRYSTALLIZED_BONE = simple("crystallized_bone", new Item.Properties());
+    /** Aranha de Cristal. Infusão: +5% de velocidade no Guardião. Vira linha. */
+    public static final Item CRYSTAL_SILK = simple("crystal_silk", new Item.Properties());
+    /** Traça de Ametista. Faz Flechas de Ametista e o Elixir Fantasma. */
+    public static final Item AMETHYST_DUST = simple("amethyst_dust", new Item.Properties());
+    /** Sentinela Fantasma. Infusão: +1 de dano no Guardião. Faz o Elixir Fantasma. */
+    public static final Item PHANTOM_ESSENCE = simple("phantom_essence", new Item.Properties().rarity(Rarity.UNCOMMON));
+    /** Guardião de Geodo. Infusão: +4 de vida no Guardião. Faz o Martelo de Geodo. */
+    public static final Item GEODE_CORE = simple("geode_core", new Item.Properties().rarity(Rarity.RARE));
+
+    /** Apito de Osso Cristalizado: chama o Guardião para perto. */
+    public static final Item GUARDIAN_WHISTLE = register("guardian_whistle", GuardianWhistleItem::new,
+            new Item.Properties().durability(64).rarity(Rarity.UNCOMMON));
+    /** Martelo de Geodo: arma pesada com o Pisão de Geodo no clique direito. */
+    public static final Item GEODE_HAMMER = register("geode_hammer", GeodeHammerItem::new,
+            new Item.Properties().sword(MATERIAL, 7.0F, -3.2F).durability(1400).rarity(Rarity.RARE));
+    /** Elixir Fantasma: Invisibilidade, Visão Noturna e Queda Lenta por 2 minutos. */
+    public static final Item PHANTOM_ELIXIR = register("phantom_elixir", Item::new,
+            new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).usingConvertsTo(Items.GLASS_BOTTLE)
+                    .component(DataComponents.CONSUMABLE, Consumables.defaultDrink().onConsume(new ApplyStatusEffectsConsumeEffect(List.of(
+                            fx(MobEffects.INVISIBILITY, 2400, 0),
+                            fx(MobEffects.NIGHT_VISION, 2400, 0),
+                            fx(MobEffects.SLOW_FALLING, 2400, 0)))).build()));
+
     // ================================================================== aba criativa
     public static final CreativeModeTab TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
             ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("warden_amethyst")),

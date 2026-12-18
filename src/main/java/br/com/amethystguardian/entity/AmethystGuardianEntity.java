@@ -634,6 +634,11 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
             return super.mobInteract(player, hand);
         }
         ItemStack held = player.getItemInHand(hand);
+        int infusao = tipoInfusao(held);
+        if (infusao >= 0) {
+            if (!this.level().isClientSide()) infundir(player, held, infusao);
+            return InteractionResult.SUCCESS;
+        }
         if (held.is(Items.AMETHYST_SHARD)) {
             if (!this.level().isClientSide()) {
                 if (isMaxLevel()) {
@@ -693,9 +698,47 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         guardianStorage.setChanged();
     }
 
+    // ------------------------------------------------------------------ infusões (1.9.18)
+    /** Materiais das criaturas do santuário dados ao Guardião deixam ele mais forte para sempre (até morrer). */
+    public static final String[] INFUSOES = {"geode_core", "phantom_essence", "crystal_silk", "crystallized_bone"};
+    public static final int[] INFUSAO_MAX = {5, 5, 4, 5};
+    private final int[] infusoes = new int[4];
+
+    public int infusao(int tipo) { return infusoes[tipo]; }
+
+    private static int tipoInfusao(ItemStack stack) {
+        if (stack.is(br.com.amethystguardian.item.WardenAmethystItems.GEODE_CORE)) return 0;
+        if (stack.is(br.com.amethystguardian.item.WardenAmethystItems.PHANTOM_ESSENCE)) return 1;
+        if (stack.is(br.com.amethystguardian.item.WardenAmethystItems.CRYSTAL_SILK)) return 2;
+        if (stack.is(br.com.amethystguardian.item.WardenAmethystItems.CRYSTALLIZED_BONE)) return 3;
+        return -1;
+    }
+
+    private void infundir(Player player, ItemStack held, int tipo) {
+        if (infusoes[tipo] >= INFUSAO_MAX[tipo]) {
+            player.sendSystemMessage(Component.translatable("message.amethystguardian.infusao.max",
+                    Component.translatable("message.amethystguardian.infusao." + INFUSOES[tipo])), true);
+            return;
+        }
+        if (!player.getAbilities().instabuild) held.shrink(1);
+        infusoes[tipo]++;
+        applyLevelAttributes();
+        if (tipo == 0) this.heal(4.0F);
+        this.triggerAnim("attack", "happy");
+        EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 1.0F, 1.2F, EfeitosConfig.Cat.GUARDIAO);
+        if (this.level() instanceof ServerLevel server) {
+            EfeitosConfig.particulas(server, br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
+                    this.getX(), this.getY() + 0.8D, this.getZ(), 24, 0.4D, 0.5D, 0.4D, 0.05D);
+        }
+        player.sendSystemMessage(Component.translatable("message.amethystguardian.infusao.feita",
+                Component.translatable("message.amethystguardian.infusao." + INFUSOES[tipo]), infusoes[tipo], INFUSAO_MAX[tipo]), true);
+    }
+
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
+        output.putInt("Infusoes", infusoes[0] | infusoes[1] << 4 | infusoes[2] << 8 | infusoes[3] << 12);
         output.putBoolean("FlyingForm", this.isFlyingForm());
         output.putBoolean("SanctuaryWild", this.sanctuaryWild);
         output.putInt("GuardianXp", guardianXp);
@@ -729,6 +772,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         this.entityData.set(GUARDIAN_XP, guardianXp);
         this.entityData.set(GUARDIAN_LEVEL, guardianLevel);
         this.entityData.set(SKILL_RANKS, input.getInt("SkillRanks").orElse(0));
+        int inf = input.getInt("Infusoes").orElse(0);
+        for (int i = 0; i < 4; i++) infusoes[i] = Math.min(INFUSAO_MAX[i], (inf >> (4 * i)) & 15);
         applyLevelAttributes();
         this.setHealth(Math.min(this.getHealth(), this.getMaxHealth()));
         this.entityData.set(FOLLOW_PROTECT_MODE, input.getBooleanOr("FollowProtectMode", true));
@@ -846,11 +891,14 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
      */
     private void applyLevelAttributes() {
         int level = Math.max(1, Math.min(GuardianProgression.MAX_LEVEL, getGuardianLevel()));
-        setBaseAttribute(Attributes.MAX_HEALTH, GuardianProgression.maxHealth(level));
-        setBaseAttribute(Attributes.ATTACK_DAMAGE, GuardianProgression.attackDamage(level));
-        setBaseAttribute(Attributes.ARMOR, GuardianProgression.armor(level));
-        setBaseAttribute(Attributes.FLYING_SPEED, GuardianProgression.flyingSpeed(level));
-        setBaseAttribute(Attributes.MOVEMENT_SPEED, GuardianProgression.moveSpeed(level));
+        // infusões: Núcleo de Geodo +4 vida, Essência Fantasma +1 dano, Seda de Cristal +5% velocidade, Osso Cristalizado +1 armadura
+        int[] infusoes = this.infusoes != null ? this.infusoes : new int[4];   // pode rodar antes dos campos existirem
+        double rapidez = 1.0D + 0.05D * infusoes[2];
+        setBaseAttribute(Attributes.MAX_HEALTH, GuardianProgression.maxHealth(level) + 4.0D * infusoes[0]);
+        setBaseAttribute(Attributes.ATTACK_DAMAGE, GuardianProgression.attackDamage(level) + 1.0D * infusoes[1]);
+        setBaseAttribute(Attributes.ARMOR, GuardianProgression.armor(level) + 1.0D * infusoes[3]);
+        setBaseAttribute(Attributes.FLYING_SPEED, GuardianProgression.flyingSpeed(level) * rapidez);
+        setBaseAttribute(Attributes.MOVEMENT_SPEED, GuardianProgression.moveSpeed(level) * rapidez);
         this.setHealth(Math.min(this.getHealth(), this.getMaxHealth()));
     }
 

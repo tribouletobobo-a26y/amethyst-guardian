@@ -210,3 +210,27 @@ Strażnik geody obrywa
 Strażnik geody rozpada się
 Ciężkie kroki
 Strażnik geody uderza
+Skrystalizowana kość
+Kryształowy jedwab
+Ametystowy pył
+Widmowa esencja
+Rdzeń geody
+Gwizdek strażnika
+Młot geody
+Widmowy eliksir
+Żaden twój strażnik nie jest załadowany w tym wymiarze
+Twój strażnik odpowiedział na wezwanie
+Infuzja: %s (%s/%s)
+Twój strażnik ma już maksimum: %s
+Rdzeń geody, +4 zdrowia
+Widmowa esencja, +1 obrażeń
+Kryształowy jedwab, +5% szybkości
+Skrystalizowana kość, +1 pancerza
+Daj strażnikowi: +1 pancerza (do 5). Do gwizdka i młota.
+Daj strażnikowi: +5% szybkości (do 4). Daje 3 nici.
+Do ametystowych strzał i widmowego eliksiru.
+Daj strażnikowi: +1 obrażeń (do 5). Do widmowego eliksiru.
+Daj strażnikowi: +4 zdrowia (do 5). Do młota geody.
+PPM: przywołuje strażnika do ciebie (odnowienie 30 s).
+PPM na ziemi: Tąpnięcie geody, fala, która rani i podrzuca (odnowienie 8 s).
+Niewidzialność, noktowizja i powolne opadanie przez 2 minuty.

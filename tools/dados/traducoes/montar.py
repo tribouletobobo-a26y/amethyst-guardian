@@ -6,7 +6,7 @@ rode `montar.py --lista` para atualizar en_us.txt e acrescente a tradução na m
 Variantes (es_mx, fr_ca, ...) copiam a língua base. Nomes de marca (categoria de teclas, aba do criativo) ficam
 "Amethyst Guardian" em todas as línguas.
 """
-import json, os, sys, collections
+import json, os, re, sys, collections
 AQUI = os.path.dirname(os.path.abspath(__file__))
 LANG = os.path.join(AQUI, '..', '..', '..', 'src', 'main', 'resources', 'assets', 'amethystguardian', 'lang')
 MARCA = {'key.category.amethystguardian.main', 'itemGroup.amethystguardian.main'}
@@ -39,7 +39,7 @@ def main():
         mapa = dict(zip(base, linhas))
         d = collections.OrderedDict()
         for k, v in en.items():
-            t = v if k in MARCA else mapa[v]
+            t = v if k in MARCA else re.sub(r'%(?![s%]|\d+\$s)', '%%', mapa[v])   # % solto vira %% (o jogo exige)
             if v.count('%s') != t.count('%s'):
                 print(f'ERRO {lingua}: {k} perdeu o %s'); erros += 1
             d[k] = t

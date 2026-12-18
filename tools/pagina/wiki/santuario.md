@@ -101,3 +101,24 @@ Cada andar tem o seu tipo de baú. Quanto mais fundo, melhor o saque.
 - **Caçador do Santuário** ✦: derrotar todas as criaturas do santuário (esqueleto, aranha, traça, sentinela e guardião). Dá 150 de experiência.
 
 > O Guardião de Ametista **não** aparece nos santuários: ele só nasce no [ritual de invocação](ritual-de-invocacao.html).
+
+## Materiais das criaturas
+Abatidas por você, as criaturas podem soltar um material próprio. **Pilhagem** aumenta a quantidade.
+
+| Criatura | Material | Chance | Para que serve |
+|---|---|:-:|---|
+| Esqueleto de Ametista | [Osso Cristalizado](item-crystallized_bone.html) | 60% | Infusão de armadura, Apito do Guardião, cabo do Martelo |
+| Aranha de Cristal | [Seda de Cristal](item-crystal_silk.html) | 60% | Infusão de velocidade, 3 linhas |
+| Traça de Ametista | [Pó de Ametista](item-amethyst_dust.html) | 40% | Flechas de Ametista, Elixir Fantasma |
+| Sentinela Fantasma | [Essência Fantasma](item-phantom_essence.html) | 50% | Infusão de dano, Elixir Fantasma |
+| Guardião de Geodo | [Núcleo de Geodo](item-geode_core.html) | 35% | Infusão de vida, Martelo de Geodo |
+
+### Infusões do Guardião
+Clique direito no **seu** Guardião com o material. O bônus é para sempre, mas se perde se ele morrer.
+
+| Material | Bônus | Máximo |
+|---|---|:-:|
+| Núcleo de Geodo | +4 de vida | 5 (+20) |
+| Essência Fantasma | +1 de dano | 5 (+5) |
+| Seda de Cristal | +5% de velocidade | 4 (+20%) |
+| Osso Cristalizado | +1 de armadura | 5 (+5) |

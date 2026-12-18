@@ -210,3 +210,27 @@ Guardián de Geoda herido
 Guardián de Geoda se derrumba
 Pasos pesados
 Guardián de Geoda golpea
+Hueso Cristalizado
+Seda de Cristal
+Polvo de Amatista
+Esencia Fantasma
+Núcleo de Geoda
+Silbato del Guardián
+Martillo de Geoda
+Elixir Fantasma
+Ninguno de tus Guardianes está cargado en esta dimensión
+Tu Guardián acudió a la llamada
+Infusión: %s (%s/%s)
+Tu Guardián ya tiene el máximo de %s
+Núcleo de Geoda, +4 de vida
+Esencia Fantasma, +1 de daño
+Seda de Cristal, +5% de velocidad
+Hueso Cristalizado, +1 de armadura
+Dáselo a tu Guardián: +1 de armadura (hasta 5). Crea el Silbato y el Martillo.
+Dáselo a tu Guardián: +5% de velocidad (hasta 4). Se convierte en 3 hilos.
+Crea Flechas de Amatista y el Elixir Fantasma.
+Dáselo a tu Guardián: +1 de daño (hasta 5). Crea el Elixir Fantasma.
+Dáselo a tu Guardián: +4 de vida (hasta 5). Crea el Martillo de Geoda.
+Clic derecho: llama a tu Guardián a tu lado (30 s de recarga).
+Clic derecho en el suelo: Pisotón de Geoda, una onda que hiere y lanza hacia arriba (8 s de recarga).
+Invisibilidad, Visión nocturna y Caída lenta durante 2 minutos.

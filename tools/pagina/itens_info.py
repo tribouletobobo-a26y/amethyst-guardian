@@ -9,6 +9,7 @@
 #   obter  texto extra de "Como obter" (Markdown, opcional; receitas e baús entram sozinhos)
 #   ver    lista de (arquivo.html, título) para "Veja também"
 
+VER_MAT = [('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas'), ('guardiao.html', 'O Guardião')]
 ARM_BASE = {'helmet': 11, 'chestplate': 16, 'leggings': 15, 'boots': 13}
 ARM_SLOT = {'helmet': 'Cabeça', 'chestplate': 'Peito', 'leggings': 'Pernas', 'boots': 'Pés'}
 ARM_SETS = {
@@ -145,6 +146,30 @@ ITENS = {
                               uso='- **Comer:** Velocidade por 15 s e **4 pontos de experiência**.\n'
                                   '- **No Altar de Ametista:** bênção de Força II + Regeneração por 60 s.',
                               ver=[('consumiveis.html', 'Consumíveis e materiais'), ('blocos.html', 'Blocos')]),
+    # ---- materiais das criaturas e itens feitos com eles (1.9.18)
+    'crystallized_bone': dict(cat='Material', desc='Osso tomado por cristais de ametista. Cai do **Esqueleto de Ametista** (60%, só abatido por jogador).',
+                              attrs=[('Infusão no Guardião', '+1 de armadura (até 5)')],
+                              uso='- **Clique direito no seu Guardião:** +1 de armadura para sempre (até 5).\n- Faz o **Apito do Guardião** e o cabo do **Martelo de Geodo**.', ver=VER_MAT),
+    'crystal_silk': dict(cat='Material', desc='Fio brilhante de cristal. Cai da **Aranha de Cristal** (60%, 1 a 2).',
+                         attrs=[('Infusão no Guardião', '+5% de velocidade (até 4)')],
+                         uso='- **Clique direito no seu Guardião:** +5% de velocidade de andar e voar (até 4).\n- Sozinha na bancada vira **3 linhas**.', ver=VER_MAT),
+    'amethyst_dust': dict(cat='Material', desc='Pó fino de ametista. Cai da **Traça de Ametista** (40%).',
+                          uso='- **Pó + 4 flechas:** 4 Flechas de Ametista.\n- Ingrediente do **Elixir Fantasma**.', ver=VER_MAT),
+    'phantom_essence': dict(cat='Material', desc='Chama fria da **Sentinela Fantasma** (50%).',
+                            attrs=[('Infusão no Guardião', '+1 de dano (até 5)')],
+                            uso='- **Clique direito no seu Guardião:** +1 de dano (até 5).\n- Ingrediente do **Elixir Fantasma**.', ver=VER_MAT),
+    'geode_core': dict(cat='Material', desc='O coração de pedra e cristal do **Guardião de Geodo** (35%).',
+                       attrs=[('Infusão no Guardião', '+4 de vida (até 5)')],
+                       uso='- **Clique direito no seu Guardião:** +4 de vida (até 5).\n- Faz o **Martelo de Geodo** (2 núcleos).', ver=VER_MAT),
+    'guardian_whistle': dict(cat='Ferramenta', desc='Apito de osso cristalizado que **chama o seu Guardião**.',
+                             attrs=[('Usos', 64), ('Recarga', '30 s')],
+                             uso='**Clique direito:** o Guardião aparece atrás de você, de qualquer distância, se estiver carregado na mesma dimensão.', ver=VER_MAT),
+    'geode_hammer': dict(cat='Arma', desc='O martelo do Guardião de Geodo, feito com dois **Núcleos de Geodo**.',
+                         attrs=[('Dano', 11), ('Velocidade', 0.8), ('Durabilidade', 1400)],
+                         uso='**Clique direito no chão: Pisão de Geodo.** Uma onda num raio de 4 blocos fere (até 9 de dano) e joga os inimigos para cima. Recarga de 8 s, gasta 3 de durabilidade.', ver=VER_MAT),
+    'phantom_elixir': dict(cat='Consumível', desc='Elixir feito com Essência Fantasma e Pó de Ametista.',
+                           attrs=[('Duração', '2 min'), ('Empilha', 16)],
+                           uso='**Beber:** Invisibilidade, Visão Noturna e Queda Lenta por 2 minutos.', ver=VER_MAT),
     'sanctuary_compass': dict(cat='Ferramenta', desc='Bússola de ouro e ametista que acha o **Santuário do Geodo** mais próximo.',
                               attrs=[('Alcance da busca', '~1600 blocos'), ('Espera entre buscas', '3 s'), ('Funciona em', 'Mundo normal'), ('Empilha', 1)],
                               uso='**Clique direito** para a bússola procurar o santuário mais próximo. A agulha passa a **apontar para ele** '

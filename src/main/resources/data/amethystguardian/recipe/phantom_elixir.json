@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "amethystguardian:phantom_essence",
+    "amethystguardian:amethyst_dust",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "amethystguardian:phantom_elixir",
+    "count": 1
+  }
+}
