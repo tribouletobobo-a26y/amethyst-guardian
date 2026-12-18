@@ -50,3 +50,15 @@ Estas regras ficam no arquivo `config/amethystguardian.json`.
 | Traças invocadas somem em ~30 s | sim | — |
 
 A vida nova vale para as criaturas que aparecerem depois da mudança.
+
+## Mod Menu
+Com o [Mod Menu](https://modrinth.com/mod/modmenu) instalado, o botão **Configurar** do Amethyst Guardian abre esta mesma tela.
+
+## Minimapas
+Funciona com **Xaero's Minimap**, **JourneyMap** e **VoxelMap**, sem instalar nada a mais.
+- Quando a **Bússola do Santuário** acha um santuário, aparece no chat um botão para **adicionar o ponto** no seu minimapa.
+- O mesmo acontece quando você pede a posição do **Guardião** e ele não está carregado.
+- Para desligar: **Interface → Pontos no minimapa**.
+
+## Idiomas
+Os nomes de itens, blocos, criaturas, teclas e conquistas estão em 27 idiomas. As telas do mod e o Grimório ainda estão só em português.
