@@ -41,3 +41,7 @@ processResources {
     }
 }
 
+
+// A API do Mod Menu é só uma cópia para compilar (src/main/java/com/terraformersmc); o Mod Menu real traz as classes.
+jar { exclude 'com/terraformersmc/**' }
+sourcesJar { exclude 'com/terraformersmc/**' }

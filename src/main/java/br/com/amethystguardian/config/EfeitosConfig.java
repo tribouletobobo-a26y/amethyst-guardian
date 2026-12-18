@@ -44,7 +44,8 @@ public final class EfeitosConfig {
     /** Preferências de efeitos de um jogador. */
     public static final class Prefs {
         public int particulas = 2;                            // 0 Baixo .. 3 Fabuloso
-        public boolean aura = false;                          // (só no cliente) brilhos em volta das criaturas
+        public boolean aura = false;
+        public int mapas = 0;                                 // mods de minimapa do jogador (bits de Minimapas)                          // (só no cliente) brilhos em volta das criaturas
         public final float[] volume = new float[Cat.values().length];
         public Prefs() { java.util.Arrays.fill(volume, 1.0F); }
         public float fator() { return FATOR[Math.max(0, Math.min(3, particulas))]; }
@@ -57,8 +58,9 @@ public final class EfeitosConfig {
     private static final Map<UUID, Prefs> JOGADORES = new ConcurrentHashMap<>();
     private static final RandomSource RNG = RandomSource.create();
 
-    public static void definir(UUID jogador, int particulas, float[] volumes) {
+    public static void definir(UUID jogador, int particulas, float[] volumes, int mapas) {
         Prefs p = new Prefs();
+        p.mapas = mapas;
         p.particulas = Math.max(0, Math.min(3, particulas));
         for (int i = 0; i < p.volume.length && i < volumes.length; i++) p.volume[i] = Math.max(0.0F, Math.min(1.0F, volumes[i]));
         JOGADORES.put(jogador, p);

@@ -121,7 +121,7 @@ public final class WardenAmethystBlocks {
         B block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(props.setId(key)));
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id(name));
         Item item = Registry.register(BuiltInRegistries.ITEM, itemKey,
-                new BlockItem(block, new Item.Properties().setId(itemKey)));
+                new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
         ITEMS.add(item);
         return block;
     }

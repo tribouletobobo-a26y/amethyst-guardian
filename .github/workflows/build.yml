@@ -35,6 +35,12 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
+      - name: Conferir nomes e traduções
+        run: |
+          python3 tools/dados/traducoes/montar.py
+          python3 tools/dados/verificar_nomes.py
+          git diff --exit-code -- src/main/resources/assets/amethystguardian/lang || (echo "::error::rode tools/dados/traducoes/montar.py e envie os .json" && exit 1)
+
       - name: Compilar
         run: |
           chmod +x ./gradlew

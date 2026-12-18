@@ -121,14 +121,14 @@
   "advancements.amethystguardian.geode_seal.title": "Geode Seal",
   "advancements.amethystguardian.geode_seal.description": "Craft a Geode Seal",
   "advancements.amethystguardian.colossus_summon.title": "The Awakening",
-  "advancements.amethystguardian.colossus_summon.description": "Offer the Seal at the Altar and wake the Colosso",
+  "advancements.amethystguardian.colossus_summon.description": "Offer the Seal at the Altar and wake the Colossus",
   "advancements.amethystguardian.colossus_kill.title": "Crystal Breaker",
   "advancements.amethystguardian.colossus_kill.description": "Defeat the Amethyst Colossus",
   "advancements.amethystguardian.amethyst_heart.title": "Pulsing Heart",
   "advancements.amethystguardian.amethyst_heart.description": "Absorb an Amethyst Heart",
-  "subtitles.amethystguardian.colossus_slam": "Colosso slams the ground",
-  "subtitles.amethystguardian.colossus_swipe": "Colosso swipes",
-  "subtitles.amethystguardian.colossus_cast": "Colosso casts",
+  "subtitles.amethystguardian.colossus_slam": "Colossus slams the ground",
+  "subtitles.amethystguardian.colossus_swipe": "Colossus swipes",
+  "subtitles.amethystguardian.colossus_cast": "Colossus casts",
   "subtitles.amethystguardian.crystal_fall": "Crystal falls",
   "subtitles.amethystguardian.colossus_shatter": "Shard explosion",
   "subtitles.amethystguardian.colossus_summon": "Spirits summoned",
@@ -196,5 +196,7 @@
   "advancements.amethystguardian.sanctuary_guardian.description": "Defeat a Geode Guardian",
   "advancements.amethystguardian.sanctuary_hunter.title": "Sanctuary Hunter",
   "advancements.amethystguardian.sanctuary_hunter.description": "Defeat every creature of the Geode Sanctuary",
-  "key.amethystguardian.open_config": "Open Amethyst Guardian settings"
+  "key.amethystguardian.open_config": "Open Amethyst Guardian settings",
+  "entity.amethystguardian.amethyst_guardian": "Amethyst Guardian",
+  "entity.amethystguardian.amethyst_bolt": "Amethyst Bolt"
 }

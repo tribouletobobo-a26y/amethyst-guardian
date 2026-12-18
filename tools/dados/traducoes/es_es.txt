@@ -1,0 +1,190 @@
+Escudo de Amatista
+Guardián de Amatista
+Abrir menú del Guardián de Amatista
+Abrir mochila del Guardián
+Esencia de Cristal
+Habilidad 1: Nova de Cristal
+Habilidad 2: Ráfaga Prismática
+Habilidad 3: Embestida Cristalina
+Habilidad 4: Bendición de Amatista
+Habilidad 5: Tormenta de Cristales
+Cambiar modo de la IA (agresivo / defensivo / quieto)
+Habilidad 6: Escudo de Amatista (apoyo)
+Habilidad 7: Aura Prismática (apoyo)
+Casco de Amatista
+Peto de Amatista
+Grebas de Amatista
+Botas de Amatista
+Casco Prismático
+Peto Prismático
+Grebas Prismáticas
+Botas Prismáticas
+Casco Abisal
+Peto Abisal
+Grebas Abisales
+Botas Abisales
+Hoja de Amatista
+Sable Prismático
+Mandoble Abisal
+Katana de Cristal
+Cimitarra de Geoda
+Filo Estelar
+Arco de Amatista
+Corona Real de Amatista
+Manto Real de Amatista
+Túnica Real de Amatista
+Botas Reales de Amatista
+Cetro Real
+Varita Real
+Filigrana Dorada
+Racimo de Amatista Tallado
+Seda Sombría
+Núcleo Real
+Espada de Amatista
+Pico de Amatista
+Hacha de Amatista
+Pala de Amatista
+Azada de Amatista
+Ballesta de Amatista
+Flecha de Amatista
+Bastón Arcano
+Orbe de Amatista
+Varita de Amatista
+Tomo de Amatista
+Tótem de Amatista
+Amuleto de Amatista
+Anillo de Amatista
+Brazalete de Amatista
+Manzana de Amatista
+Poción Arcana de Amatista
+Fragmento de Amatista
+Lingote de Amatista Refinada
+Cristal Arcano
+Altar de Amatista
+Pilar de Amatista
+Brasero de Amatista
+Estandarte de Amatista
+Trono de Amatista
+Conjuro arcano
+Cristal se rompe
+Orbe de amatista cura
+Brotan púas de cristal
+Tótem de amatista se rompe
+Brasero de amatista crepita
+Trono resuena
+Amatista destella
+Escudo de amatista bloquea
+Warden — Set de Amatista
+Amatista Arcana
+Encuentra un fragmento de amatista. ¡Recibiste el Grimorio!
+El saber es poder
+Ten el Grimorio de Amatista (tecla K)
+Esencia pura
+Fabrica una Esencia de Cristal
+Vínculo de cristal
+Invoca y vincúlate con el Guardián de Amatista
+Forja arcana
+Fabrica un Lingote de Amatista Refinada
+Herramientas cristalinas
+Fabrica un arma o herramienta de amatista
+Puntería de cristal
+Consigue un arco, ballesta o flecha de amatista
+Muro violeta
+Fabrica el Escudo de Amatista
+Corazón de la magia
+Fabrica un Cristal Arcano
+Arcanista
+Consigue un bastón, orbe, varita o tomo de amatista
+Bien equipado
+Equipa un accesorio en su espacio
+Joyería completa
+Lleva anillo, brazalete y amuleto a la vez
+Inmortal cristalino
+Sálvate con el Tótem de Amatista
+Fruto violeta
+Come una Manzana de Amatista
+Realeza
+Ten las 4 piezas de la Regalía de Amatista
+Santuario
+Coloca un Altar de Amatista
+Majestad
+Siéntate en el Trono de Amatista
+Sello de Geoda
+Fabrica un Sello de Geoda
+El despertar
+Ofrece el Sello en el Altar y despierta al Coloso
+Rompecristales
+Derrota al Coloso de Amatista
+Corazón palpitante
+Absorbe un Corazón de Amatista
+Coloso golpea el suelo
+Coloso barre
+Coloso conjura
+Cristal cae
+Explosión de fragmentos
+Espíritus invocados
+Algo emerge
+Ritual resuena
+Corazón de Amatista
+Grimorio de Amatista
+Coloso de Amatista
+Espíritu de Amatista
+Abrir Grimorio de Amatista
+Abrir logros de Amatista
+Amatista
+Guadaña de Amatista
+Guadaña corta
+Guadaña gira
+Guadaña zumba
+Guadaña golpea
+Guadaña resuena
+Guadaña se arma
+Guadaña se agrieta
+Santuario de Geoda
+Encuentra un Santuario de Geoda en las profundidades
+Ladrillos de Amatista
+Escaleras de Ladrillos de Amatista
+Losa de Ladrillos de Amatista
+Amatista Pulida
+Amatista Cincelada
+Bloque de Geoda
+Farol de Amatista
+Esqueleto de Amatista
+Guardián de Geoda
+Araña de Cristal
+Centinela Fantasma
+Baldosas de Amatista
+Ladrillos de Amatista Agrietados
+Muro de Ladrillos de Amatista
+Pilar de Amatista Pulida
+Lámpara de Cristal
+Librería de Amatista
+Huevo de Esqueleto de Amatista
+Huevo de Guardián de Geoda
+Huevo de Araña de Cristal
+Huevo de Centinela Fantasma
+Polilla de Amatista
+Huevo de Polilla de Amatista
+Brújula del Santuario
+Santuario de Geoda a %s bloques
+No hay ningún Santuario de Geoda cerca
+La brújula solo detecta santuarios en el Mundo Normal
+Reparación de amatista
+Reparación de la Regalía
+Reparación del Set de Amatista
+Aguja de cristal
+Fabrica una Brújula del Santuario
+Tres pisos de tesoro
+Saquea cofres en los tres pisos de un Santuario de Geoda
+Bóveda de Geoda
+Abre un cofre del tesoro del Santuario
+¡Fuera, polillas!
+Derrota a una Polilla de Amatista
+Tiro fantasma
+Derrota a un Centinela Fantasma con un proyectil
+Bajo el martillo
+Derrota a un Guardián de Geoda
+Cazador del Santuario
+Derrota a todas las criaturas del Santuario de Geoda
+Abrir ajustes del Guardián de Amatista
+Rayo de Amatista

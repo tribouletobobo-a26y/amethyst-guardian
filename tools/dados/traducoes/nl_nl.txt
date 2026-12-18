@@ -1,0 +1,190 @@
+Amethistschild
+Amethistwachter
+Menu van de Amethistwachter openen
+Rugzak van de wachter openen
+Kristalessentie
+Vaardigheid 1: Kristalnova
+Vaardigheid 2: Prismatisch salvo
+Vaardigheid 3: Kristalaanval
+Vaardigheid 4: Amethistzegen
+Vaardigheid 5: Kristalstorm
+AI-modus wisselen (agressief / verdedigend / blijven)
+Vaardigheid 6: Amethistschild (ondersteuning)
+Vaardigheid 7: Prismatische aura (ondersteuning)
+Amethisthelm
+Amethistkuras
+Amethistbeenstukken
+Amethistlaarzen
+Prismatische helm
+Prismatisch kuras
+Prismatische beenstukken
+Prismatische laarzen
+Abyssale helm
+Abyssaal kuras
+Abyssale beenstukken
+Abyssale laarzen
+Amethistkling
+Prismatische sabel
+Abyssaal slagzwaard
+Kristalkatana
+Geodekromzwaard
+Sterrensnede
+Amethistboog
+Koninklijke amethistkroon
+Koninklijke amethistmantel
+Koninklijk amethistgewaad
+Koninklijke amethistlaarzen
+Koninklijke scepter
+Koninklijke staf
+Gouden filigraan
+Geslepen amethistcluster
+Schaduwzijde
+Koninklijke kern
+Amethistzwaard
+Amethisthouweel
+Amethistbijl
+Amethistschep
+Amethistschoffel
+Amethistkruisboog
+Amethistpijl
+Arcane staf
+Amethistbol
+Amethisttoverstaf
+Amethistfoliant
+Amethisttotem
+Amethistamulet
+Amethistring
+Amethistarmband
+Amethistappel
+Arcane amethistdrank
+Amethistfragment
+Geraffineerde amethiststaaf
+Arcaan kristal
+Amethistaltaar
+Amethistpilaar
+Amethistvuurkorf
+Amethistbanier
+Amethisttroon
+Arcane spreuk
+Kristal breekt
+Amethistbol geneest
+Kristalpunten schieten op
+Amethisttotem breekt
+Amethistvuurkorf knettert
+Troon resoneert
+Amethist glinstert
+Amethistschild blokkeert
+Warden — Amethistset
+Arcane amethist
+Vind een amethistscherf. Je hebt het Grimoire ontvangen!
+Kennis is macht
+Bezit het Amethistgrimoire (toets K)
+Pure essentie
+Maak een Kristalessentie
+Kristalband
+Roep de Amethistwachter op en verbind je met hem
+Arcane smidse
+Maak een Geraffineerde amethiststaaf
+Kristallijne gereedschappen
+Maak een amethistwapen of -gereedschap
+Kristalvizier
+Verkrijg een amethistboog, -kruisboog of -pijl
+Paarse muur
+Maak het Amethistschild
+Hart van de magie
+Maak een Arcaan kristal
+Arcanist
+Verkrijg een amethiststaf, -bol, -toverstaf of -foliant
+Goed uitgerust
+Draag een accessoire in zijn vak
+Volledige sieraden
+Draag ring, armband en amulet tegelijk
+Kristallijne onsterfelijke
+Word gered door het Amethisttotem
+Paarse vrucht
+Eet een Amethistappel
+Koningschap
+Bezit alle 4 delen van de Amethistregalia
+Heiligdom
+Plaats een Amethistaltaar
+Majesteit
+Ga op de Amethisttroon zitten
+Geodezegel
+Maak een Geodezegel
+Het ontwaken
+Offer het zegel op het altaar en wek de Kolos
+Kristalbreker
+Versla de Amethistkolos
+Kloppend hart
+Absorbeer een Amethisthart
+Kolos slaat op de grond
+Kolos haalt uit
+Kolos spreekt een spreuk uit
+Kristal valt
+Scherfexplosie
+Geesten opgeroepen
+Er verschijnt iets
+Ritueel resoneert
+Amethisthart
+Amethistgrimoire
+Amethistkolos
+Amethistgeest
+Amethistgrimoire openen
+Amethistvooruitgang openen
+Amethist
+Amethistzeis
+Zeis snijdt
+Zeis draait
+Zeis zoemt
+Zeis slaat toe
+Zeis resoneert
+Zeis voegt zich samen
+Zeis barst
+Geodeheiligdom
+Vind een Geodeheiligdom in de diepte
+Amethistbakstenen
+Amethistbakstenen trap
+Amethistbakstenen plaat
+Gepolijste amethist
+Gebeitelde amethist
+Geodeblok
+Amethistlantaarn
+Amethistskelet
+Geodewachter
+Kristalspin
+Spookschildwacht
+Amethisttegels
+Gebarsten amethistbakstenen
+Amethistbakstenen muur
+Gepolijste amethistpilaar
+Kristallamp
+Amethistboekenkast
+Amethistskelet-spawnei
+Geodewachter-spawnei
+Kristalspin-spawnei
+Spookschildwacht-spawnei
+Amethistmot
+Amethistmot-spawnei
+Heiligdomkompas
+Geodeheiligdom op %s blokken
+Geen Geodeheiligdom in de buurt
+Het kompas voelt heiligdommen alleen in de Bovenwereld
+Amethistreparatie
+Regaliareparatie
+Amethistsetreparatie
+Kristalnaald
+Maak een Heiligdomkompas
+Drie verdiepingen vol schatten
+Plunder kisten op alle drie verdiepingen van een Geodeheiligdom
+Geodekluis
+Open een schatkist van het heiligdom
+Wegwezen, motten!
+Versla een Amethistmot
+Spookschot
+Versla een Spookschildwacht met een projectiel
+Onder de hamer
+Versla een Geodewachter
+Heiligdomjager
+Versla elk wezen van het Geodeheiligdom
+Instellingen van de Amethistwachter openen
+Amethistschicht

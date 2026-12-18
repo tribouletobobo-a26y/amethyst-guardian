@@ -33,6 +33,7 @@ public final class GuardianClientOptions {
     private static boolean vfxArmadura = true;  // partículas das peças de armadura
     private static boolean aura = false;        // brilhos em volta das criaturas do santuário
     private static boolean shieldHud = true;
+    private static boolean pontosMapa = true;   // (1.9.13) mandar a Bússola/Guardião ao minimapa
     private static final float[] volumes = {1, 1, 1, 1, 1, 1};
 
     private GuardianClientOptions() {}
@@ -62,6 +63,7 @@ public final class GuardianClientOptions {
             vfxArmadura = Boolean.parseBoolean(p.getProperty("vfxArmadura", "true"));
             aura = Boolean.parseBoolean(p.getProperty("aura", "false"));
             shieldHud = Boolean.parseBoolean(p.getProperty("shieldHud", "true"));
+            pontosMapa = Boolean.parseBoolean(p.getProperty("pontosMapa", "true"));
             for (int i = 0; i < volumes.length; i++) volumes[i] = clampInt(p.getProperty("volume" + i), 100, 0, 100) / 100.0F;
         } catch (IOException ignored) { }
     }
@@ -86,6 +88,7 @@ public final class GuardianClientOptions {
         p.setProperty("vfxArmadura", Boolean.toString(vfxArmadura));
         p.setProperty("aura", Boolean.toString(aura));
         p.setProperty("shieldHud", Boolean.toString(shieldHud));
+        p.setProperty("pontosMapa", Boolean.toString(pontosMapa));
         for (int i = 0; i < volumes.length; i++) p.setProperty("volume" + i, Integer.toString(Math.round(volumes[i] * 100)));
         try {
             Files.createDirectories(FILE.getParent());
@@ -115,6 +118,8 @@ public final class GuardianClientOptions {
     public static boolean vfxArmadura() { load(); return vfxArmadura; }
     public static boolean aura() { load(); return aura; }
     public static boolean shieldHud() { load(); return shieldHud; }
+    public static boolean pontosMapa() { load(); return pontosMapa; }
+    public static void togglePontosMapa() { load(); pontosMapa = !pontosMapa; save(); sincronizar(); }
     public static float volume(int cat) { load(); return volumes[cat]; }
 
     /** Baixo / Médio / Alto / Fabuloso ajustam tudo de uma vez; mexer num item vira "Personalizado". */
@@ -158,7 +163,7 @@ public final class GuardianClientOptions {
         System.arraycopy(volumes, 0, c.volume, 0, Math.min(volumes.length, c.volume.length));
         try {
             if (net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.canSend(br.com.amethystguardian.network.PrefsPayload.TYPE))
-                net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new br.com.amethystguardian.network.PrefsPayload(particulas, volumes.clone()));
+                net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new br.com.amethystguardian.network.PrefsPayload(particulas, volumes.clone(), pontosMapa ? br.com.amethystguardian.integracao.Minimapas.instalados() : 0));
         } catch (RuntimeException ignored) { }
     }
 

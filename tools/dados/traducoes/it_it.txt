@@ -1,0 +1,190 @@
+Scudo d'ametista
+Guardiano d'ametista
+Apri il menu del Guardiano d'ametista
+Apri lo zaino del Guardiano
+Essenza di cristallo
+Abilità 1: Nova di cristallo
+Abilità 2: Raffica prismatica
+Abilità 3: Carica cristallina
+Abilità 4: Benedizione d'ametista
+Abilità 5: Tempesta di cristalli
+Cambia modalità IA (aggressiva / difensiva / fermo)
+Abilità 6: Scudo d'ametista (supporto)
+Abilità 7: Aura prismatica (supporto)
+Elmo d'ametista
+Corazza d'ametista
+Gambali d'ametista
+Stivali d'ametista
+Elmo prismatico
+Corazza prismatica
+Gambali prismatici
+Stivali prismatici
+Elmo abissale
+Corazza abissale
+Gambali abissali
+Stivali abissali
+Lama d'ametista
+Sciabola prismatica
+Spadone abissale
+Katana di cristallo
+Scimitarra di geode
+Filo stellare
+Arco d'ametista
+Corona reale d'ametista
+Manto reale d'ametista
+Veste reale d'ametista
+Stivali reali d'ametista
+Scettro reale
+Bacchetta reale
+Filigrana dorata
+Grappolo d'ametista tagliato
+Seta d'ombra
+Nucleo reale
+Spada d'ametista
+Piccone d'ametista
+Ascia d'ametista
+Pala d'ametista
+Zappa d'ametista
+Balestra d'ametista
+Freccia d'ametista
+Bastone arcano
+Sfera d'ametista
+Bacchetta d'ametista
+Tomo d'ametista
+Totem d'ametista
+Amuleto d'ametista
+Anello d'ametista
+Bracciale d'ametista
+Mela d'ametista
+Pozione arcana d'ametista
+Frammento d'ametista
+Lingotto d'ametista raffinata
+Cristallo arcano
+Altare d'ametista
+Pilastro d'ametista
+Braciere d'ametista
+Stendardo d'ametista
+Trono d'ametista
+Incantesimo arcano
+Cristallo si frantuma
+Sfera d'ametista cura
+Spuntano punte di cristallo
+Totem d'ametista si frantuma
+Braciere d'ametista crepita
+Trono risuona
+Ametista luccica
+Scudo d'ametista para
+Warden — Set d'ametista
+Ametista arcana
+Trova un frammento d'ametista. Hai ricevuto il Grimorio!
+Sapere è potere
+Possiedi il Grimorio d'ametista (tasto K)
+Essenza pura
+Crea un'Essenza di cristallo
+Legame di cristallo
+Evoca il Guardiano d'ametista e legati a lui
+Forgia arcana
+Crea un Lingotto d'ametista raffinata
+Strumenti cristallini
+Crea un'arma o uno strumento d'ametista
+Mira di cristallo
+Ottieni un arco, una balestra o una freccia d'ametista
+Muro viola
+Crea lo Scudo d'ametista
+Cuore della magia
+Crea un Cristallo arcano
+Arcanista
+Ottieni un bastone, una sfera, una bacchetta o un tomo d'ametista
+Ben equipaggiato
+Equipaggia un accessorio nel suo slot
+Gioielli completi
+Indossa anello, bracciale e amuleto insieme
+Immortale cristallino
+Fatti salvare dal Totem d'ametista
+Frutto viola
+Mangia una Mela d'ametista
+Regalità
+Possiedi tutti e 4 i pezzi della Regalia d'ametista
+Santuario
+Piazza un Altare d'ametista
+Maestà
+Siediti sul Trono d'ametista
+Sigillo di geode
+Crea un Sigillo di geode
+Il risveglio
+Offri il Sigillo all'Altare e risveglia il Colosso
+Spaccacristalli
+Sconfiggi il Colosso d'ametista
+Cuore pulsante
+Assorbi un Cuore d'ametista
+Il Colosso colpisce il suolo
+Il Colosso sferza
+Il Colosso lancia un incantesimo
+Cristallo cade
+Esplosione di schegge
+Spiriti evocati
+Qualcosa emerge
+Il rituale risuona
+Cuore d'ametista
+Grimorio d'ametista
+Colosso d'ametista
+Spirito d'ametista
+Apri il Grimorio d'ametista
+Apri i progressi d'ametista
+Ametista
+Falce d'ametista
+La falce taglia
+La falce gira
+La falce ronza
+La falce colpisce
+La falce risuona
+La falce si ricompone
+La falce si incrina
+Santuario di geode
+Trova un Santuario di geode nelle profondità
+Mattoni d'ametista
+Scalini di mattoni d'ametista
+Lastra di mattoni d'ametista
+Ametista levigata
+Ametista cesellata
+Blocco di geode
+Lanterna d'ametista
+Scheletro d'ametista
+Guardiano di geode
+Ragno di cristallo
+Sentinella fantasma
+Piastrelle d'ametista
+Mattoni d'ametista incrinati
+Muretto di mattoni d'ametista
+Pilastro d'ametista levigata
+Lampada di cristallo
+Libreria d'ametista
+Uovo generatore di scheletro d'ametista
+Uovo generatore di guardiano di geode
+Uovo generatore di ragno di cristallo
+Uovo generatore di sentinella fantasma
+Tarma d'ametista
+Uovo generatore di tarma d'ametista
+Bussola del santuario
+Santuario di geode a %s blocchi
+Nessun Santuario di geode nelle vicinanze
+La bussola percepisce i santuari solo nell'Overworld
+Riparazione d'ametista
+Riparazione della Regalia
+Riparazione del set d'ametista
+Ago di cristallo
+Crea una Bussola del santuario
+Tre piani di tesori
+Saccheggia forzieri su tutti e tre i piani di un Santuario di geode
+Caveau di geode
+Apri un forziere del tesoro del Santuario
+Sciò, tarme!
+Sconfiggi una Tarma d'ametista
+Colpo fantasma
+Sconfiggi una Sentinella fantasma con un proiettile
+Sotto il martello
+Sconfiggi un Guardiano di geode
+Cacciatore del Santuario
+Sconfiggi ogni creatura del Santuario di geode
+Apri le impostazioni del Guardiano d'ametista
+Dardo d'ametista

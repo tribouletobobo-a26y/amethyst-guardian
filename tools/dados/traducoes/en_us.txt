@@ -1,0 +1,190 @@
+Amethyst Shield
+Amethyst Guardian
+Open Amethyst Guardian menu
+Open Guardian backpack
+Crystal Essence
+Skill 1: Crystal Nova
+Skill 2: Prismatic Burst
+Skill 3: Crystal Charge
+Skill 4: Amethyst Blessing
+Skill 5: Crystal Storm
+Cycle AI mode (aggressive / defensive / stay)
+Skill 6: Amethyst Shield (support)
+Skill 7: Prismatic Aura (support)
+Amethyst Helmet
+Amethyst Chestplate
+Amethyst Leggings
+Amethyst Boots
+Prismatic Helmet
+Prismatic Chestplate
+Prismatic Leggings
+Prismatic Boots
+Abyssal Helmet
+Abyssal Chestplate
+Abyssal Leggings
+Abyssal Boots
+Amethyst Blade
+Prismatic Saber
+Abyssal Greatsword
+Crystal Katana
+Geode Scimitar
+Stellar Edge
+Amethyst Bow
+Amethyst Regal Crown
+Amethyst Regal Mantle
+Amethyst Regal Robe
+Amethyst Regal Boots
+Regal Scepter
+Regal Wand
+Golden Filigree
+Cut Amethyst Cluster
+Shadow Silk
+Regal Core
+Amethyst Sword
+Amethyst Pickaxe
+Amethyst Axe
+Amethyst Shovel
+Amethyst Hoe
+Amethyst Crossbow
+Amethyst Arrow
+Arcane Staff
+Amethyst Orb
+Amethyst Wand
+Amethyst Tome
+Amethyst Totem
+Amethyst Amulet
+Amethyst Ring
+Amethyst Bracelet
+Amethyst Apple
+Arcane Amethyst Potion
+Amethyst Fragment
+Refined Amethyst Ingot
+Arcane Crystal
+Amethyst Altar
+Amethyst Pillar
+Amethyst Brazier
+Amethyst Standard
+Amethyst Throne
+Arcane cast
+Crystal shatters
+Amethyst orb heals
+Crystal spikes erupt
+Amethyst totem shatters
+Amethyst brazier crackles
+Throne resonates
+Amethyst glimmers
+Amethyst shield blocks
+Warden — Amethyst Set
+Arcane Amethyst
+Find an amethyst shard. You received the Grimoire!
+Knowledge is Power
+Own the Amethyst Grimoire (K key)
+Pure Essence
+Craft a Crystal Essence
+Crystal Bond
+Summon and bond with the Amethyst Guardian
+Arcane Forge
+Make a Refined Amethyst Ingot
+Crystalline Tools
+Craft an amethyst weapon or tool
+Crystal Aim
+Get an amethyst bow, crossbow or arrow
+Violet Wall
+Craft the Amethyst Shield
+Heart of Magic
+Make an Arcane Crystal
+Arcanist
+Get an amethyst staff, orb, wand or tome
+Well Equipped
+Equip an accessory in its slot
+Full Jewelry
+Wear ring, bracelet and amulet at once
+Crystalline Immortal
+Be saved by the Amethyst Totem
+Violet Fruit
+Eat an Amethyst Apple
+Royalty
+Own all 4 pieces of the Amethyst Regalia
+Sanctuary
+Place an Amethyst Altar
+Majesty
+Sit on the Amethyst Throne
+Geode Seal
+Craft a Geode Seal
+The Awakening
+Offer the Seal at the Altar and wake the Colossus
+Crystal Breaker
+Defeat the Amethyst Colossus
+Pulsing Heart
+Absorb an Amethyst Heart
+Colossus slams the ground
+Colossus swipes
+Colossus casts
+Crystal falls
+Shard explosion
+Spirits summoned
+Something emerges
+Ritual resonates
+Amethyst Heart
+Amethyst Grimoire
+Amethyst Colossus
+Amethyst Spirit
+Open Amethyst Grimoire
+Open Amethyst advancements
+Amethyst
+Amethyst Scythe
+Scythe slashes
+Scythe spins
+Scythe hums
+Scythe strikes
+Scythe resonates
+Scythe assembles
+Scythe cracks
+Geode Sanctuary
+Find a Geode Sanctuary in the depths
+Amethyst Bricks
+Amethyst Brick Stairs
+Amethyst Brick Slab
+Polished Amethyst
+Chiseled Amethyst
+Geode Block
+Amethyst Lantern
+Amethyst Skeleton
+Geode Guardian
+Crystal Spider
+Phantom Sentinel
+Amethyst Tiles
+Cracked Amethyst Bricks
+Amethyst Brick Wall
+Polished Amethyst Pillar
+Crystal Lamp
+Amethyst Bookshelf
+Amethyst Skeleton Spawn Egg
+Geode Guardian Spawn Egg
+Crystal Spider Spawn Egg
+Phantom Sentinel Spawn Egg
+Amethyst Mite
+Amethyst Mite Spawn Egg
+Sanctuary Compass
+Geode Sanctuary %s blocks away
+No Geode Sanctuary nearby
+The compass only senses sanctuaries in the Overworld
+Amethyst Repair
+Regalia Repair
+Amethyst Set Repair
+Crystal Needle
+Craft a Sanctuary Compass
+Three Floors of Treasure
+Loot chests on all three floors of a Geode Sanctuary
+Geode Vault
+Open a Sanctuary treasury chest
+Shoo, Mites!
+Defeat an Amethyst Mite
+Ghost Shot
+Defeat a Phantom Sentinel with a projectile
+Under the Hammer
+Defeat a Geode Guardian
+Sanctuary Hunter
+Defeat every creature of the Geode Sanctuary
+Open Amethyst Guardian settings
+Amethyst Bolt

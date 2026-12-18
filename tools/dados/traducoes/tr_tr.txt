@@ -1,0 +1,190 @@
+Ametist Kalkanı
+Ametist Muhafız
+Ametist Muhafız menüsünü aç
+Muhafızın çantasını aç
+Kristal Özü
+Yetenek 1: Kristal Novası
+Yetenek 2: Prizmatik Yaylım
+Yetenek 3: Kristal Hücumu
+Yetenek 4: Ametist Kutsaması
+Yetenek 5: Kristal Fırtınası
+Yapay zekâ modunu değiştir (saldırgan / savunmacı / bekle)
+Yetenek 6: Ametist Kalkanı (destek)
+Yetenek 7: Prizmatik Aura (destek)
+Ametist Miğfer
+Ametist Göğüslük
+Ametist Pantolon
+Ametist Çizme
+Prizmatik Miğfer
+Prizmatik Göğüslük
+Prizmatik Pantolon
+Prizmatik Çizme
+Uçurum Miğferi
+Uçurum Göğüslüğü
+Uçurum Pantolonu
+Uçurum Çizmesi
+Ametist Bıçağı
+Prizmatik Kılıç
+Uçurum Çift Elli Kılıcı
+Kristal Katana
+Jeot Palası
+Yıldız Ağzı
+Ametist Yay
+Ametist Kraliyet Tacı
+Ametist Kraliyet Pelerini
+Ametist Kraliyet Cübbesi
+Ametist Kraliyet Çizmesi
+Kraliyet Asası
+Kraliyet Değneği
+Altın Telkâri
+Kesilmiş Ametist Kümesi
+Gölge İpeği
+Kraliyet Çekirdeği
+Ametist Kılıç
+Ametist Kazma
+Ametist Balta
+Ametist Kürek
+Ametist Çapa
+Ametist Arbalet
+Ametist Ok
+Gizemli Asa
+Ametist Küre
+Ametist Değnek
+Ametist Kitap
+Ametist Totem
+Ametist Muska
+Ametist Yüzük
+Ametist Bilezik
+Ametist Elma
+Gizemli Ametist İksiri
+Ametist Parçası
+Arıtılmış Ametist Külçesi
+Gizemli Kristal
+Ametist Sunak
+Ametist Sütun
+Ametist Mangal
+Ametist Sancak
+Ametist Taht
+Gizemli büyü
+Kristal kırılır
+Ametist küre iyileştirir
+Kristal dikenler fışkırır
+Ametist totem kırılır
+Ametist mangal çıtırdar
+Taht yankılanır
+Ametist parıldar
+Ametist kalkan engeller
+Warden — Ametist Seti
+Gizemli Ametist
+Bir ametist parçası bul. Grimuarı aldın!
+Bilgi Güçtür
+Ametist Grimuar'a sahip ol (K tuşu)
+Saf Öz
+Bir Kristal Özü üret
+Kristal Bağ
+Ametist Muhafız'ı çağır ve onunla bağ kur
+Gizemli Demirhane
+Bir Arıtılmış Ametist Külçesi yap
+Kristal Aletler
+Ametist bir silah veya alet üret
+Kristal Nişan
+Ametist yay, arbalet veya ok edin
+Mor Duvar
+Ametist Kalkanı üret
+Büyünün Kalbi
+Bir Gizemli Kristal yap
+Gizemci
+Ametist asa, küre, değnek veya kitap edin
+İyi Donanımlı
+Bir aksesuarı yuvasına tak
+Tam Takı
+Yüzük, bilezik ve muskayı aynı anda tak
+Kristal Ölümsüz
+Ametist Totem tarafından kurtarıl
+Mor Meyve
+Bir Ametist Elma ye
+Hükümdarlık
+Ametist Regalia'nın 4 parçasına da sahip ol
+Tapınak
+Bir Ametist Sunak yerleştir
+Haşmet
+Ametist Taht'a otur
+Jeot Mührü
+Bir Jeot Mührü üret
+Uyanış
+Mührü Sunağa sun ve Dev'i uyandır
+Kristal Kıran
+Ametist Dev'i yen
+Atan Kalp
+Bir Ametist Kalbi emerek yut
+Dev yere vurur
+Dev savurur
+Dev büyü yapar
+Kristal düşer
+Parça patlaması
+Ruhlar çağrıldı
+Bir şey ortaya çıkar
+Ritüel yankılanır
+Ametist Kalbi
+Ametist Grimuar
+Ametist Dev
+Ametist Ruhu
+Ametist Grimuar'ı aç
+Ametist ilerlemelerini aç
+Ametist
+Ametist Tırpan
+Tırpan keser
+Tırpan döner
+Tırpan vızıldar
+Tırpan vurur
+Tırpan yankılanır
+Tırpan birleşir
+Tırpan çatlar
+Jeot Tapınağı
+Derinliklerde bir Jeot Tapınağı bul
+Ametist Tuğla
+Ametist Tuğla Merdiven
+Ametist Tuğla Basamak
+Cilalı Ametist
+Oymalı Ametist
+Jeot Bloğu
+Ametist Fener
+Ametist İskelet
+Jeot Muhafızı
+Kristal Örümcek
+Hayalet Nöbetçi
+Ametist Karo
+Çatlak Ametist Tuğla
+Ametist Tuğla Duvar
+Cilalı Ametist Sütun
+Kristal Lamba
+Ametist Kitaplık
+Ametist İskelet Çağırma Yumurtası
+Jeot Muhafızı Çağırma Yumurtası
+Kristal Örümcek Çağırma Yumurtası
+Hayalet Nöbetçi Çağırma Yumurtası
+Ametist Güvesi
+Ametist Güvesi Çağırma Yumurtası
+Tapınak Pusulası
+Jeot Tapınağı %s blok uzakta
+Yakında Jeot Tapınağı yok
+Pusula tapınakları yalnızca Yerüstü'nde algılar
+Ametist Onarımı
+Regalia Onarımı
+Ametist Seti Onarımı
+Kristal İbre
+Bir Tapınak Pusulası üret
+Üç Kat Hazine
+Bir Jeot Tapınağı'nın üç katındaki sandıkları yağmala
+Jeot Kasası
+Tapınağın hazine sandığını aç
+Kışt, Güveler!
+Bir Ametist Güvesi'ni yen
+Hayalet Atış
+Bir Hayalet Nöbetçi'yi bir mermiyle yen
+Çekiç Altında
+Bir Jeot Muhafızı'nı yen
+Tapınak Avcısı
+Jeot Tapınağı'nın her yaratığını yen
+Ametist Muhafız ayarlarını aç
+Ametist Şimşeği

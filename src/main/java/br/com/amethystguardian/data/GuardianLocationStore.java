@@ -88,5 +88,10 @@ public final class GuardianLocationStore {
         player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                 "§dAmethyst Guardian — última posição salva (pode estar desatualizada):\n§fDimensão: "
                         + parts[0] + "\nX: " + parts[1] + " Y: " + parts[2] + " Z: " + parts[3]));
+        try {
+            var dim = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.Identifier.parse(parts[0]));
+            var pos = new net.minecraft.core.BlockPos(Integer.parseInt(parts[1].trim()), Integer.parseInt(parts[2].trim()), Integer.parseInt(parts[3].trim()));
+            br.com.amethystguardian.integracao.Minimapas.enviarPonto(player, br.com.amethystguardian.integracao.Minimapas.nome(player, "Guardião de Ametista", "Amethyst Guardian"), pos, dim, 13);
+        } catch (RuntimeException ignored) { }
     }
 }

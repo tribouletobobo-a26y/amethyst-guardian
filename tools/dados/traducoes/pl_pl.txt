@@ -1,0 +1,190 @@
+Ametystowa tarcza
+Ametystowy strażnik
+Otwórz menu Ametystowego strażnika
+Otwórz plecak strażnika
+Esencja kryształu
+Umiejętność 1: Kryształowa nowa
+Umiejętność 2: Pryzmatyczna salwa
+Umiejętność 3: Kryształowa szarża
+Umiejętność 4: Ametystowe błogosławieństwo
+Umiejętność 5: Kryształowa burza
+Zmień tryb SI (agresywny / obronny / stój)
+Umiejętność 6: Ametystowa tarcza (wsparcie)
+Umiejętność 7: Pryzmatyczna aura (wsparcie)
+Ametystowy hełm
+Ametystowy napierśnik
+Ametystowe nogawice
+Ametystowe buty
+Pryzmatyczny hełm
+Pryzmatyczny napierśnik
+Pryzmatyczne nogawice
+Pryzmatyczne buty
+Otchłanny hełm
+Otchłanny napierśnik
+Otchłanne nogawice
+Otchłanne buty
+Ametystowe ostrze
+Pryzmatyczna szabla
+Otchłanny dwuręczny miecz
+Kryształowa katana
+Geodowy bułat
+Gwiezdne ostrze
+Ametystowy łuk
+Królewska ametystowa korona
+Królewski ametystowy płaszcz
+Królewska ametystowa szata
+Królewskie ametystowe buty
+Królewskie berło
+Królewska różdżka
+Złota filigrana
+Szlifowana druza ametystu
+Jedwab cienia
+Królewski rdzeń
+Ametystowy miecz
+Ametystowy kilof
+Ametystowa siekiera
+Ametystowa łopata
+Ametystowa motyka
+Ametystowa kusza
+Ametystowa strzała
+Tajemny kostur
+Ametystowa kula
+Ametystowa różdżka
+Ametystowa księga
+Ametystowy totem
+Ametystowy amulet
+Ametystowy pierścień
+Ametystowa bransoleta
+Ametystowe jabłko
+Tajemna ametystowa mikstura
+Odłamek ametystu
+Oczyszczona sztabka ametystu
+Tajemny kryształ
+Ametystowy ołtarz
+Ametystowa kolumna
+Ametystowy kosz żarowy
+Ametystowy sztandar
+Ametystowy tron
+Tajemne zaklęcie
+Kryształ pęka
+Ametystowa kula leczy
+Wyrastają kryształowe kolce
+Ametystowy totem pęka
+Ametystowy kosz trzaska
+Tron rezonuje
+Ametyst lśni
+Ametystowa tarcza blokuje
+Warden — Zestaw ametystowy
+Tajemny ametyst
+Znajdź odłamek ametystu. Otrzymujesz Grimuar!
+Wiedza to potęga
+Zdobądź Ametystowy grimuar (klawisz K)
+Czysta esencja
+Wytwórz Esencję kryształu
+Kryształowa więź
+Przywołaj Ametystowego strażnika i zwiąż się z nim
+Tajemna kuźnia
+Wytwórz Oczyszczoną sztabkę ametystu
+Kryształowe narzędzia
+Wytwórz ametystową broń lub narzędzie
+Kryształowy cel
+Zdobądź ametystowy łuk, kuszę lub strzałę
+Fioletowy mur
+Wytwórz Ametystową tarczę
+Serce magii
+Wytwórz Tajemny kryształ
+Arkanista
+Zdobądź ametystowy kostur, kulę, różdżkę lub księgę
+Dobrze wyposażony
+Załóż akcesorium w jego miejsce
+Pełna biżuteria
+Noś pierścień, bransoletę i amulet naraz
+Kryształowy nieśmiertelny
+Zostań uratowany przez Ametystowy totem
+Fioletowy owoc
+Zjedz Ametystowe jabłko
+Królewskość
+Zdobądź wszystkie 4 części Ametystowych regaliów
+Sanktuarium
+Postaw Ametystowy ołtarz
+Majestat
+Usiądź na Ametystowym tronie
+Pieczęć geody
+Wytwórz Pieczęć geody
+Przebudzenie
+Złóż pieczęć na ołtarzu i obudź Kolosa
+Łamacz kryształów
+Pokonaj Ametystowego kolosa
+Bijące serce
+Wchłoń Ametystowe serce
+Kolos uderza w ziemię
+Kolos zamachuje się
+Kolos rzuca zaklęcie
+Kryształ spada
+Wybuch odłamków
+Duchy przywołane
+Coś się wyłania
+Rytuał rezonuje
+Ametystowe serce
+Ametystowy grimuar
+Ametystowy kolos
+Ametystowy duch
+Otwórz Ametystowy grimuar
+Otwórz ametystowe postępy
+Ametyst
+Ametystowa kosa
+Kosa tnie
+Kosa wiruje
+Kosa brzęczy
+Kosa uderza
+Kosa rezonuje
+Kosa się składa
+Kosa pęka
+Sanktuarium geody
+Znajdź Sanktuarium geody w głębinach
+Ametystowe cegły
+Schody z ametystowych cegieł
+Płyta z ametystowych cegieł
+Polerowany ametyst
+Rzeźbiony ametyst
+Blok geody
+Ametystowa latarnia
+Ametystowy szkielet
+Strażnik geody
+Kryształowy pająk
+Widmowa wartowniczka
+Ametystowe płytki
+Popękane ametystowe cegły
+Murek z ametystowych cegieł
+Kolumna z polerowanego ametystu
+Kryształowa lampa
+Ametystowa biblioteczka
+Jajo przywołujące ametystowego szkieleta
+Jajo przywołujące strażnika geody
+Jajo przywołujące kryształowego pająka
+Jajo przywołujące widmową wartowniczkę
+Ametystowy mól
+Jajo przywołujące ametystowego mola
+Kompas sanktuarium
+Sanktuarium geody o %s bloków stąd
+Brak Sanktuarium geody w pobliżu
+Kompas wyczuwa sanktuaria tylko w Overworldzie
+Naprawa ametystem
+Naprawa regaliów
+Naprawa zestawu ametystowego
+Kryształowa igła
+Wytwórz Kompas sanktuarium
+Trzy piętra skarbów
+Splądruj skrzynie na wszystkich trzech piętrach Sanktuarium geody
+Skarbiec geody
+Otwórz skrzynię ze skarbca sanktuarium
+Sio, mole!
+Pokonaj ametystowego mola
+Widmowy strzał
+Pokonaj widmową wartowniczkę pociskiem
+Pod młotem
+Pokonaj strażnika geody
+Łowca sanktuarium
+Pokonaj każde stworzenie Sanktuarium geody
+Otwórz ustawienia Ametystowego strażnika
+Ametystowy pocisk

@@ -1,0 +1,190 @@
+Amethystschild
+Amethystwächter
+Menü des Amethystwächters öffnen
+Rucksack des Wächters öffnen
+Kristallessenz
+Fähigkeit 1: Kristallnova
+Fähigkeit 2: Prismatische Salve
+Fähigkeit 3: Kristallansturm
+Fähigkeit 4: Amethystsegen
+Fähigkeit 5: Kristallsturm
+KI-Modus wechseln (aggressiv / defensiv / bleiben)
+Fähigkeit 6: Amethystschild (Unterstützung)
+Fähigkeit 7: Prismatische Aura (Unterstützung)
+Amethysthelm
+Amethystharnisch
+Amethystbeinschutz
+Amethyststiefel
+Prismatischer Helm
+Prismatischer Harnisch
+Prismatischer Beinschutz
+Prismatische Stiefel
+Abyssischer Helm
+Abyssischer Harnisch
+Abyssischer Beinschutz
+Abyssische Stiefel
+Amethystklinge
+Prismatischer Säbel
+Abyssischer Zweihänder
+Kristallkatana
+Geodenkrummsäbel
+Sternenschneide
+Amethystbogen
+Königliche Amethystkrone
+Königlicher Amethystmantel
+Königliche Amethystrobe
+Königliche Amethyststiefel
+Königliches Zepter
+Königlicher Stab
+Goldfiligran
+Geschliffene Amethystknospe
+Schattenseide
+Königlicher Kern
+Amethystschwert
+Amethystspitzhacke
+Amethystaxt
+Amethystschaufel
+Amethysthacke
+Amethystarmbrust
+Amethystpfeil
+Arkaner Stab
+Amethystkugel
+Amethystzauberstab
+Amethystfoliant
+Amethysttotem
+Amethystamulett
+Amethystring
+Amethystarmreif
+Amethystapfel
+Arkaner Amethysttrank
+Amethystfragment
+Veredelter Amethystbarren
+Arkaner Kristall
+Amethystaltar
+Amethystsäule
+Amethystkohlebecken
+Amethystbanner
+Amethystthron
+Arkaner Zauber
+Kristall zerbricht
+Amethystkugel heilt
+Kristallstacheln brechen hervor
+Amethysttotem zerbricht
+Amethystkohlebecken knistert
+Thron hallt wider
+Amethyst schimmert
+Amethystschild blockt
+Warden — Amethystset
+Arkaner Amethyst
+Finde eine Amethystscherbe. Du hast das Grimoire erhalten!
+Wissen ist Macht
+Besitze das Amethystgrimoire (Taste K)
+Reine Essenz
+Stelle eine Kristallessenz her
+Kristallbund
+Beschwöre den Amethystwächter und binde dich an ihn
+Arkane Schmiede
+Stelle einen Veredelten Amethystbarren her
+Kristallwerkzeuge
+Stelle eine Waffe oder ein Werkzeug aus Amethyst her
+Kristallzielen
+Erhalte einen Amethystbogen, eine -armbrust oder einen -pfeil
+Violette Mauer
+Stelle den Amethystschild her
+Herz der Magie
+Stelle einen Arkanen Kristall her
+Arkanist
+Erhalte einen Amethyststab, eine -kugel, einen -zauberstab oder -folianten
+Gut ausgerüstet
+Lege ein Accessoire in seinen Platz
+Voller Schmuck
+Trage Ring, Armreif und Amulett gleichzeitig
+Kristalliner Unsterblicher
+Werde vom Amethysttotem gerettet
+Violette Frucht
+Iss einen Amethystapfel
+Königswürde
+Besitze alle 4 Teile der Amethyst-Regalia
+Heiligtum
+Platziere einen Amethystaltar
+Majestät
+Setz dich auf den Amethystthron
+Geodensiegel
+Stelle ein Geodensiegel her
+Das Erwachen
+Opfere das Siegel am Altar und wecke den Koloss
+Kristallbrecher
+Besiege den Amethystkoloss
+Pochendes Herz
+Absorbiere ein Amethystherz
+Koloss schlägt auf den Boden
+Koloss schlägt zu
+Koloss zaubert
+Kristall fällt
+Splitterexplosion
+Geister beschworen
+Etwas taucht auf
+Ritual hallt wider
+Amethystherz
+Amethystgrimoire
+Amethystkoloss
+Amethystgeist
+Amethystgrimoire öffnen
+Amethyst-Fortschritte öffnen
+Amethyst
+Amethystsense
+Sense schneidet
+Sense wirbelt
+Sense summt
+Sense trifft
+Sense hallt wider
+Sense setzt sich zusammen
+Sense bekommt Risse
+Geodenheiligtum
+Finde ein Geodenheiligtum in der Tiefe
+Amethystziegel
+Amethystziegeltreppe
+Amethystziegelstufe
+Polierter Amethyst
+Gemeißelter Amethyst
+Geodenblock
+Amethystlaterne
+Amethystskelett
+Geodenwächter
+Kristallspinne
+Phantomwächterin
+Amethystfliesen
+Rissige Amethystziegel
+Amethystziegelmauer
+Polierte Amethystsäule
+Kristalllampe
+Amethystbücherregal
+Amethystskelett-Spawn-Ei
+Geodenwächter-Spawn-Ei
+Kristallspinnen-Spawn-Ei
+Phantomwächterin-Spawn-Ei
+Amethystmilbe
+Amethystmilben-Spawn-Ei
+Heiligtumskompass
+Geodenheiligtum %s Blöcke entfernt
+Kein Geodenheiligtum in der Nähe
+Der Kompass spürt Heiligtümer nur in der Oberwelt
+Amethyst-Reparatur
+Regalia-Reparatur
+Amethystset-Reparatur
+Kristallnadel
+Stelle einen Heiligtumskompass her
+Drei Stockwerke voller Schätze
+Plündere Truhen auf allen drei Stockwerken eines Geodenheiligtums
+Geodentresor
+Öffne eine Schatzkammertruhe des Heiligtums
+Weg mit euch, Milben!
+Besiege eine Amethystmilbe
+Geisterschuss
+Besiege eine Phantomwächterin mit einem Geschoss
+Unter dem Hammer
+Besiege einen Geodenwächter
+Jäger des Heiligtums
+Besiege jede Kreatur des Geodenheiligtums
+Einstellungen des Amethystwächters öffnen
+Amethystblitz

@@ -261,7 +261,7 @@ public final class AmethystGuardianFabric implements ModInitializer {
         br.com.amethystguardian.config.ServerConfig.carregar();
         PayloadTypeRegistry.serverboundPlay().register(br.com.amethystguardian.network.PrefsPayload.TYPE, br.com.amethystguardian.network.PrefsPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(br.com.amethystguardian.network.PrefsPayload.TYPE, (payload, context) ->
-                br.com.amethystguardian.config.EfeitosConfig.definir(context.player().getUUID(), payload.particulas(), payload.volumes()));
+                br.com.amethystguardian.config.EfeitosConfig.definir(context.player().getUUID(), payload.particulas(), payload.volumes(), payload.mapas()));
         net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
                 br.com.amethystguardian.config.EfeitosConfig.esquecer(handler.getPlayer().getUUID()));
         PayloadTypeRegistry.clientboundPlay().register(GuardianSkillHudPayload.TYPE, GuardianSkillHudPayload.CODEC);

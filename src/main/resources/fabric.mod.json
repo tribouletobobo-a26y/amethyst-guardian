@@ -15,6 +15,9 @@
     ],
     "client": [
       "br.com.amethystguardian.client.AmethystGuardianClient"
+    ],
+    "modmenu": [
+      "br.com.amethystguardian.client.ModMenuIntegracao"
     ]
   },
   "depends": {
@@ -23,5 +26,22 @@
     "java": ">=25",
     "fabric-api": "*",
     "geckolib": ">=5.5.7"
+  },
+  "icon": "assets/amethystguardian/icon.png",
+  "contact": {
+    "homepage": "https://tribouletobobo-a26y.github.io/amethyst-guardian-wiki/"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.wiki": "https://tribouletobobo-a26y.github.io/amethyst-guardian-wiki/"
+      }
+    }
+  },
+  "suggests": {
+    "modmenu": "*",
+    "xaerominimap": "*",
+    "journeymap": "*",
+    "voxelmap": "*"
   }
 }

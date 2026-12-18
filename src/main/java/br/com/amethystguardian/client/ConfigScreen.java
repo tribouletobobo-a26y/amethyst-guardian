@@ -105,6 +105,10 @@ public final class ConfigScreen extends Screen {
                 botao("Barra de habilidades do Guardião: " + sn(GuardianClientOptions.skillHud()), b -> { GuardianClientOptions.toggleSkillHud(); rebuildWidgets(); }, x, y, w); y += 22;
                 botao("Cargas do Escudo de Ametista: " + sn(GuardianClientOptions.shieldHud()), b -> { GuardianClientOptions.toggleShieldHud(); rebuildWidgets(); }, x, y, w); y += 22;
                 botao("Prévia animada no menu do Guardião: " + sn(GuardianClientOptions.previewAnimation()), b -> { GuardianClientOptions.togglePreviewAnimation(); rebuildWidgets(); }, x, y, w); y += 22;
+                int mapas = br.com.amethystguardian.integracao.Minimapas.instalados();
+                Button bm = botao("Pontos no minimapa: " + (mapas == 0 ? "nenhum minimapa instalado" : sn(GuardianClientOptions.pontosMapa())),
+                        b -> { GuardianClientOptions.togglePontosMapa(); rebuildWidgets(); }, x, y, w);
+                bm.active = mapas != 0; y += 22;
                 botao("Slots de acessórios...", b -> this.minecraft.gui.setScreen(new AccessorySlotsSettingsScreen(this)), x, y, w); y += 30;
                 botao("Restaurar tudo (gráficos, sons, interface)", b -> { GuardianClientOptions.restaurarTudo(); rebuildWidgets(); }, x, y, w); y += 30;
                 botao("Voltar", b -> ir(Aba.INICIO), cx - 50, y, 100);

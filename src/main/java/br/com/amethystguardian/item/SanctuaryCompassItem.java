@@ -60,6 +60,8 @@ public class SanctuaryCompassItem extends Item {
         stack.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(level.dimension(), alvo)), false));
         int dist = (int) Math.sqrt(player.blockPosition().distSqr(new BlockPos(alvo.getX(), player.getBlockY(), alvo.getZ())));
         sp.sendSystemMessage(Component.translatable("item.amethystguardian.sanctuary_compass.achou", dist).withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        br.com.amethystguardian.integracao.Minimapas.enviarPonto(sp, br.com.amethystguardian.integracao.Minimapas.nome(sp, "Santuário do Geodo", "Geode Sanctuary"),
+                alvo, level.dimension(), 13);
         EfeitosConfig.som(level, null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0F, 1.2F, EfeitosConfig.Cat.ARMAS);
         return InteractionResult.SUCCESS;
     }

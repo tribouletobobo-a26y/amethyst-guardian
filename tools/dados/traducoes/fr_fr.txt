@@ -1,0 +1,190 @@
+Bouclier d'améthyste
+Gardien d'améthyste
+Ouvrir le menu du Gardien d'améthyste
+Ouvrir le sac du Gardien
+Essence de cristal
+Compétence 1 : Nova de cristal
+Compétence 2 : Salve prismatique
+Compétence 3 : Charge cristalline
+Compétence 4 : Bénédiction d'améthyste
+Compétence 5 : Tempête de cristaux
+Changer le mode de l'IA (agressif / défensif / immobile)
+Compétence 6 : Bouclier d'améthyste (soutien)
+Compétence 7 : Aura prismatique (soutien)
+Casque en améthyste
+Plastron en améthyste
+Jambières en améthyste
+Bottes en améthyste
+Casque prismatique
+Plastron prismatique
+Jambières prismatiques
+Bottes prismatiques
+Casque abyssal
+Plastron abyssal
+Jambières abyssales
+Bottes abyssales
+Lame d'améthyste
+Sabre prismatique
+Espadon abyssal
+Katana de cristal
+Cimeterre de géode
+Tranchant stellaire
+Arc en améthyste
+Couronne royale d'améthyste
+Manteau royal d'améthyste
+Robe royale d'améthyste
+Bottes royales d'améthyste
+Sceptre royal
+Baguette royale
+Filigrane doré
+Amas d'améthyste taillé
+Soie d'ombre
+Cœur royal
+Épée en améthyste
+Pioche en améthyste
+Hache en améthyste
+Pelle en améthyste
+Houe en améthyste
+Arbalète en améthyste
+Flèche en améthyste
+Bâton arcanique
+Orbe d'améthyste
+Baguette d'améthyste
+Tome d'améthyste
+Totem d'améthyste
+Amulette d'améthyste
+Anneau d'améthyste
+Bracelet d'améthyste
+Pomme d'améthyste
+Potion arcanique d'améthyste
+Fragment d'améthyste
+Lingot d'améthyste raffinée
+Cristal arcanique
+Autel d'améthyste
+Pilier d'améthyste
+Brasero d'améthyste
+Étendard d'améthyste
+Trône d'améthyste
+Sort arcanique
+Un cristal se brise
+L'orbe d'améthyste soigne
+Des pointes de cristal jaillissent
+Le totem d'améthyste se brise
+Le brasero d'améthyste crépite
+Le trône résonne
+L'améthyste scintille
+Le bouclier d'améthyste bloque
+Warden — Ensemble d'améthyste
+Améthyste arcanique
+Trouvez un éclat d'améthyste. Vous avez reçu le Grimoire !
+Savoir, c'est pouvoir
+Possédez le Grimoire d'améthyste (touche K)
+Essence pure
+Fabriquez une Essence de cristal
+Lien de cristal
+Invoquez le Gardien d'améthyste et liez-vous à lui
+Forge arcanique
+Fabriquez un Lingot d'améthyste raffinée
+Outils cristallins
+Fabriquez une arme ou un outil en améthyste
+Visée de cristal
+Obtenez un arc, une arbalète ou une flèche en améthyste
+Mur violet
+Fabriquez le Bouclier d'améthyste
+Cœur de la magie
+Fabriquez un Cristal arcanique
+Arcaniste
+Obtenez un bâton, un orbe, une baguette ou un tome d'améthyste
+Bien équipé
+Équipez un accessoire dans son emplacement
+Parure complète
+Portez anneau, bracelet et amulette en même temps
+Immortel cristallin
+Soyez sauvé par le Totem d'améthyste
+Fruit violet
+Mangez une Pomme d'améthyste
+Royauté
+Possédez les 4 pièces de la Régalia d'améthyste
+Sanctuaire
+Posez un Autel d'améthyste
+Majesté
+Asseyez-vous sur le Trône d'améthyste
+Sceau de géode
+Fabriquez un Sceau de géode
+L'éveil
+Offrez le Sceau à l'Autel et réveillez le Colosse
+Briseur de cristal
+Vainquez le Colosse d'améthyste
+Cœur battant
+Absorbez un Cœur d'améthyste
+Le Colosse frappe le sol
+Le Colosse balaie
+Le Colosse lance un sort
+Un cristal tombe
+Explosion d'éclats
+Esprits invoqués
+Quelque chose émerge
+Le rituel résonne
+Cœur d'améthyste
+Grimoire d'améthyste
+Colosse d'améthyste
+Esprit d'améthyste
+Ouvrir le Grimoire d'améthyste
+Ouvrir les progrès d'améthyste
+Améthyste
+Faux d'améthyste
+La faux tranche
+La faux tournoie
+La faux bourdonne
+La faux frappe
+La faux résonne
+La faux s'assemble
+La faux se fissure
+Sanctuaire de géode
+Trouvez un Sanctuaire de géode dans les profondeurs
+Briques d'améthyste
+Escalier en briques d'améthyste
+Dalle en briques d'améthyste
+Améthyste polie
+Améthyste sculptée
+Bloc de géode
+Lanterne d'améthyste
+Squelette d'améthyste
+Gardien de géode
+Araignée de cristal
+Sentinelle fantôme
+Carreaux d'améthyste
+Briques d'améthyste craquelées
+Muret en briques d'améthyste
+Pilier d'améthyste polie
+Lampe de cristal
+Bibliothèque d'améthyste
+Œuf d'apparition de squelette d'améthyste
+Œuf d'apparition de gardien de géode
+Œuf d'apparition d'araignée de cristal
+Œuf d'apparition de sentinelle fantôme
+Mite d'améthyste
+Œuf d'apparition de mite d'améthyste
+Boussole du sanctuaire
+Sanctuaire de géode à %s blocs
+Aucun Sanctuaire de géode à proximité
+La boussole ne détecte les sanctuaires qu'à la Surface
+Réparation en améthyste
+Réparation de la Régalia
+Réparation de l'ensemble d'améthyste
+Aiguille de cristal
+Fabriquez une Boussole du sanctuaire
+Trois étages de trésors
+Pillez des coffres aux trois étages d'un Sanctuaire de géode
+Chambre forte de géode
+Ouvrez un coffre du trésor du Sanctuaire
+Ouste, les mites !
+Vainquez une Mite d'améthyste
+Tir fantôme
+Vainquez une Sentinelle fantôme avec un projectile
+Sous le marteau
+Vainquez un Gardien de géode
+Chasseur du Sanctuaire
+Vainquez toutes les créatures du Sanctuaire de géode
+Ouvrir les réglages du Gardien d'améthyste
+Éclair d'améthyste
