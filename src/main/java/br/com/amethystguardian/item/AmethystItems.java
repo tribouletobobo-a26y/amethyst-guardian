@@ -268,8 +268,7 @@ public final class AmethystItems {
         if (victim != attacker && fullSet(victim, 0) && !source.is(net.minecraft.tags.DamageTypeTags.AVOIDS_GUARDIAN_THORNS)
                 && !source.is(net.minecraft.world.damagesource.DamageTypes.THORNS)) {
             if (attacker.hurtServer(level, level.damageSources().thorns(victim), 2.0F)) {
-                double dx = attacker.getX() - victim.getX(), dz = attacker.getZ() - victim.getZ();
-                attacker.knockback(0.35D, -dx, -dz);
+                br.com.amethystguardian.util.Empurrao.afastar(attacker, 0.35D, victim.getX(), victim.getZ());
                 GuardianVfx.burst(level, GuardianVfx.shard(), attacker.getX(), attacker.getY() + attacker.getBbHeight() * 0.5D, attacker.getZ(), 6, 0.14D);
                 EfeitosConfig.som(level, null, victim.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.4F, EfeitosConfig.Cat.ARMAS);
             }
