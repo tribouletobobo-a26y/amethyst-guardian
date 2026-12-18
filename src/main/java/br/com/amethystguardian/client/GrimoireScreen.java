@@ -122,9 +122,10 @@ public final class GrimoireScreen extends Screen {
         // índice clicável (página direita do primeiro par)
         if (spread == 0) {
             int x = bx + BW / 2 + 12, y = by + 30;
+            int passo = GrimoireData.CHAPTERS.size() > 10 ? 12 : 14;   // 12 capítulos cabem na página
             for (int c = 0; c < GrimoireData.CHAPTERS.size(); c++) {
                 int target = chapterStart[c];
-                addRenderableWidget(new LinkButton(x, y + c * 14, PW, 12, GrimoireData.CHAPTERS.get(c).name(),
+                addRenderableWidget(new LinkButton(x, y + c * passo, PW, 12, GrimoireData.CHAPTERS.get(c).name(),
                         GrimoireData.CHAPTERS.get(c).icon(), () -> go(target)));
             }
         }

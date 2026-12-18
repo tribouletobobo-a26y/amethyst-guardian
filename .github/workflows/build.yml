@@ -66,6 +66,9 @@ jobs:
               print('::error title=Erro de compilação::'+msg)
           PY
 
+      - name: Conferir o Grimório (texturas e nomes do Minecraft)
+        run: python3 tools/dados/verificar_grimorio.py
+
       - name: Separar o .jar do mod
         id: jar
         run: |
@@ -89,7 +92,7 @@ jobs:
           (AG_TESTE_SANTUARIO=1 ./gradlew runServer --no-daemon > server.log 2>&1 &)
           for i in $(seq 1 180); do
             sleep 5
-            if grep -qE 'TESTE SANTUARIO\] fim|Failed to load datapacks|Errors in currently selected data packs|Exception in server tick loop|Crash report' server.log; then break; fi
+            if grep -qE '\[TESTE\] fim|Failed to load datapacks|Errors in currently selected data packs|Exception in server tick loop|Crash report' server.log; then break; fi
           done
           sleep 5; pkill -f 'net.fabricmc' || true; pkill -f GradleWorkerMain || true; sleep 3
           tail -n 40 server.log
@@ -106,6 +109,12 @@ jobs:
               if re.search(r'(?i)place|structure|not loaded|TESTE SANTUARIO', l) and 'STDOUT' not in l: print('::notice title=Comando::' + l[:900])
           for t in testes: print(t)
           sem_arena = [t for t in testes if 'colossos=0' in t]
+          gerais = [l[l.index('[TESTE]'):] for l in L if '[TESTE] ' in l]
+          for g in gerais: print(g)
+          if gerais: print('::notice title=Testes do mod::' + '%0A'.join(g.replace('%', '%25') for g in gerais)[:9000])
+          for g in gerais:
+              if '[TESTE] FALHA' in g: ruins.append('ERROR: ' + g)
+          if not any('[TESTE] fim' in g for g in gerais): ruins.append('ERROR: os testes do mod não terminaram')
           if not testes: ruins.append('ERROR: o teste do santuário não rodou')
           for t in sem_arena: ruins.append('ERROR: santuário sem a arena do Colosso -> ' + t)
           if testes: print('::notice title=Teste do santuário::' + '%0A'.join(testes))

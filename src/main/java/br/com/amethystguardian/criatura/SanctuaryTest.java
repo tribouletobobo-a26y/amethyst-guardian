@@ -75,5 +75,6 @@ public final class SanctuaryTest {
             System.out.println("[TESTE SANTUARIO] natural erro " + t);
         }
         System.out.println("[TESTE SANTUARIO] fim");
+        ModTest.iniciar(server);   // dados, saque e combate (termina com "[TESTE] fim")
     }
 }
