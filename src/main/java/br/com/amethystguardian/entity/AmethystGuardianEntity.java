@@ -716,8 +716,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
 
     private void infundir(Player player, ItemStack held, int tipo) {
         if (infusoes[tipo] >= INFUSAO_MAX[tipo]) {
-            player.sendSystemMessage(Component.translatable("message.amethystguardian.infusao.max",
-                    Component.translatable("message.amethystguardian.infusao." + INFUSOES[tipo])), true);
+            avisar(player, Component.translatable("message.amethystguardian.infusao.max",
+                    Component.translatable("message.amethystguardian.infusao." + INFUSOES[tipo])));
             return;
         }
         if (!player.getAbilities().instabuild) held.shrink(1);
@@ -731,8 +731,12 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
             EfeitosConfig.particulas(server, br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
                     this.getX(), this.getY() + 0.8D, this.getZ(), 24, 0.4D, 0.5D, 0.4D, 0.05D);
         }
-        player.sendSystemMessage(Component.translatable("message.amethystguardian.infusao.feita",
-                Component.translatable("message.amethystguardian.infusao." + INFUSOES[tipo]), infusoes[tipo], INFUSAO_MAX[tipo]), true);
+        avisar(player, Component.translatable("message.amethystguardian.infusao.feita",
+                Component.translatable("message.amethystguardian.infusao." + INFUSOES[tipo]), infusoes[tipo], INFUSAO_MAX[tipo]));
+    }
+
+    private static void avisar(Player player, Component texto) {
+        if (player instanceof ServerPlayer sp) sp.sendSystemMessage(texto, true);   // na barra de ação
     }
 
     @Override
