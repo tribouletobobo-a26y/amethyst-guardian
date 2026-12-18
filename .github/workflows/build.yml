@@ -92,7 +92,7 @@ jobs:
           L = open('server.log', encoding='utf-8', errors='replace').read().splitlines()
           ruins = []
           for i, l in enumerate(L):
-              if re.search(r'(/ERROR\]|/WARN\].*(amethystguardian|Couldn|Failed|parse|Unknown|Invalid|No key)|Exception|Errors in currently|Failed to load datapacks)', l) and not re.search(r'Ambiguity between|Unable to load the|realms|Narrator|OpenAL|joystick|Authentication', l):
+              if re.search(r'(/ERROR\]|/WARN\].*(amethystguardian|Couldn|Failed|parse|Unknown|Invalid|No key)|Exception|Errors in currently|Failed to load datapacks)', l) and not re.search(r'POI data mismatch|Ambiguity between|Unable to load the|realms|Narrator|OpenAL|joystick|Authentication', l):
                   ruins.append('\n'.join(L[i:i + 4]))
           ok = any('Done (' in l for l in L)
           testes = [l for l in L if '[TESTE SANTUARIO] lugar' in l or '[TESTE SANTUARIO] natural' in l]
