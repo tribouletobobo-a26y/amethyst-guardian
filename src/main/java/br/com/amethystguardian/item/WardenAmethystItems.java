@@ -68,7 +68,7 @@ public final class WardenAmethystItems {
 
     /** Reparo de armas/ferramentas: Barra de Ametista Refinada. */
     public static final TagKey<Item> REPAIR = TagKey.create(Registries.ITEM, id("warden_amethyst_repair"));
-    private static final ToolMaterial MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1800, 9.0F, 3.5F, 20, REPAIR);
+    private static final ToolMaterial MATERIAL = new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1800, 9.0F, 3.0F, 20, REPAIR);   // 1.9.11: bônus 3,5 -> 3 (nível diamante)
 
     /** Ordem da aba criativa. */
     public static final List<Item> ITEMS = new ArrayList<>();

@@ -82,17 +82,30 @@ public final class AmethystItems {
         return new ToolMaterial(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, durability, speed, bonus, enchant, REPAIR);
     }
 
+    /** (1.9.11) armas feitas só de fragmentos de ametista: nível ferro (dano de ferro, durabilidade menor que a de diamante). */
+    private static ToolMaterial crystalMaterial(int durability, int enchant) {
+        return new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, durability, 6.0F, 2.0F, enchant, REPAIR);
+    }
+
+    /** (1.9.11) Gume Estelar (fragmento de eco): nível netherite. */
+    private static ToolMaterial stellarMaterial(int durability, int enchant) {
+        return new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, durability, 9.0F, 4.0F, enchant, REPAIR);
+    }
+
     private static ToolMaterial regaliaTool(int durability, float bonus, int enchant) {
         return new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, durability, 9.0F, bonus, enchant, REGALIA_REPAIR);
     }
 
-    // 0 = Ametista (equilibrada), 1 = Prismática (leve e veloz), 2 = Abissal (pesada e resistente),
-    // 3 = Regalia (coroa, manto negro e asas de cristal; nível netherite)
+    // Balanceamento (1.9.11), pelo custo da receita:
+    // 0 = Ametista (só fragmentos): nível ferro, um pouco melhor; bônus Pressa I
+    // 1 = Prismática (fragmentos + 1 diamante por peça): entre ferro e diamante, leve; bônus Velocidade I
+    // 2 = Abissal (fragmentos + obsidiana chorona): nível diamante, pesada (resistência a repulsão); bônus Força I
+    // 3 = Regalia (materiais do chefe): acima da netherite; bônus Regeneração I + Resistência I
     private static final ArmorMaterial[] MATERIALS = {
-            armorMaterial("amethyst", 33, 3, 8, 6, 3, 18, 1.0F, 0.0F),
-            armorMaterial("prismatic", 28, 3, 7, 5, 3, 24, 0.5F, 0.0F),
-            armorMaterial("abyssal", 44, 3, 8, 6, 3, 12, 3.0F, 0.1F),
-            armorMaterial("regalia", 40, 3, 8, 6, 3, 22, 3.0F, 0.1F, REGALIA_REPAIR)
+            armorMaterial("amethyst", 20, 2, 6, 5, 2, 18, 0.5F, 0.0F),
+            armorMaterial("prismatic", 25, 3, 7, 5, 3, 24, 1.0F, 0.0F),
+            armorMaterial("abyssal", 37, 3, 8, 6, 3, 12, 2.0F, 0.1F),
+            armorMaterial("regalia", 45, 3, 8, 6, 3, 22, 4.0F, 0.15F, REGALIA_REPAIR)
     };
     private static final String[] SET_NAMES = {"amethyst", "prismatic", "abyssal", "regalia"};
     public static final int SET_COUNT = MATERIALS.length;
@@ -120,17 +133,17 @@ public final class AmethystItems {
     }
 
     public static final Item AMETHYST_BLADE = register("amethyst_blade", Item::new,
-            new Item.Properties().sword(toolMaterial(1700, 8.0F, 3.0F, 18), 3.0F, -2.4F));
+            new Item.Properties().sword(crystalMaterial(650, 18), 3.0F, -2.4F));                 // 6 de dano, 1,6/s (ferro)
     public static final Item PRISMATIC_SABER = register("prismatic_saber", Item::new,
-            new Item.Properties().sword(toolMaterial(1400, 8.0F, 3.0F, 24), 2.0F, -1.8F));
+            new Item.Properties().sword(toolMaterial(1400, 8.0F, 3.0F, 24), 2.0F, -2.2F));     // 6 de dano, 1,8/s
     public static final Item ABYSSAL_GREATSWORD = register("abyssal_greatsword", Item::new,
             new Item.Properties().sword(toolMaterial(2300, 8.0F, 3.0F, 12), 6.0F, -3.1F));
     public static final Item CRYSTAL_KATANA = register("crystal_katana", Item::new,
-            new Item.Properties().sword(toolMaterial(1500, 8.0F, 3.0F, 20), 3.0F, -2.0F));
+            new Item.Properties().sword(crystalMaterial(600, 20), 2.0F, -2.0F));                 // 5 de dano, 2,0/s (rápida e fraca)
     public static final Item GEODE_SCIMITAR = register("geode_scimitar", Item::new,
             new Item.Properties().sword(toolMaterial(1900, 8.0F, 3.0F, 16), 4.0F, -2.6F));
     public static final Item STELLAR_EDGE = register("stellar_edge", Item::new,
-            new Item.Properties().sword(toolMaterial(2000, 8.0F, 3.0F, 22), 5.0F, -2.8F));
+            new Item.Properties().sword(stellarMaterial(2000, 22), 5.0F, -2.8F));                // 10 de dano, 1,2/s (netherite)
 
     public static final Item AMETHYST_BOW = register("amethyst_bow", BowItem::new, new Item.Properties().durability(560));
 
@@ -209,7 +222,7 @@ public final class AmethystItems {
                     double x = player.getX(), y = player.getY(), z = player.getZ();
                     if (t % 40 == 0) {
                         Holder<net.minecraft.world.effect.MobEffect> effect = switch (s) {
-                            case 0 -> MobEffects.RESISTANCE;
+                            case 0 -> MobEffects.HASTE;
                             case 1 -> MobEffects.SPEED;
                             case 2 -> MobEffects.STRENGTH;
                             default -> MobEffects.REGENERATION;

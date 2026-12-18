@@ -9,12 +9,14 @@ O mod tem **4 conjuntos de armadura**, todos **modelados em 3D** (desde a 1.8.8)
 
 <img class="shot" src="../img/armaduras_3d.png" alt="As 4 armaduras em 3D: Ametista, Prismática, Abissal e Régia">
 
-| Conjunto | Defesa (elmo/peito/calça/bota) | Resistência | Durabilidade | Bônus com o conjunto completo |
-|---|---|:-:|---|---|
-| **Ametista** (equilibrada) | 3 / 8 / 6 / 3 | 1 | 363 / 528 / 495 / 429 | Resistência I |
-| **Prismática** (leve e veloz) | 3 / 7 / 5 / 3 | 0,5 | 308 / 448 / 420 / 364 | Velocidade I |
-| **Abissal** (pesada) | 3 / 8 / 6 / 3 | 3 · repulsão 0,1 | 484 / 704 / 660 / 572 | Força I |
-| **Regalia** (nível netherite) | 3 / 8 / 6 / 3 | 3 · repulsão 0,1 | 440 / 640 / 600 / 520 | Regeneração I + Resistência I |
+| Conjunto | Defesa (elmo/peito/calça/bota) | Resistência | Durabilidade | Bônus com o conjunto completo | Nível |
+|---|---|:-:|---|---|:-:|
+| **Ametista** (só fragmentos) | 2 / 6 / 5 / 2 | 0,5 | 220 / 320 / 300 / 260 | Pressa I | ferro+ |
+| **Prismática** (leve e veloz) | 3 / 7 / 5 / 3 | 1 | 275 / 400 / 375 / 325 | Velocidade I | entre ferro e diamante |
+| **Abissal** (pesada) | 3 / 8 / 6 / 3 | 2 · repulsão 0,1 | 407 / 592 / 555 / 481 | Força I | diamante |
+| **Regalia** (material do chefe) | 3 / 8 / 6 / 3 | 4 · repulsão 0,15 | 495 / 720 / 675 / 585 | Regeneração I + Resistência I | acima da netherite |
+
+<sub>Para comparar: ferro é 2/6/5/2 sem resistência; diamante é 3/8/6/3 com resistência 2; netherite é 3/8/6/3 com resistência 3 e repulsão 0,1. Desde a 1.9.11 cada conjunto fica no nível do que a receita custa.</sub>
 
 <sub>Encantabilidade: Ametista 18 · Prismática 24 · Abissal 12 · Regalia 22. Ametista, Prismática e Abissal são reparadas com Barra de Ametista Refinada. A Regalia é reparada com Aglomerado de Ametista Lapidado ou Filigrana Dourada.</sub>
 
