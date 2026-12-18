@@ -145,7 +145,7 @@ public final class ModTest {
             a.mob.snapTo(c.getX() - 5 + 0.5, c.getY() + 1, c.getZ() + 0.5, 0, 0);
             a.mob.setPersistenceRequired();
             level.addFreshEntity(a.mob);
-            LivingEntity alvo = EntityType.PIG.create(level, EntitySpawnReason.MOB_SUMMONED);
+            LivingEntity alvo = net.minecraft.world.entity.EntityTypes.VILLAGER.create(level, EntitySpawnReason.MOB_SUMMONED);
             alvo.snapTo(c.getX() + 5 + 0.5, c.getY() + 1, c.getZ() + 0.5, 0, 0);
             level.addFreshEntity(alvo);
             a.alvo = alvo;
