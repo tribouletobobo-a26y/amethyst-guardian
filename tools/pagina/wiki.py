@@ -113,6 +113,11 @@ def recipe_html(rid):
     res = d['result']; rfull = res.get('id') or res.get('item'); cnt = res.get('count', 1)
     if not pat and 'ingredient' in d:                       # fornalha: ingrediente -> resultado
         pat = [' X ']; key = {'X': ing_id(d['ingredient'])}
+    if not pat and 'ingredients' in d:                      # sem forma: ingredientes em ordem na grade
+        letras = 'ABCDEFGHI'; ings = d['ingredients'][:9]
+        key = {letras[i]: ing_id(v) for i, v in enumerate(ings)}
+        seq = letras[:len(ings)].ljust(9)
+        pat = [seq[0:3], seq[3:6], seq[6:9]]
     w = max(len(r) for r in pat); rows = [r.ljust(w) for r in pat]
     while len(rows) < 3: rows.append(' ' * w)
     cells = ''
