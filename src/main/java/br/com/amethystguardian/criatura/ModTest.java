@@ -59,7 +59,7 @@ public final class ModTest {
     public static void iniciar(MinecraftServer server) {
         try { dados(server); } catch (Throwable t) { falha("dados: " + t); }
         try { saque(server); } catch (Throwable t) { falha("saque: " + t); }
-        try { montarArenas(server); } catch (Throwable t) { falha("arenas: " + t); fim(); return; }
+        try { montarArenas(server); } catch (Throwable t) { t.printStackTrace(System.out); falha("arenas: " + t); fim(); return; }
         // o alvo nunca morre: o dano é contado e cancelado
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
             Arena a = POR_ALVO.get(entity);
@@ -153,15 +153,6 @@ public final class ModTest {
             ARENAS.add(a);
         }
         ok("arenas montadas: " + ARENAS.size());
-        // (1.9.16) aliados não se ferem: golpe de uma criatura do santuário em outra (e no Colosso) não causa dano
-        Mob atacante = ARENAS.get(0).mob;
-        for (Arena a : ARENAS) {
-            if (a.mob == atacante || !(SanctuaryMob.aliado(a.mob))) continue;
-            float antes = a.mob.getHealth();
-            boolean feriu = a.mob.hurtServer(level, level.damageSources().mobAttack(atacante), 4.0F);
-            if (feriu || a.mob.getHealth() < antes) falha("fogo amigo: " + ARENAS.get(0).nome + " feriu " + a.nome);
-            else ok("sem fogo amigo: " + ARENAS.get(0).nome + " não fere " + a.nome);
-        }
     }
 
     private static void aCadaTick(MinecraftServer server) {
@@ -175,6 +166,18 @@ public final class ModTest {
         }
         if (tick == DURACAO) {
             ServerLevel level = server.overworld();
+        try {
+        // (1.9.16) aliados não se ferem: golpe de uma criatura do santuário em outra (e no Colosso) não causa dano
+        Mob atacante = ARENAS.get(0).mob;
+        for (Arena a : ARENAS) {
+            if (a.mob == atacante || !(SanctuaryMob.aliado(a.mob))) continue;
+            float antes = a.mob.getHealth();
+            boolean feriu = a.mob.hurtServer(server.overworld(), server.overworld().damageSources().mobAttack(atacante), 4.0F);
+            if (feriu || a.mob.getHealth() < antes) falha("fogo amigo: " + ARENAS.get(0).nome + " feriu " + a.nome);
+            else ok("sem fogo amigo: " + ARENAS.get(0).nome + " não fere " + a.nome);
+        }
+        } catch (Throwable t) { t.printStackTrace(System.out); falha("fogo amigo: " + t); }
+
             for (Arena a : ARENAS) {
                 if (a.erro) continue;
                 if (!a.mob.isAlive()) { falha(a.nome + ": morreu sozinho durante o teste"); continue; }
