@@ -259,7 +259,6 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
     }
 
     // ------------------------------------------------------------------ IA
-    @Override
     private boolean configAplicado;
     /** (1.9.12) vida e dano corpo a corpo pelo config/amethystguardian.json (uma vez, quando o Colosso aparece) */
     private void aplicarConfig() {
@@ -279,6 +278,7 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                     net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
     }
 
+    @Override
     public void tick() {
         if (!configAplicado && !this.level().isClientSide()) aplicarConfig();
         super.tick();

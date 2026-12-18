@@ -6,7 +6,7 @@ icone: amethyst_wand
 resumo: Todos os atalhos de teclado do mod e os comandos de operador /amethystguardian (/ag).
 ---
 ## Teclas
-Você pode trocar todas elas em **Opções → Controles → Atalhos**, na categoria **Amethyst Guardian**.
+Você pode trocar todas elas em **ESC → Amethyst Guardian → Teclas** (funciona mesmo sem ter um Guardião) ou em **Opções → Controles → Atalhos**, na categoria **Amethyst Guardian**. Veja [Configurações](configuracoes.html).
 
 | Tecla | Ação |
 |:-:|---|

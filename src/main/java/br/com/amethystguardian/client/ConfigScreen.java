@@ -120,7 +120,7 @@ public final class ConfigScreen extends Screen {
                 dorme.active = pode; y += 22;
                 y = linha(x, y, w, pode, "Distância para acordar", c.raioSono, " blocos", v -> c.raioSono = v, 16, 128, 8);
                 y = linha(x, y, w, pode, "Alcance da Bússola", c.buscaBussola * 16, " blocos", v -> c.buscaBussola = v / 16, 320, 3200, 320);
-                y = linha(x, y, w, pode, "Espera da Bússola", c.esperaBussola, " s", v -> c.esperaBussola = v, 0, 30, 1);
+                y = linha(x, y, w, pode, "Espera da Bússola", c.esperaBussola, " s", v -> c.esperaBussola = v, 0, 60, 1);
                 Button tracas = botao("Traças invocadas somem em ~30 s: " + sn(c.tracasSomem), b -> { c.tracasSomem = !c.tracasSomem; salvarJogo(); }, x, y, w);
                 tracas.active = pode; y += 28;
                 botao("Voltar", b -> ir(Aba.INICIO), cx - 50, y, 100);
