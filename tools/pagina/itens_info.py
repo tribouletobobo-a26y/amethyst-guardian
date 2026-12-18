@@ -370,16 +370,24 @@ Um golpe de espada quase mata uma. Golpes que acertam em área, como o da espada
         ver=[('entidade-crystal_spider.html', 'Aranha de Cristal'), ('criaturas.html', 'Criaturas')]),
     'phantom_sentinel': dict(
         nome='Sentinela Fantasma', cat='Monstro', icone='phantom_sentinel_icon', img='../img/criatura_phantom_sentinel.png',
-        desc='Espírito de **capuz e manto**, com olhos acesos, cristais nos ombros e na cabeça e uma barra rasgada que pinga cristais. **Flutua** e dispara **rajadas de ametista** de longe.',
-        attrs=[('Vida', 22), ('Dano da rajada', 5), ('Voa', 'Sim (não atravessa paredes)'), ('Distância', 'Fica a uns 6 blocos')],
+        desc='Espectro de **capuz fundo** e olhos acesos, com coroa de cristais, manto em camadas que termina em **tiras rasgadas** e um **cajado com orbe de cristal**. Fragmentos de ametista giram em volta dela. **Flutua**, circula você de longe e **some e reaparece**.',
+        attrs=[('Vida', 24), ('Rajada', 5), ('Leque', '3 rajadas de 4, a cada ~9 s'), ('Distância', 'Fica a 6–9 blocos'), ('Voa', 'Sim')],
         corpo='''## Onde aparece
-Nas **bibliotecas** e **capelas** e às vezes nos **laboratórios** do [Santuário do Geodo](santuario.html).
+Nas **bibliotecas** e **capelas** do [Santuário do Geodo](santuario.html).
+
+## Como ela luta
+- **Rajada:** aponta o cajado e dispara. O **orbe incha** um instante antes, e dá para ver vindo.
+- **Leque:** a cada ~9 s ergue o cajado acima da cabeça, carrega e solta **3 rajadas em leque**.
+- **Circula:** fica a 6–9 blocos, um pouco acima de você, andando de lado e trocando de sentido.
+- **Sumir e reaparecer:** se você chega a menos de 3,5 blocos, ou bate nela duas vezes seguidas, ela **some girando** e reaparece a 7–10 blocos, num lugar de onde ainda te vê.
 
 ## Como lidar
-Ela foge para manter distância. Use arco, besta ou magia, ou encurrale-a num canto. Quebre a linha de visão atrás de uma estante para ela parar de atirar.
+- Mire na hora em que ela **para para atirar**, porque nesse momento ela fica quase parada.
+- No **leque**, ande de lado: as rajadas abrem para os lados.
+- Arco e besta funcionam melhor que correr atrás dela.
 
 ## O que solta
-1 a 3 fragmentos de ametista e, às vezes, um [Fragmento de Ametista](item-amethyst_fragment.html) ou um [Cristal Arcano](item-arcane_crystal.html).''',
+Às vezes fragmentos de ametista e um [Fragmento de Ametista](item-amethyst_fragment.html).''',
         ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
     'amethyst_bolt': dict(
         nome='Projétil de Ametista', cat='Projétil', icone='arcane_crystal', img=None,

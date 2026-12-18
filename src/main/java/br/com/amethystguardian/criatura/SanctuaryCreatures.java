@@ -28,7 +28,7 @@ public final class SanctuaryCreatures {
     public static final EntityType<AmethystMiteEntity> AMETHYST_MITE = registrar("amethyst_mite",
             EntityType.Builder.<AmethystMiteEntity>of(AmethystMiteEntity::new, MobCategory.MONSTER).sized(0.5F, 0.35F).clientTrackingRange(8));
     public static final EntityType<PhantomSentinelEntity> PHANTOM_SENTINEL = registrar("phantom_sentinel",
-            EntityType.Builder.<PhantomSentinelEntity>of(PhantomSentinelEntity::new, MobCategory.MONSTER).sized(0.8F, 2.0F).clientTrackingRange(8));
+            EntityType.Builder.<PhantomSentinelEntity>of(PhantomSentinelEntity::new, MobCategory.MONSTER).sized(1.0F, 2.6F).clientTrackingRange(8));
 
     /** Regras para nascer sozinhas dentro do santuário (spawn_overrides da estrutura): no chão, com qualquer luz
      *  (as salas são iluminadas), fora do modo Pacífico. A Sentinela flutua, então não precisa de chão. */
