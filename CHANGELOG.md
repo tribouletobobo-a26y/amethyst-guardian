@@ -12,7 +12,7 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 - Nova página **Conquistas** no começo e página **Blocos de construção** em Estruturas.
 - Textos atualizados: bônus das armaduras e níveis das armas (balanceamento da 1.9.11), troca de teclas pela central de configurações, menu do Guardião a qualquer distância e posição dos slots de acessório.
 - **Receitas:** agora são 72. Entraram a Bússola do Santuário, os 13 blocos de construção e os Tijolos Rachados (feitos na fornalha).
-- Corrigidos ícones e nomes que estavam errados nas receitas: calcita e basalto liso apareciam com ícone quebrado ou com o código no lugar do nome.
+- Corrigidos ícones e nomes que estavam errados nas receitas: calcita, basalto liso e gancho de armadilha apareciam com ícone quebrado ou com o código no lugar do nome.
 - O índice cabe os 12 capítulos.
 ### Testes automáticos (a versão só é publicada se todos passarem)
 - **Dados:** todas as receitas, conquistas e tabelas de saque do mod precisam carregar. Se o jogo descartar alguma por erro, o teste falha.

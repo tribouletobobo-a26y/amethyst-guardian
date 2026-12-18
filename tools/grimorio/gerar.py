@@ -6,10 +6,10 @@ TEX_ITEM=RES+'/assets/amethystguardian/textures/item/'
 VANILLA_BLOCK_TEX={'amethyst_block':'block/amethyst_block','bone_block':'block/bone_block_side','purple_wool':'block/purple_wool',
     'black_wool':'block/black_wool','glass':'block/glass','crying_obsidian':'block/crying_obsidian','quartz_block':'block/quartz_block_side',
     'budding_amethyst':'block/budding_amethyst'}
-BLOCK_IDS={'smooth_basalt','calcite','amethyst_block','bone_block','purple_wool','black_wool','glass','crying_obsidian','quartz_block','budding_amethyst',
+BLOCK_IDS={'tripwire_hook','smooth_basalt','calcite','amethyst_block','bone_block','purple_wool','black_wool','glass','crying_obsidian','quartz_block','budding_amethyst',
            'amethyst_altar','amethyst_pillar','amethyst_brazier','amethyst_standard','amethyst_throne','crystal_essence'}
 MOD_BLOCKS={os.path.basename(f)[:-5] for f in glob.glob(RES+'/assets/amethystguardian/blockstates/*.json')}
-VANILLA_BLOCK_TEX.update({'smooth_basalt':'block/smooth_basalt','calcite':'block/calcite','compass':'item/compass_16'})
+VANILLA_BLOCK_TEX.update({'tripwire_hook':'block/tripwire_hook','smooth_basalt':'block/smooth_basalt','calcite':'block/calcite','compass':'item/compass_16'})
 def tex(full):
     ns,n=full.split(':')
     if ns=='minecraft': return f"minecraft:textures/{VANILLA_BLOCK_TEX.get(n,'item/'+n)}.png"
