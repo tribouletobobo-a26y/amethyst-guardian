@@ -30,9 +30,9 @@ public final class SanctuaryTest {
             // não coloca em cima de um santuário natural (sobrepor dá avisos de bloco DUMMY e conta criaturas em dobro)
             for (int tentativa = 0; tentativa < 6; tentativa++) {
                 var perto = level.getChunkSource().getGenerator().findNearestMapStructure(level, net.minecraft.core.HolderSet.direct(estrutura),
-                        new net.minecraft.core.BlockPos(x, 0, z), 20, false);
-                if (perto == null || perto.getFirst().distSqr(new net.minecraft.core.BlockPos(x, perto.getFirst().getY(), z)) > 360 * 360) break;
-                x += 420;
+                        new net.minecraft.core.BlockPos(x, 0, z), 40, false);
+                if (perto == null || perto.getFirst().distSqr(new net.minecraft.core.BlockPos(x, perto.getFirst().getY(), z)) > 520 * 520) break;
+                x += 300;
             }
             // o /place só funciona em chunks carregados: carrega (e gera) a área toda antes
             for (int cx = (x - 176) >> 4; cx <= (x + 176) >> 4; cx++)
