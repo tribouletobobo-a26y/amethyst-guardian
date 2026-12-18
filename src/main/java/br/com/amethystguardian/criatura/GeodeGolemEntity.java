@@ -59,11 +59,11 @@ public class GeodeGolemEntity extends SanctuaryMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new CombateGoal());
+        this.goalSelector.addGoal(2, ataque);
         this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.6D));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this, SanctuaryMob.class, br.com.amethystguardian.boss.AmethystColossusEntity.class));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
@@ -76,6 +76,11 @@ public class GeodeGolemEntity extends SanctuaryMob {
         if (e instanceof net.minecraft.server.level.ServerPlayer sp)
             sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(sp));
     }
+
+    /** depois que a martelada começa (tick 6), ele não segue mais o alvo: dá para desviar */
+    private final CombateGoal ataque = new CombateGoal();
+    @Override protected boolean miraTravada() { return ataque != null && ataque.golpe >= 6; }
+    @Override protected float giroMaximo() { return 14.0F; }
 
     private Vec3 frente() { return Vec3.directionFromRotation(0, this.yBodyRot); }
 

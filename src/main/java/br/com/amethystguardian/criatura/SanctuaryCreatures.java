@@ -22,13 +22,13 @@ public final class SanctuaryCreatures {
     public static final EntityType<AmethystSkeletonEntity> AMETHYST_SKELETON = registrar("amethyst_skeleton",
             EntityType.Builder.<AmethystSkeletonEntity>of(AmethystSkeletonEntity::new, MobCategory.MONSTER).sized(0.6F, 2.0F).clientTrackingRange(8));
     public static final EntityType<GeodeGolemEntity> GEODE_GOLEM = registrar("geode_golem",
-            EntityType.Builder.<GeodeGolemEntity>of(GeodeGolemEntity::new, MobCategory.MONSTER).sized(1.5F, 2.4F).clientTrackingRange(10));
+            EntityType.Builder.<GeodeGolemEntity>of(GeodeGolemEntity::new, MobCategory.MONSTER).sized(1.2F, 2.1F).clientTrackingRange(10));
     public static final EntityType<CrystalSpiderEntity> CRYSTAL_SPIDER = registrar("crystal_spider",
-            EntityType.Builder.<CrystalSpiderEntity>of(CrystalSpiderEntity::new, MobCategory.MONSTER).sized(1.5F, 1.0F).clientTrackingRange(8));
+            EntityType.Builder.<CrystalSpiderEntity>of(CrystalSpiderEntity::new, MobCategory.MONSTER).sized(1.2F, 0.8F).clientTrackingRange(8));
     public static final EntityType<AmethystMiteEntity> AMETHYST_MITE = registrar("amethyst_mite",
             EntityType.Builder.<AmethystMiteEntity>of(AmethystMiteEntity::new, MobCategory.MONSTER).sized(0.5F, 0.35F).clientTrackingRange(8));
     public static final EntityType<PhantomSentinelEntity> PHANTOM_SENTINEL = registrar("phantom_sentinel",
-            EntityType.Builder.<PhantomSentinelEntity>of(PhantomSentinelEntity::new, MobCategory.MONSTER).sized(1.0F, 2.6F).clientTrackingRange(8));
+            EntityType.Builder.<PhantomSentinelEntity>of(PhantomSentinelEntity::new, MobCategory.MONSTER).sized(0.9F, 2.2F).clientTrackingRange(8));
 
     /** Regras para nascer sozinhas dentro do santuário (spawn_overrides da estrutura): no chão, com qualquer luz
      *  (as salas são iluminadas), fora do modo Pacífico. A Sentinela flutua, então não precisa de chão. */

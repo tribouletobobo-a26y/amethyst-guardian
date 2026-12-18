@@ -153,6 +153,15 @@ public final class ModTest {
             ARENAS.add(a);
         }
         ok("arenas montadas: " + ARENAS.size());
+        // (1.9.16) aliados não se ferem: golpe de uma criatura do santuário em outra (e no Colosso) não causa dano
+        Mob atacante = ARENAS.get(0).mob;
+        for (Arena a : ARENAS) {
+            if (a.mob == atacante || !(SanctuaryMob.aliado(a.mob))) continue;
+            float antes = a.mob.getHealth();
+            boolean feriu = a.mob.hurtServer(level, level.damageSources().mobAttack(atacante), 4.0F);
+            if (feriu || a.mob.getHealth() < antes) falha("fogo amigo: " + ARENAS.get(0).nome + " feriu " + a.nome);
+            else ok("sem fogo amigo: " + ARENAS.get(0).nome + " não fere " + a.nome);
+        }
     }
 
     private static void aCadaTick(MinecraftServer server) {

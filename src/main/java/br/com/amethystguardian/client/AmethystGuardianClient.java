@@ -103,13 +103,13 @@ public final class AmethystGuardianClient implements ClientModInitializer {
         EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.AMETHYST_SKELETON,
                 ctx -> new SanctuaryCreatureRenderer<>(ctx, "amethyst_skeleton", 0.5F));
         EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.GEODE_GOLEM,
-                ctx -> new SanctuaryCreatureRenderer<>(ctx, "geode_golem", 1.1F));
+                ctx -> new SanctuaryCreatureRenderer<>(ctx, "geode_golem", 0.85F, 0.78F));
         EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.CRYSTAL_SPIDER,
-                ctx -> new SanctuaryCreatureRenderer<>(ctx, "crystal_spider", 0.9F));
+                ctx -> new SanctuaryCreatureRenderer<>(ctx, "crystal_spider", 0.7F, 0.75F));
         EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.AMETHYST_MITE,
                 ctx -> new SanctuaryCreatureRenderer<>(ctx, "amethyst_mite", 0.3F));
         EntityRendererRegistry.register(br.com.amethystguardian.criatura.SanctuaryCreatures.PHANTOM_SENTINEL,
-                ctx -> new SanctuaryCreatureRenderer<>(ctx, "phantom_sentinel", 0.4F));
+                ctx -> new SanctuaryCreatureRenderer<>(ctx, "phantom_sentinel", 0.35F, 0.82F));
         // Grimório: clique direito no item abre o livro-guia (somente no cliente).
         net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, world, hand) -> {
             if (world.isClientSide() && player.getItemInHand(hand).is(br.com.amethystguardian.item.WardenAmethystItems.GRIMOIRE)) {

@@ -25,9 +25,15 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
     /** false para quem ataca de longe e dispara a animação na hora do tiro (esqueleto, sentinela). */
     protected boolean animaGolpe() { return true; }
 
+    /** (1.9.16) criaturas do santuário e o Colosso são aliados: flechas, ondas e giros de um não ferem o outro. */
+    public static boolean aliado(net.minecraft.world.entity.Entity e) {
+        return e instanceof SanctuaryMob || e instanceof br.com.amethystguardian.boss.AmethystColossusEntity;
+    }
+
     /** Ao levar dano, toca a animação "hit" (recuo). */
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (aliado(source.getEntity())) return false;
         boolean ferido = super.hurtServer(level, source, amount);
         if (ferido && this.isAlive() && animaDano()) this.triggerAnim("attack", "hit");
         return ferido;
@@ -55,6 +61,42 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
     /** Desempenho (1.9.9): sem jogador a até 48 blocos (e sem alvo), a criatura "dorme": a IA para até alguém chegar.
      *  O santuário tem dezenas de criaturas e quase todas ficam longe do jogador. */
     private boolean dormente;
+
+    // ------------------------------------------------------------------ (1.9.16) encarar o alvo
+    /** em combate (sincronizado): o cliente vira o corpo junto com a cabeça, para os golpes saírem de frente */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> COMBATE =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(SanctuaryMob.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(COMBATE, false);
+    }
+
+    /** true enquanto o golpe já foi "decidido" e não deve seguir o alvo (ex.: o Guardião de Geodo no meio da martelada). */
+    protected boolean miraTravada() { return false; }
+    /** quantos graus por tick o corpo gira para encarar o alvo */
+    protected float giroMaximo() { return 25.0F; }
+
+    private static float aproximar(float atual, float alvo, float max) {
+        float d = net.minecraft.util.Mth.wrapDegrees(alvo - atual);
+        return atual + net.minecraft.util.Mth.clamp(d, -max, max);
+    }
+
+    /** Antes, só a cabeça olhava para o alvo e outros objetivos (olhar em volta) giravam o corpo: os golpes saíam de costas. */
+    private void encararAlvo() {
+        var alvo = this.getTarget();
+        if (alvo != null && aliado(alvo)) { this.setTarget(null); alvo = null; }
+        boolean combate = alvo != null && alvo.isAlive() && this.distanceToSqr(alvo) < 24.0D * 24.0D;
+        if (this.entityData.get(COMBATE) != combate) this.entityData.set(COMBATE, combate);
+        if (!combate || miraTravada()) return;
+        double dx = alvo.getX() - this.getX(), dz = alvo.getZ() - this.getZ();
+        if (dx * dx + dz * dz < 1.0E-4D) return;
+        float yaw = (float) (net.minecraft.util.Mth.atan2(dz, dx) * net.minecraft.util.Mth.RAD_TO_DEG) - 90.0F;
+        float novo = aproximar(this.yBodyRot, yaw, giroMaximo());
+        this.setYRot(novo); this.yBodyRot = novo; this.yHeadRot = aproximar(this.yHeadRot, yaw, 40.0F);
+        this.getLookControl().setLookAt(alvo, 40.0F, 40.0F);
+    }
     protected boolean dormente() { return dormente; }
 
     private void verificarSono() {
@@ -73,6 +115,8 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
             this.level().addParticle(net.minecraft.core.particles.ParticleTypes.WAX_OFF,                    // gráficos Fabuloso: brilhos em volta
                     this.getRandomX(0.6D), this.getRandomY(), this.getRandomZ(0.6D), 0.0D, 0.02D, 0.0D);
         super.tick();
+        if (!this.level().isClientSide()) encararAlvo();
+        else if (this.entityData.get(COMBATE)) this.yBodyRot = aproximar(this.yBodyRot, this.yHeadRot, giroMaximo());
         if (!this.level().isClientSide()) {
             int golpe = this.getLastHurtMobTimestamp();
             if (golpe != ultimoGolpe && golpe > 0 && animaGolpe()) this.triggerAnim("attack", "attack");

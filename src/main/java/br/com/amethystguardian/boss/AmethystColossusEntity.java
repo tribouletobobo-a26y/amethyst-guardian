@@ -157,7 +157,7 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.7D));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 16.0F));
         this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this, br.com.amethystguardian.criatura.SanctuaryMob.class));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
@@ -211,6 +211,7 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
         if (source.is(DamageTypes.GENERIC_KILL)) return super.hurtServer(level, source, amount);   // /kill sempre funciona
         if (!isEmerged() || isDormant() || move == Move.ROAR || move == Move.AWAKEN) return false;   // invulnerável saindo do chão, dormindo, acordando e rugindo
         if (source.is(DamageTypes.IN_WALL) || source.is(DamageTypes.FALL)) return false;
+        if (source.getEntity() instanceof br.com.amethystguardian.criatura.SanctuaryMob) return false;   // (1.9.16) sem fogo amigo
         boolean hurt = super.hurtServer(level, source, Math.min(amount, 40.0F));
         // estremece com o golpe (só quando não está no meio de um ataque, para não cortar a animação)
         if (hurt && move == Move.NONE && hitAnimCooldown <= 0 && !this.isDeadOrDying()) {

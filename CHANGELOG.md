@@ -5,6 +5,17 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 
 ---
 
+## [1.9.16-alpha] — Correções: criaturas presas, brigando entre si e atacando de costas
+### Criaturas grandes demais para os corredores
+- O **Guardião de Geodo** ficava preso nas paredes: o modelo era mais largo e mais alto que a caixa de colisão. Agora o modelo está 22% menor (cerca de 2,1 blocos de altura) e a caixa tem 1,2 × 2,1.
+- A **Aranha de Cristal** (as pernas tinham 3,7 blocos de envergadura) ficou 25% menor, e a **Sentinela Fantasma**, 18% menor (caixa de 2,2 de altura). As três passam pelos corredores de 3 de largura e por baixo dos arcos.
+### Criaturas brigando entre si
+- Flechas, ondas, giros e projéteis de uma criatura acertavam outra, e a atingida revidava e chamava as outras. Agora as criaturas do santuário e o Colosso são **aliados**: não se ferem e nunca escolhem um aliado como alvo.
+- O teste automático confere que um golpe de uma criatura não fere as outras nem o Colosso.
+### Ataques de costas
+- Só a cabeça virava para o alvo; o corpo demorava a girar, e os golpes e tiros saíam de lado ou de costas. Agora, em combate, o corpo inteiro gira para encarar o alvo (até 25° por tick; o Guardião de Geodo, 14°).
+- O Guardião de Geodo para de seguir você depois que a martelada começa, então ainda dá para desviar.
+
 ## [1.9.15-alpha] — Sons próprios, ícones novos e bônus da armadura de Ametista
 ### Sons próprios das criaturas do santuário
 - As 5 criaturas deixaram de usar sons do esqueleto, aranha, traça-de-pedra, vex e golem de ferro do jogo. Agora têm **22 sons próprios**, feitos do zero com cristal, osso e pedra:
