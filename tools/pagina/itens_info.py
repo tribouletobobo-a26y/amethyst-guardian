@@ -145,6 +145,12 @@ ITENS = {
                               uso='- **Comer:** Velocidade por 15 s e **4 pontos de experiência**.\n'
                                   '- **No Altar de Ametista:** bênção de Força II + Regeneração por 60 s.',
                               ver=[('consumiveis.html', 'Consumíveis e materiais'), ('blocos.html', 'Blocos')]),
+    'sanctuary_compass': dict(cat='Ferramenta', desc='Bússola de ouro e ametista que acha o **Santuário do Geodo** mais próximo.',
+                              attrs=[('Alcance da busca', '~1600 blocos'), ('Espera entre buscas', '3 s'), ('Funciona em', 'Mundo normal'), ('Empilha', 1)],
+                              uso='**Clique direito** para a bússola procurar o santuário mais próximo. A agulha passa a **apontar para ele** '
+                                  'e a distância aparece na barra de ação. Ande e clique de novo para atualizar.\n\n'
+                                  '**Receita:** uma bússola no meio, 4 [Fragmentos de Ametista](item-amethyst_fragment.html) nos lados e 4 fragmentos de ametista nos cantos.',
+                              ver=[('santuario.html', 'Santuário do Geodo'), ('consumiveis.html', 'Consumíveis e materiais')]),
     'amethyst_heart': dict(cat='Troféu do chefe', desc='O coração pulsante do Colosso de Ametista.',
                            attrs=[('Efeito', '+2 corações de vida máxima'), ('Limite', '+6 corações (3 usos)'), ('Empilha', 16), ('Raridade', 'Épica')],
                            uso='**Clique direito** para absorver: sua vida máxima aumenta **2 corações para sempre** (continua depois de morrer), até o limite de +6 corações.',
@@ -225,7 +231,7 @@ ITENS = {
 }
 
 # ícone usado no catálogo/infobox quando o id do item não tem textura própria
-ICONE = {'crystal_essence': 'crystal_essence_icon', 'amethyst_scythe': 'amethyst_scythe_icon'}
+ICONE = {'sanctuary_compass': 'sanctuary_compass_icon', 'crystal_essence': 'crystal_essence_icon', 'amethyst_scythe': 'amethyst_scythe_icon'}
 
 # ------------------------------------------------------------------ criaturas
 ENTIDADES = {

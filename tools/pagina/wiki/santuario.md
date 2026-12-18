@@ -20,7 +20,9 @@ O **Santuário do Geodo** é uma estrutura **subterrânea** gerada com o mundo, 
 - **A arena fica no fundo:** tudo começa num **vestíbulo** no andar de cima. O **caminho principal** atravessa o andar de cima, desce uma **escada em caracol**, cruza o andar do meio, desce outra escada em caracol e chega à arena, no andar de baixo. As escadas fazem o caminho dobrar, para o santuário caber no limite de tamanho do jogo. Cada trecho abre um desvio para o labirinto.
 - **Mundos antigos:** ele só aparece em **chunks novos**. Num mundo já existente, explore áreas que você ainda não visitou.
 
-**Para achar rápido:**
+**Para achar sem comandos:** faça uma [Bússola do Santuário](item-sanctuary_compass.html) (bússola + fragmentos) e clique com o botão direito: ela passa a apontar para o santuário mais próximo e diz a distância.
+
+**Com comandos:**
 ```
 /locate structure amethystguardian:geode_sanctuary
 ```

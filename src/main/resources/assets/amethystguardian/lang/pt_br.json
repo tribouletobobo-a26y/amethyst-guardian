@@ -174,5 +174,12 @@
   "item.amethystguardian.crystal_spider_spawn_egg": "Ovo de Aranha de Cristal",
   "item.amethystguardian.phantom_sentinel_spawn_egg": "Ovo de Sentinela Fantasma",
   "entity.amethystguardian.amethyst_mite": "Traça de Ametista",
-  "item.amethystguardian.amethyst_mite_spawn_egg": "Ovo de Traça de Ametista"
+  "item.amethystguardian.amethyst_mite_spawn_egg": "Ovo de Traça de Ametista",
+  "item.amethystguardian.sanctuary_compass": "Bússola do Santuário",
+  "item.amethystguardian.sanctuary_compass.achou": "Santuário do Geodo a %s blocos",
+  "item.amethystguardian.sanctuary_compass.nada": "Nenhum Santuário do Geodo por perto",
+  "item.amethystguardian.sanctuary_compass.dimensao": "A bússola só sente santuários no mundo normal",
+  "tag.item.amethystguardian.amethyst_repair": "Reparo de ametista",
+  "tag.item.amethystguardian.regalia_repair": "Reparo da Regalia",
+  "tag.item.amethystguardian.warden_amethyst_repair": "Reparo do conjunto de ametista"
 }

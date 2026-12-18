@@ -220,6 +220,10 @@ public final class WardenAmethystItems {
                     Consumables.defaultFood().consumeSeconds(0.8F)
                             .onConsume(new ApplyStatusEffectsConsumeEffect(fx(MobEffects.SPEED, 300, 0))).build()));
 
+    /** Bússola do Santuário (1.9.9): aponta para o Santuário do Geodo mais próximo. */
+    public static final Item SANCTUARY_COMPASS = register("sanctuary_compass", SanctuaryCompassItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+
     // ================================================================== materiais especiais
     public static final Item REFINED_AMETHYST_INGOT = simple("refined_amethyst_ingot", new Item.Properties());
     public static final Item ARCANE_CRYSTAL = simple("arcane_crystal", new Item.Properties().rarity(Rarity.UNCOMMON));

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SFS",
+    "FCF",
+    "SFS"
+  ],
+  "key": {
+    "S": "minecraft:amethyst_shard",
+    "F": "amethystguardian:amethyst_fragment",
+    "C": "minecraft:compass"
+  },
+  "result": {
+    "id": "amethystguardian:sanctuary_compass",
+    "count": 1
+  }
+}

@@ -79,7 +79,7 @@ public class PhantomSentinelEntity extends SanctuaryMob {
     public void tick() {
         super.tick();
         this.fallDistance = 0;
-        if (!(this.level() instanceof ServerLevel sl)) return;
+        if (!(this.level() instanceof ServerLevel sl) || this.dormente()) return;
         if (recarga > 0) recarga--;
         if (leque > 0) leque--;
         if (sumir > 0) sumir--;

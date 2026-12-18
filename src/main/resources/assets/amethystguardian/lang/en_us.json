@@ -174,5 +174,12 @@
   "item.amethystguardian.crystal_spider_spawn_egg": "Crystal Spider Spawn Egg",
   "item.amethystguardian.phantom_sentinel_spawn_egg": "Phantom Sentinel Spawn Egg",
   "entity.amethystguardian.amethyst_mite": "Amethyst Mite",
-  "item.amethystguardian.amethyst_mite_spawn_egg": "Amethyst Mite Spawn Egg"
+  "item.amethystguardian.amethyst_mite_spawn_egg": "Amethyst Mite Spawn Egg",
+  "item.amethystguardian.sanctuary_compass": "Sanctuary Compass",
+  "item.amethystguardian.sanctuary_compass.achou": "Geode Sanctuary %s blocks away",
+  "item.amethystguardian.sanctuary_compass.nada": "No Geode Sanctuary nearby",
+  "item.amethystguardian.sanctuary_compass.dimensao": "The compass only senses sanctuaries in the Overworld",
+  "tag.item.amethystguardian.amethyst_repair": "Amethyst Repair",
+  "tag.item.amethystguardian.regalia_repair": "Regalia Repair",
+  "tag.item.amethystguardian.warden_amethyst_repair": "Amethyst Set Repair"
 }

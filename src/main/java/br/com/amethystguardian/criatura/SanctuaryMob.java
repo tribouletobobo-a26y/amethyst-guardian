@@ -33,9 +33,22 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
         return ferido;
     }
 
+    /** Desempenho (1.9.9): sem jogador a até 48 blocos (e sem alvo), a criatura "dorme": a IA para até alguém chegar.
+     *  O santuário tem dezenas de criaturas e quase todas ficam longe do jogador. */
+    private boolean dormente;
+    protected boolean dormente() { return dormente; }
+
+    private void verificarSono() {
+        if ((this.tickCount + this.getId()) % 20 != 0) return;
+        boolean longe = this.getTarget() == null && this.level().getNearestPlayer(this, 48.0D) == null;
+        dormente = longe;
+        if (longe != this.isNoAi()) this.setNoAi(longe);          // compara com o que está salvo (vale depois de recarregar o mundo)
+    }
+
     /** Cada golpe corpo a corpo que acerta toca a animação de ataque; a GeckoLib sincroniza com o cliente. */
     @Override
     public void tick() {
+        if (!this.level().isClientSide()) verificarSono();
         super.tick();
         if (!this.level().isClientSide()) {
             int golpe = this.getLastHurtMobTimestamp();

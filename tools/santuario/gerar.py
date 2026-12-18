@@ -325,7 +325,7 @@ def caminho(i):
         p.set(0, 3, z, 'minecraft:amethyst_block'); p.cluster(1, 3, z, 'east')
         p.set(6, 3, z, 'minecraft:amethyst_block'); p.cluster(5, 3, z, 'west')
     if p.rng.random() < 0.5: p.spirit(3, 3, 10)
-    p.mob(3, 1, 14 if i % 2 else 6, 'amethyst_skeleton')
+    if p.rng.random() < 0.5: p.mob(3, 1, 14 if i % 2 else 6, 'amethyst_skeleton')
     proximo = PROXIMO[i]
     p.door(3, 20, 'south', entry=True)
     p.door(3, 0, 'north', pool=proximo, prio=10)
@@ -363,7 +363,7 @@ def corridor():
         for x in (0, 4):
             if p.get(x, 1, z) in PEDRA_PAREDE: p.set(x, 1, z, RACHADO if p.rng.random() < 0.25 else TIJOLO)
             if p.get(x, 4, z) in PEDRA_PAREDE: p.set(x, 4, z, POLIDA)
-    if p.rng.random() < 0.06: p.mob(2, 1, 8, 'amethyst_skeleton')
+    if p.rng.random() < 0.03: p.mob(2, 1, 8, 'amethyst_skeleton')
     p.door(2, 0, 'north', entry=True); p.door(2, 12, 'south', pool='rooms')
     return p.save()
 
@@ -391,7 +391,7 @@ SALA_ALTURA = 11
 # criaturas de cada tipo de sala: (tipo, quantidade mín, máx)
 CRIATURAS = {'room_cage': [('amethyst_skeleton', 1, 1)], 'room_archive': [('phantom_sentinel', 0, 1)],
              'room_treasury': [('geode_golem', 1, 1)], 'room_garden': [('crystal_spider', 0, 1)],
-             'room_chapel': [('phantom_sentinel', 1, 1)], 'room_crypt': [('crystal_spider', 1, 2), ('amethyst_skeleton', 0, 1)],
+             'room_chapel': [('phantom_sentinel', 1, 1)], 'room_crypt': [('crystal_spider', 1, 1), ('amethyst_skeleton', 0, 1)],
              'room_alchemy': [('crystal_spider', 0, 1)], 'room_dining': [('amethyst_skeleton', 0, 1)]}
 
 def anel(p):

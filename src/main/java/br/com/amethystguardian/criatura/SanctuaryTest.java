@@ -22,8 +22,18 @@ public final class SanctuaryTest {
     private static void rodar(MinecraftServer server) {
         ServerLevel level = server.overworld();
         int[][] lugares = {{2000, 2000}, {-3000, 1500}, {800, -2500}};
+        var chave = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE,
+                net.minecraft.resources.Identifier.fromNamespaceAndPath("amethystguardian", "geode_sanctuary"));
+        var estrutura = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getOrThrow(chave);
         for (int i = 0; i < lugares.length; i++) {
             int x = lugares[i][0], z = lugares[i][1];
+            // não coloca em cima de um santuário natural (sobrepor dá avisos de bloco DUMMY e conta criaturas em dobro)
+            for (int tentativa = 0; tentativa < 6; tentativa++) {
+                var perto = level.getChunkSource().getGenerator().findNearestMapStructure(level, net.minecraft.core.HolderSet.direct(estrutura),
+                        new net.minecraft.core.BlockPos(x, 0, z), 20, false);
+                if (perto == null || perto.getFirst().distSqr(new net.minecraft.core.BlockPos(x, perto.getFirst().getY(), z)) > 360 * 360) break;
+                x += 420;
+            }
             // o /place só funciona em chunks carregados: carrega (e gera) a área toda antes
             for (int cx = (x - 176) >> 4; cx <= (x + 176) >> 4; cx++)
                 for (int cz = (z - 176) >> 4; cz <= (z + 176) >> 4; cz++) level.getChunk(cx, cz);
@@ -36,8 +46,9 @@ public final class SanctuaryTest {
             int guardioes = level.getEntities(SanctuaryCreatures.GEODE_GOLEM, area, e -> true).size();
             int aranhas = level.getEntities(SanctuaryCreatures.CRYSTAL_SPIDER, area, e -> true).size();
             int sentinelas = level.getEntities(SanctuaryCreatures.PHANTOM_SENTINEL, area, e -> true).size();
-            System.out.println("[TESTE SANTUARIO] lugar " + (i + 1) + " colossos=" + colossos + " esqueletos=" + esqueletos
-                    + " guardioes=" + guardioes + " aranhas=" + aranhas + " sentinelas=" + sentinelas);
+            System.out.println("[TESTE SANTUARIO] lugar " + (i + 1) + " em " + x + "," + z + " colossos=" + colossos + " esqueletos=" + esqueletos
+                    + " guardioes=" + guardioes + " aranhas=" + aranhas + " sentinelas=" + sentinelas
+                    + " total=" + (esqueletos + guardioes + aranhas + sentinelas));
         }
         // santuários gerados NATURALMENTE (como num mundo normal): acha os mais próximos e gera os chunks em volta
         try {
