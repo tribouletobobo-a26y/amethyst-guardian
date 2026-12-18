@@ -256,12 +256,13 @@ def guardiao():
     # martelo (osso próprio, preso à bacia; as mãos seguem o cabo por IK)
     px, py, pz = MARTELO_PIV
     m.bone('hammer', 'body', MARTELO_PIV, MARTELO_ROT)
-    m.cube('hammer', px - CABO - 0.5, py - 1.1, pz - 1.1, CABO + 3.5, 2.2, 2.2, 'cabo')
+    m.bone('martelo', 'hammer', MARTELO_PIV)
+    m.cube('martelo', px - CABO - 0.5, py - 1.1, pz - 1.1, CABO + 3.5, 2.2, 2.2, 'cabo')
     cw, ch, cd = CAB; hx0 = px - CABO - cw
     cy0 = 0.0                                                    # cabeça apoiada no chão
-    m.cube('hammer', hx0, cy0, pz - cd / 2, cw, ch, cd, 'escuro',
+    m.cube('martelo', hx0, cy0, pz - cd / 2, cw, ch, cd, 'escuro',
            faces={'north': 'martelo_lado', 'south': 'martelo_lado', 'east': 'martelo_lado', 'west': 'martelo_lado', 'up': 'martelo_topo', 'down': 'martelo_topo'})
-    m.cube('hammer', hx0 - 0.3, cy0 - 0.1, pz - cd / 2 - 0.3, cw + 0.6, 1.0, cd + 0.6, 'claro')                  # base clara
+    m.cube('martelo', hx0 - 0.3, cy0 - 0.1, pz - cd / 2 - 0.3, cw + 0.6, 1.0, cd + 0.6, 'claro')                  # base clara
     m.pintar({'escuro': escuro, 'claro': claro, 'osso': osso, 'escuro_ouro': escuro_ouro, 'claro_ouro': claro_ouro,
               'tronco_frente': tronco_frente, 'tronco_lado': tronco_lado, 'tronco_topo': tronco_topo, 'cinto': cinto,
               'fivela': fivela, 'claro_borda': claro_borda, 'ombreira_fora': ombreira_fora, 'focinho_frente': focinho_frente, 'focinho_lado': focinho_lado, 'focinho_olho': focinho_olho, 'aba_topo': aba_topo, 'martelo_lado': martelo_lado, 'martelo_topo': martelo_topo, 'cabo': cabo,
@@ -274,26 +275,34 @@ def guardiao():
 # ---------------------------------------------------------------- IK das mãos no cabo
 def _mat(piv, rot): p = np.array(piv, float); return M(p) @ M(A=R(*rot)) @ M(-p)
 
-def pegada(hpos, hrot, body_pos=(0, 0, 0), body_rot=(0, 0, 0), dist_r=None):
+def pegada(hpos, hrot, body_pos=(0, 0, 0), body_rot=(0, 0, 0), dist_r=None, hrot2=(0, 0, 0)):
     mb = M(np.array(body_pos, float)) @ _mat((0, QUADRIL_Y, 0), body_rot)
-    mh = mb @ M(np.array(hpos, float)) @ _mat(MARTELO_PIV, np.array(MARTELO_ROT) + np.array(hrot))
+    mh = mb @ M(np.array(hpos, float)) @ _mat(MARTELO_PIV, np.array(MARTELO_ROT) + np.array(hrot)) @ _mat(MARTELO_PIV, hrot2)
     px, py, pz = MARTELO_PIV
     return {'l': (mh @ np.array([px, py, pz, 1.0]))[:3], 'r': (mh @ np.array([px - (dist_r or CABO_MAO_L), py, pz, 1.0]))[:3]}
 
-def braco(l, alvo, torso_rot=(0, 0, 0), body_pos=(0, 0, 0), body_rot=(0, 0, 0)):
+def braco(l, alvo, torso_rot=(0, 0, 0), body_pos=(0, 0, 0), body_rot=(0, 0, 0), anterior=None):
+    """IK do braço até o ponto do cabo. Com 'anterior', escolhe a solução mais perto do quadro anterior
+    (sem isso o braço pode pular para outra solução equivalente e dar uma volta inteira entre dois quadros)."""
     s = -1 if l == 'r' else 1
     T0 = QUADRIL_Y + 3.4
     mt = M(np.array(body_pos, float)) @ _mat((0, QUADRIL_Y, 0), body_rot) @ _mat((0, T0, 0), np.array((INCLINA, 0, 0)) + np.array(torso_rot))
     def mao(v):
         return (mt @ _mat(OMBRO[l], v[:3]) @ _mat(COTOVELO[l], (v[3], 0, 0)) @ np.array([*MAO[l], 1.0]))[:3]
+    ref = None if anterior is None else np.array(anterior, float)
     def custo(v):
         e = mao(v) - alvo
-        return float(e @ e) + 0.0005 * float(v[1] ** 2 + v[2] ** 2) + 0.0002 * float(v[3] ** 2)
+        c = float(e @ e) + 0.0005 * float(v[1] ** 2 + v[2] ** 2) + 0.0002 * float(v[3] ** 2)
+        if ref is not None: c += 0.004 * float(((v - ref) ** 2).sum())
+        return c
+    chutes = [] if ref is None else [tuple(ref)]
+    if ref is None: chutes += [(40, 0, 0, 40), (70, s * 30, 0, 30), (-40, 0, 0, 60), (140, 0, 0, 20), (60, -s * 40, -s * 20, 70), (20, s * 50, s * 20, 50)]
     melhor = None
-    for c in ((40, 0, 0, 40), (70, s * 30, 0, 30), (-40, 0, 0, 60), (140, 0, 0, 20), (60, -s * 40, -s * 20, 70), (20, s * 50, s * 20, 50)):
+    for c in chutes:
         r = minimize(custo, np.array(c, float), bounds=[(-200, 200), (-90, 90), (-80, 80), (0, 140)], method='L-BFGS-B')
         if melhor is None or r.fun < melhor.fun: melhor = r
-    return np.array(melhor.x), float(np.sqrt(max(0.0, melhor.fun)))
+    e = mao(melhor.x) - alvo
+    return np.array(melhor.x), float(np.sqrt(float(e @ e)))
 
 REPOUSO = {}
 def pose_repouso(m):
@@ -318,24 +327,31 @@ def golpe(a, chaves, torso=None, body=None):
                 f = (t - k0[0]) / ((k1[0] - k0[0]) or 1)
                 return tuple(tuple(np.array(k0[i]) * (1 - f) + np.array(k1[i]) * f) for i in range(1, n + 1))
         return ks[-1][1:]
-    hk = {'position': [], 'rotation': []}; bk = {('arm', 'r'): [], ('arm', 'l'): [], ('fore', 'r'): [], ('fore', 'l'): []}
-    for (t, hpos, hrot, ease) in chaves:
+    hk = {'position': [], 'rotation': []}; h2 = []; bk = {('arm', 'r'): [], ('arm', 'l'): [], ('fore', 'r'): [], ('fore', 'l'): []}
+    ant = {l: REPOUSO[l].copy() for l in ('r', 'l')}; dist_ant = CABO_MAO_L
+    for chave in chaves:
+        t, hpos, hrot, ease = chave[:4]; hrot2 = chave[4] if len(chave) > 4 else (0, 0, 0)
         tr = amostra(torso, t, 1)[0]
         bp, br = amostra(body, t, 2) if body else ((0, 0, 0), (0, 0, 0))
         def k(v): return (t, tuple(round(float(x), 2) for x in v), ease) if ease else (t, tuple(round(float(x), 2) for x in v))
-        hk['position'].append(k(hpos)); hk['rotation'].append(k(hrot))
-        alvos = pegada(hpos, hrot, bp, br)
-        for l in ('r', 'l'):
-            v, erro = braco(l, alvos[l], tr, bp, br)
-            if l == 'r' and erro > 1.0:                      # a mão de baixo escorrega pelo cabo até onde alcança
-                for dist in (15.0, 13.0, 11.0, 9.0, 7.0, 5.0):
-                    v2, e2 = braco(l, pegada(hpos, hrot, bp, br, dist)['r'], tr, bp, br)
-                    if e2 < erro: v, erro = v2, e2
-                    if erro < 1.0: break
+        hk['position'].append(k(hpos)); hk['rotation'].append(k(hrot)); h2.append(k(hrot2))
+        for l in ('l', 'r'):
+            if l == 'l':
+                v, erro = braco(l, pegada(hpos, hrot, bp, br, None, hrot2)['l'], tr, bp, br, ant[l])
+            else:
+                # a mão de baixo escorrega pelo cabo devagar (no máx. 2 px por quadro) até onde alcança, sem pular
+                melhor = None
+                for dist in sorted({max(5.0, min(CABO_MAO_L, dist_ant + d)) for d in (-2.0, -1.0, 0.0, 1.0, 2.0)}):
+                    v2, e2 = braco(l, pegada(hpos, hrot, bp, br, dist, hrot2)['r'], tr, bp, br, ant[l])
+                    nota = e2 + 0.15 * abs(dist - CABO_MAO_L) / 2.0
+                    if melhor is None or nota < melhor[0]: melhor = (nota, v2, e2, dist)
+                _, v, erro, dist_ant = melhor
+            ant[l] = v
             if erro > 1.5: print('  aviso: mão', l, 'a', round(erro, 1), 'px do cabo em', a.name, t)
             dv = v - REPOUSO[l]
             bk[('arm', l)].append(k(dv[:3])); bk[('fore', l)].append(k((dv[3], 0, 0)))
     for ch, ks in hk.items(): a.K('hammer', ch, ks)
+    if any(any(abs(x) > 1e-6 for x in k_[1]) for k_ in h2): a.K('martelo', 'rotation', h2)
     for (b, l), ks in bk.items(): a.K(b + '_' + l, 'rotation', ks)
     if torso: a.K('torso', 'rotation', [(k[0], k[1]) + ((k[2],) if len(k) > 2 else ()) for k in torso])
     if body:
@@ -420,7 +436,7 @@ def curva(chaves, t):
             return np.array(v0, float) * (1 - u) + np.array(v1, float) * u
     return np.array(chaves[-1][1], float)
 
-def trajetoria(a, dur, pegador, rotacao, torso=None, corpo=None, raiz=None, fps=20):
+def trajetoria(a, dur, pegador, rotacao, torso=None, corpo=None, raiz=None, fps=30, giro=None):
     """pegador(t) -> ponto da mão da ponta do cabo (espaço do corpo); rotacao(t) -> matriz 3x3 do martelo (absoluta);
     torso(t)/corpo(t) -> ângulos e (pos, rot); raiz(t) -> deslocamento do personagem inteiro (pulo).
     Gera chaves densas do martelo (com a cabeça sempre acima do chão) e das mãos por IK."""
@@ -430,14 +446,15 @@ def trajetoria(a, dur, pegador, rotacao, torso=None, corpo=None, raiz=None, fps=
     for i in range(n + 1):
         t = round(dur * i / n, 4)
         Rm = rotacao(t); g = np.array(pegador(t), float)
-        e = _euler(Rm) - rest
+        psi = float(giro(t)) if giro else float(rest[1])
+        e = _euler(_Ry(-psi) @ Rm)                                       # balanço, relativo ao giro no chão
         if ant is not None: e = ant + ((e - ant + 180) % 360 - 180)      # sem saltos de 360°
         ant = e
         # cabeça do martelo nunca abaixo do chão (conta o pulo e o corpo)
         dy = (raiz(t)[1] if raiz else 0) + (corpo(t)[0][1] if corpo else 0)
         piso = min(float((Rm @ (c - P))[1] + g[1]) for c in _cantos_cabeca()) + dy
         if piso < 0.2: g = g + np.array([0, 0.2 - piso, 0])
-        chaves.append((t, tuple(g - P), tuple(e), None))
+        chaves.append((t, tuple(g - P), (0.0, psi - float(rest[1]), 0.0), None, tuple(e)))
         if torso: tor.append((t, tuple(torso(t))))
         if corpo: p_, r_ = corpo(t); bod.append((t, tuple(p_), tuple(r_)))
     golpe(a, chaves, torso=tor or None, body=bod or None)
@@ -457,7 +474,7 @@ def golpe_de_lado(m):
     tw = [(0, (0, 0, 0), None), (0.32, (4, 38, 0), 'out'), (0.42, (3, 30, 0), None), (0.52, (-6, -25, 0), 'in'), (0.66, (-6, -42, 0), 'out'), (1.0, (0, 0, 0), 'io')]
     bd = [(0, (0, 0, 0), None), (0.32, (0, -0.6, 1), 'out'), (0.52, (0, -1.2, -1.5), 'in'), (0.66, (0, -1.2, -2), 'out'), (1.0, (0, 0, 0), 'io')]
     trajetoria(a, 1.0, lambda t: curva(centro, t), rot, torso=lambda t: curva(tw, t),
-               corpo=lambda t: (curva(bd, t), np.array([0, float(curva(tw, t)[1]) * 0.35, 0])))
+               corpo=lambda t: (curva(bd, t), np.array([0, float(curva(tw, t)[1]) * 0.35, 0])), giro=lambda t: curva(az, t))
     a.K('leg_r', 'rotation', [(0, (0, 0, 0)), (0.32, (8, 0, 0)), (0.52, (-16, 0, 0), 'expoin'), (1.0, (0, 0, 0))])
     a.K('leg_l', 'rotation', [(0, (0, 0, 0)), (0.32, (-8, 0, 0)), (0.52, (16, 0, 0), 'expoin'), (1.0, (0, 0, 0))])
 
@@ -465,18 +482,18 @@ def martelada(m):
     """martelada (1,2 s, acerta em 0,62): vira o martelo para a frente, ergue por cima da cabeça até as costas e desce
     com tudo na frente, cravando no chão; segura um instante e volta"""
     a = Anim(m, 'smash', 1.2, False)
-    gira = [(0, -20, None), (0.2, -90, 'io'), (1.2, -90, None)]
-    ang = [(0, -8, None), (0.2, 15, 'io'), (0.48, 150, 'out'), (0.54, 155, None), (0.62, -28, 'in'), (0.92, -28, None), (1.2, -8, 'io')]
+    gira = [(0, -20, None), (0.2, -90, 'io'), (0.92, -90, None), (1.2, -20, 'io')]
+    ang = [(0, 0, None), (0.2, 15, 'io'), (0.48, 150, 'out'), (0.54, 155, None), (0.62, -28, 'in'), (0.69, -21, 'out'), (0.77, -28, 'in'), (0.92, -27, None), (1.2, 0, 'io')]
     volta = [(0, 0, None), (0.92, 0, None), (1.2, 1, 'io')]
     centro = [(0, (9, 14.2, -6), None), (0.2, (2, 16, -6), 'io'), (0.48, (0, 31, -1), 'out'), (0.54, (0, 31.5, 0), None), (0.62, (0, 14, -7), 'in'),
               (0.92, (0, 14, -7), None), (1.2, (9, 14.2, -6), 'io')]
     def rot(t):
-        v = float(curva(volta, t))
-        R1 = _Rx(float(curva(ang, t))) @ _Ry(float(curva(gira, t)))
-        return R1 if v <= 0 else _Ry(-90 + 70 * v) @ _Rx(-8 * v) if False else (R1 if v < 1 else _Ry(-20))
+        g = float(curva(gira, t))
+        return _Ry(g) @ _Rz(-float(curva(ang, t)))                    # ergue no plano do giro
     tw = [(0, (0, 0, 0), None), (0.48, (16, 0, 0), 'out'), (0.54, (18, 0, 0), None), (0.62, (-26, 0, 0), 'in'), (0.92, (-24, 0, 0), None), (1.2, (0, 0, 0), 'io')]
-    bd = [(0, (0, 0, 0), None), (0.48, (0, 0.8, 1), 'out'), (0.62, (0, -2.2, -1.5), 'in'), (0.92, (0, -2.2, -1.5), None), (1.2, (0, 0, 0), 'io')]
-    trajetoria(a, 1.2, lambda t: curva(centro, t), rot, torso=lambda t: curva(tw, t), corpo=lambda t: (curva(bd, t), np.zeros(3)))
+    bd = [(0, (0, 0, 0), None), (0.48, (0, 0.8, 1), 'out'), (0.62, (0, -2.6, -1.5), 'in'), (0.7, (0, -1.8, -1.5), 'out'), (0.92, (0, -2.1, -1.5), 'io'), (1.2, (0, 0, 0), 'io')]
+    trajetoria(a, 1.2, lambda t: curva(centro, t), rot, torso=lambda t: curva(tw, t), corpo=lambda t: (curva(bd, t), np.zeros(3)),
+               giro=lambda t: curva(gira, t))
     a.sym('leg', 'rotation', [(0, (0, 0, 0)), (0.62, (14, 0, 0), 'expoin'), (0.92, (14, 0, 0)), (1.2, (0, 0, 0))])
     a.sym('shin', 'rotation', [(0, (0, 0, 0)), (0.62, (-22, 0, 0), 'expoin'), (0.92, (-22, 0, 0)), (1.2, (0, 0, 0))])
 
@@ -484,17 +501,17 @@ def salto(m):
     """salto com martelada (1,7 s, acerta em 1,0): agacha com o martelo para trás, pula erguendo o martelo por cima
     da cabeça e cai batendo no chão na frente; o impacto abaixa o corpo; depois levanta"""
     a = Anim(m, 'slam', 1.7, False)
-    gira = [(0, -20, None), (0.3, -90, 'io'), (1.7, -90, None)]
-    ang = [(0, -8, None), (0.3, -40, 'io'), (0.42, -42, None), (0.78, 160, 'out'), (0.86, 165, None), (1.0, -30, 'in'), (1.38, -30, None), (1.7, -8, 'io')]
+    gira = [(0, -20, None), (0.3, -90, 'io'), (1.38, -90, None), (1.7, -20, 'io')]
+    ang = [(0, 0, None), (0.3, -40, 'io'), (0.42, -42, None), (0.78, 160, 'out'), (0.86, 165, None), (1.0, -30, 'in'), (1.08, -22, 'out'), (1.17, -30, 'in'), (1.38, -29, None), (1.7, 0, 'io')]
     centro = [(0, (9, 14.2, -6), None), (0.3, (2, 11, 2), 'io'), (0.42, (2, 11, 2.5), None), (0.78, (0, 32, -1), 'out'), (0.86, (0, 32.5, 0), None),
               (1.0, (0, 13, -8), 'in'), (1.38, (0, 13, -8), None), (1.7, (9, 14.2, -6), 'io')]
     def rot(t):
-        return _Ry(-20) if t >= 1.69 else _Rx(float(curva(ang, t))) @ _Ry(float(curva(gira, t)))
+        return _Ry(float(curva(gira, t))) @ _Rz(-float(curva(ang, t)))
     tw = [(0, (0, 0, 0), None), (0.3, (-18, 0, 0), 'io'), (0.42, (-20, 0, 0), None), (0.78, (16, 0, 0), 'out'), (1.0, (-30, 0, 0), 'in'), (1.38, (-28, 0, 0), None), (1.7, (0, 0, 0), 'io')]
-    bd = [(0, (0, 0, 0), None), (0.3, (0, -3, 0), 'io'), (0.42, (0, -3.2, 0), None), (0.6, (0, 0.5, 0), 'out'), (1.0, (0, -3, -1), 'in'), (1.38, (0, -3, -1), None), (1.7, (0, 0, 0), 'io')]
+    bd = [(0, (0, 0, 0), None), (0.3, (0, -3, 0), 'io'), (0.42, (0, -3.2, 0), None), (0.6, (0, 0.5, 0), 'out'), (1.0, (0, -3.6, -1), 'in'), (1.1, (0, -2.6, -1), 'out'), (1.38, (0, -3, -1), 'io'), (1.7, (0, 0, 0), 'io')]
     pulo = [(0, (0, 0, 0), None), (0.42, (0, 0, 0), None), (0.7, (0, 11, 0), 'out'), (1.0, (0, 0, 0), 'in'), (1.7, (0, 0, 0), None)]
     trajetoria(a, 1.7, lambda t: curva(centro, t), rot, torso=lambda t: curva(tw, t), corpo=lambda t: (curva(bd, t), np.zeros(3)),
-               raiz=lambda t: curva(pulo, t))
+               raiz=lambda t: curva(pulo, t), giro=lambda t: curva(gira, t))
     a.sym('leg', 'rotation', [(0, (0, 0, 0)), (0.3, (34, 0, 0), 'io'), (0.42, (36, 0, 0)), (0.65, (-12, 0, 0), 'out'), (1.0, (30, 0, 0), 'in'), (1.38, (30, 0, 0)), (1.7, (0, 0, 0), 'io')])
     a.sym('shin', 'rotation', [(0, (0, 0, 0)), (0.3, (-52, 0, 0), 'io'), (0.42, (-55, 0, 0)), (0.65, (6, 0, 0), 'out'), (1.0, (-48, 0, 0), 'in'), (1.38, (-48, 0, 0)), (1.7, (0, 0, 0), 'io')])
     a.sym('foot', 'rotation', [(0, (0, 0, 0)), (0.3, (18, 0, 0), 'io'), (0.42, (19, 0, 0)), (0.65, (6, 0, 0)), (1.0, (18, 0, 0), 'in'), (1.38, (18, 0, 0)), (1.7, (0, 0, 0), 'io')])
