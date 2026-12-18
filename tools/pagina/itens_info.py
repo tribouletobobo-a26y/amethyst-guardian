@@ -314,7 +314,7 @@ Em todos os andares do [Santuário do Geodo](santuario.html): nas **prisões** e
         ver=[('santuario.html', 'Santuário do Geodo'), ('criaturas.html', 'Criaturas')]),
     'geode_golem': dict(
         nome='Guardião de Geodo', cat='Monstro', icone='geode_golem_icon', img='../img/criatura_geode_golem.png',
-        desc='Cavaleiro de pedra **baixo e largo**, de armadura de ametista escura com **frisos de ouro em espiral**, ombreiras claras, **chifres de calcita** e um **olho de cristal** no visor. Carrega um **martelo** enorme de pedra e ouro.',
+        desc='Cavaleiro de pedra **curvado e largo**, de armadura de ametista escura com **frisos de ouro em espiral**. A cabeça tem uma **aba larga** e um **focinho** com um **olho de cristal** na quina, e **chifres de osso**. Tem ombreiras claras enormes e arrasta um **martelo de cabeça gigante**.',
         attrs=[('Vida', 90), ('Golpe de lado', 9), ('Martelada', 14), ('Salto com martelada', 'até 11, em área'), ('Armadura', 10), ('Resistência a empurrão', 'Total')],
         corpo='''## Onde aparece
 Protege as **tesourarias** e às vezes as **encruzilhadas** do [Santuário do Geodo](santuario.html).

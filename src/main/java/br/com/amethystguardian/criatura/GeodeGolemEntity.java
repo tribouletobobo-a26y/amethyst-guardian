@@ -28,7 +28,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.EnumSet;
 
 /**
- * Guardião de Geodo (1.9.4): cavaleiro de pedra e ametista com o martelo da referência do autor.
+ * Guardião de Geodo (1.9.5): modelo refeito do zero a partir da referência do autor (cabeça com aba e focinho,
+ * ombreiras em placa, martelo de cabeça gigante), em ametista.
  * <ul>
  *   <li><b>golpe de lado</b>: varre a frente com o martelo e acerta todo mundo num arco de ~2,8 blocos, jogando para o lado;</li>
  *   <li><b>martelada</b> (a cada 3º golpe): ergue o martelo sobre a cabeça e desce na frente, muito forte;</li>
@@ -100,21 +101,21 @@ public class GeodeGolemEntity extends SanctuaryMob {
             if (golpe >= 0) {
                 getNavigation().stop();
                 golpe++;
-                if (golpe < (tipo == SLAM ? 7 : 6)) getLookControl().setLookAt(alvo, 30.0F, 30.0F);   // mira até começar a descer
+                if (golpe < (tipo == SLAM ? 8 : 6)) getLookControl().setLookAt(alvo, 30.0F, 30.0F);   // mira até começar a descer
                 if (!(level() instanceof ServerLevel sl)) return;
                 switch (tipo) {
-                    case SWEEP -> { if (golpe == 9) varrer(sl); if (golpe >= 18) fim(14); }
-                    case SMASH -> { if (golpe == 12) martelada(sl); if (golpe >= 22) fim(18); }
+                    case SWEEP -> { if (golpe == 10) varrer(sl); if (golpe >= 20) fim(14); }
+                    case SMASH -> { if (golpe == 12) martelada(sl); if (golpe >= 24) fim(16); }
                     case SLAM -> {
-                        if (golpe == 7) {                           // pula na direção do alvo
+                        if (golpe == 8) {                           // pula na direção do alvo
                             Vec3 d = alvo.position().subtract(position()).multiply(1, 0, 1);
                             double dist = d.length();
                             d = d.normalize().scale(Mth.clamp(dist * 0.105D, 0.3D, 1.0D));
                             setDeltaMovement(d.x, 0.62D, d.z);
                             playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.2F, 0.5F);
                         }
-                        if (golpe == 19) pancada(sl);
-                        if (golpe >= 32) fim(20);
+                        if (golpe == 20) pancada(sl);
+                        if (golpe >= 34) fim(18);
                     }
                 }
                 return;

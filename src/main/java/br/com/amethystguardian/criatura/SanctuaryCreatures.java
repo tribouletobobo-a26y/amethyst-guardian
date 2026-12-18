@@ -22,7 +22,7 @@ public final class SanctuaryCreatures {
     public static final EntityType<AmethystSkeletonEntity> AMETHYST_SKELETON = registrar("amethyst_skeleton",
             EntityType.Builder.<AmethystSkeletonEntity>of(AmethystSkeletonEntity::new, MobCategory.MONSTER).sized(0.6F, 2.0F).clientTrackingRange(8));
     public static final EntityType<GeodeGolemEntity> GEODE_GOLEM = registrar("geode_golem",
-            EntityType.Builder.<GeodeGolemEntity>of(GeodeGolemEntity::new, MobCategory.MONSTER).sized(1.4F, 2.2F).clientTrackingRange(10));
+            EntityType.Builder.<GeodeGolemEntity>of(GeodeGolemEntity::new, MobCategory.MONSTER).sized(1.5F, 2.4F).clientTrackingRange(10));
     public static final EntityType<CrystalSpiderEntity> CRYSTAL_SPIDER = registrar("crystal_spider",
             EntityType.Builder.<CrystalSpiderEntity>of(CrystalSpiderEntity::new, MobCategory.MONSTER).sized(1.5F, 1.0F).clientTrackingRange(8));
     public static final EntityType<AmethystMiteEntity> AMETHYST_MITE = registrar("amethyst_mite",
