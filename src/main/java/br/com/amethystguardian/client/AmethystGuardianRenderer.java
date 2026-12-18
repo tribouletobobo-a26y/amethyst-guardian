@@ -10,7 +10,7 @@ public final class AmethystGuardianRenderer extends GeoEntityRenderer<AmethystGu
     public AmethystGuardianRenderer(EntityRendererProvider.Context context) {
         super(context, new AmethystGuardianModel());
         // Glow mask is deliberately translucent so the original wing texture remains visible.
-        withRenderLayer(new AutoGlowingGeoLayer<>(this));
+        withRenderLayer(new BrilhoGeoLayer<>(this));
     }
 
     @Override

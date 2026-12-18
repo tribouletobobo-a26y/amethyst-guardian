@@ -1,5 +1,7 @@
 package br.com.amethystguardian.criatura;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import br.com.amethystguardian.entity.AmethystBoltEntity;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -97,12 +99,12 @@ public class PhantomSentinelEntity extends SanctuaryMob {
                 }
                 case 2 -> {
                     if (acao == SOME) {
-                        sl.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.2D, getZ(), 30, 0.4, 0.8, 0.4, 0.05);
+                        EfeitosConfig.particulas(sl, ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.2D, getZ(), 30, 0.4, 0.8, 0.4, 0.05);
                         this.playSound(SoundEvents.ENDERMAN_TELEPORT, 0.8F, 1.4F);
                     }
                     if (acao == REAPARECE && destino != null) {
                         this.teleportTo(destino.x, destino.y, destino.z);
-                        sl.sendParticles(ParticleTypes.REVERSE_PORTAL, destino.x, destino.y + 1.2D, destino.z, 30, 0.4, 0.8, 0.4, 0.05);
+                        EfeitosConfig.particulas(sl, ParticleTypes.REVERSE_PORTAL, destino.x, destino.y + 1.2D, destino.z, 30, 0.4, 0.8, 0.4, 0.05);
                         this.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.2F, 1.2F);
                     }
                     if (acao >= 16) { acao = -1; recarga = Math.min(recarga, 10); }
@@ -154,7 +156,7 @@ public class PhantomSentinelEntity extends SanctuaryMob {
         AmethystBoltEntity bolt = new AmethystBoltEntity(this.level(), this);
         Vec3 orbe = this.position().add(0.0D, 2.0D, 0.0D);
         bolt.setPos(orbe.x, orbe.y, orbe.z);
-        bolt.setPlayerDamage(dano);
+        bolt.setPlayerDamage(br.com.amethystguardian.config.ServerConfig.danoCriatura(dano));
         Vec3 mira = alvo.position().add(0.0D, alvo.getBbHeight() * 0.5D, 0.0D);
         double tempo = Mth.clamp(mira.subtract(orbe).length() / 0.9D, 0.0D, 12.0D) * 0.5D;    // adianta um pouco
         Vec3 v = alvo.getDeltaMovement();

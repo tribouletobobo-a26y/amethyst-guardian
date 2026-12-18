@@ -547,7 +547,7 @@ public final class AmethystGuardianScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null) {
             mc.level.playLocalSound(guardian.getX(), guardian.getY(), guardian.getZ(),
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, volume, pitch, false);
+                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, volume * GuardianClientOptions.volume(br.com.amethystguardian.config.EfeitosConfig.Cat.INTERFACE.ordinal()), pitch, false);
         }
     }
 

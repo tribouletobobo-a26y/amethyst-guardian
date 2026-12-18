@@ -1,5 +1,7 @@
 package br.com.amethystguardian.boss;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import br.com.amethystguardian.AmethystGuardianFabric;
 import br.com.amethystguardian.entity.GuardianVfx;
 import br.com.amethystguardian.sound.AmethystSounds;
@@ -70,7 +72,7 @@ public final class ColossusBoss {
             return false;
         }
         RITUALS.add(new Ritual(level, altar.immutable(), player, new int[]{0}));
-        level.playSound(null, altar, AmethystSounds.COLOSSUS_RITUAL, SoundSource.HOSTILE, 2.0F, 1.0F);
+        EfeitosConfig.som(level, null, altar, AmethystSounds.COLOSSUS_RITUAL, SoundSource.HOSTILE, 2.0F, 1.0F, EfeitosConfig.Cat.CHEFE);
         player.sendSystemMessage(Component.literal("§5O Selo do Geodo se parte... §do chão treme sob o altar."));
         award(player, "colossus_summon");
         return true;
@@ -89,12 +91,12 @@ public final class ColossusBoss {
                 double a = t * 0.25D;
                 for (int k = 0; k < 4; k++) {
                     double b = a + k * Math.PI / 2.0D;
-                    level.sendParticles(GuardianVfx.flare(), x + Math.cos(b) * 2.5D, y + t / 60.0D, z + Math.sin(b) * 2.5D, 1, 0, 0, 0, 0);
+                    EfeitosConfig.particulas(level, GuardianVfx.flare(), x + Math.cos(b) * 2.5D, y + t / 60.0D, z + Math.sin(b) * 2.5D, 1, 0, 0, 0, 0);
                 }
-                level.sendParticles(GuardianVfx.glow(), x, y + 0.5D + (t % 20) * 0.15D, z, 2, 0.1D, 0.1D, 0.1D, 0.0D);
+                EfeitosConfig.particulas(level, GuardianVfx.glow(), x, y + 0.5D + (t % 20) * 0.15D, z, 2, 0.1D, 0.1D, 0.1D, 0.0D);
             }
-            if (t % 10 == 0) level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()), x, y + 0.3D, z, 12, 1.5D, 0.2D, 1.5D, 0.1D);
-            if (t % 20 == 0) level.playSound(null, r.altar(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.5F, 0.5F + t / 240.0F);
+            if (t % 10 == 0) EfeitosConfig.particulas(level, new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK.defaultBlockState()), x, y + 0.3D, z, 12, 1.5D, 0.2D, 1.5D, 0.1D);
+            if (t % 20 == 0) EfeitosConfig.som(level, null, r.altar(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.5F, 0.5F + t / 240.0F, EfeitosConfig.Cat.CHEFE);
             if (t >= RITUAL_TICKS) {
                 spawnBoss(level, r.altar(), r.player());
                 it.remove();
@@ -117,7 +119,7 @@ public final class ColossusBoss {
         boss.setTarget(player);
         level.addFreshEntity(boss);
         GuardianVfx.shockwave(level, GuardianVfx.shard(), spot.getX() + 0.5D, spot.getY() + 0.2D, spot.getZ() + 0.5D, 40, 0.4D);
-        level.sendParticles(ParticleTypes.EXPLOSION, spot.getX() + 0.5D, spot.getY() + 0.5D, spot.getZ() + 0.5D, 2, 0.6D, 0.2D, 0.6D, 0.0D);
+        EfeitosConfig.particulas(level, ParticleTypes.EXPLOSION, spot.getX() + 0.5D, spot.getY() + 0.5D, spot.getZ() + 0.5D, 2, 0.6D, 0.2D, 0.6D, 0.0D);
     }
 
     /** Chão firme com 4 blocos livres acima (procura de y+3 até y-6). */
@@ -170,7 +172,7 @@ public final class ColossusBoss {
             ServerLevel level = (ServerLevel) sp.level();
             GuardianVfx.shockwave(level, GuardianVfx.flare(), sp.getX(), sp.getY() + 0.2D, sp.getZ(), 28, 0.3D);
             GuardianVfx.burst(level, GuardianVfx.sparkle(), sp.getX(), sp.getY() + 1.2D, sp.getZ(), 24, 0.15D);
-            level.playSound(null, sp.getX(), sp.getY(), sp.getZ(), AmethystSounds.TOTEM_SHATTER, SoundSource.PLAYERS, 1.0F, 1.2F);
+            EfeitosConfig.som(level, null, sp.getX(), sp.getY(), sp.getZ(), AmethystSounds.TOTEM_SHATTER, SoundSource.PLAYERS, 1.0F, 1.2F, EfeitosConfig.Cat.CHEFE);
             sp.sendSystemMessage(Component.literal("§d+2 corações permanentes §7(" + (int) ((cur + HEART_STEP) / 2) + "/6)"), true);
             award(sp, "amethyst_heart");
             return InteractionResult.SUCCESS;

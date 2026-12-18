@@ -87,7 +87,7 @@ public final class AmethystArmorRenderLayer<M extends EntityModel<AvatarRenderSt
 
             RenderType base = RenderTypes.entityTranslucent(model.texture);
             RenderType glow = RenderTypes.entityTranslucentEmissive(model.texture);
-            float pulse = 0.78F + 0.22F * (float) Math.sin(state.ageInTicks * 0.12F);
+            float pulse = !GuardianClientOptions.brilho() ? 0.0F : GuardianClientOptions.pulso() ? 0.78F + 0.22F * (float) Math.sin(state.ageInTicks * 0.12F) : 0.9F;
             ModelPart root = getParentModel().root();
             for (int p = 0; p < 6; p++) {
                 List<ArmorModels.Face> faces = byPart.get(p);
@@ -104,7 +104,7 @@ public final class AmethystArmorRenderLayer<M extends EntityModel<AvatarRenderSt
                     for (ArmorModels.Face f : faces) emit(buffer, pose, f, lightCoords, 1.0F);
                 });
                 collector.submitCustomGeometry(poseStack, glow, (pose, buffer) -> {
-                    for (ArmorModels.Face f : faces) if (f.glow) emit(buffer, pose, f, LightCoordsUtil.FULL_BRIGHT, pulse);
+                    if (pulse > 0) for (ArmorModels.Face f : faces) if (f.glow) emit(buffer, pose, f, LightCoordsUtil.FULL_BRIGHT, pulse);
                 });
                 poseStack.popPose();
             }

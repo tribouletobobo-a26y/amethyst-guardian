@@ -24,6 +24,16 @@ public final class GuardianClientOptions {
     private static boolean slotVertical = true;
     private static int slotOffsetX = 0, slotOffsetY = 0;
     private static boolean loaded;
+    // (1.9.12) Gráficos e sons do mod
+    public static final String[] PRESETS = {"Baixo", "Médio", "Alto", "Fabuloso", "Personalizado"};
+    private static int preset = 2;
+    private static int particulas = 2;          // 0 Baixo .. 3 Fabuloso
+    private static boolean brilho = true;       // olhos, cristais e gemas brilham no escuro
+    private static boolean pulso = true;        // brilho da armadura pulsa
+    private static boolean vfxArmadura = true;  // partículas das peças de armadura
+    private static boolean aura = false;        // brilhos em volta das criaturas do santuário
+    private static boolean shieldHud = true;
+    private static final float[] volumes = {1, 1, 1, 1, 1, 1};
 
     private GuardianClientOptions() {}
 
@@ -45,6 +55,14 @@ public final class GuardianClientOptions {
             slotOffsetX = clampInt(p.getProperty("slotOffsetX"), 0, -OFFSET_LIMIT, OFFSET_LIMIT);
             slotOffsetY = clampInt(p.getProperty("slotOffsetY"), 0, -OFFSET_LIMIT, OFFSET_LIMIT);
             try { vfxLevel = Math.max(0, Math.min(2, Integer.parseInt(p.getProperty("vfxLevel", "1")))); } catch (NumberFormatException ignored2) { vfxLevel = 1; }
+            preset = clampInt(p.getProperty("preset"), 2, 0, 4);
+            particulas = clampInt(p.getProperty("particulas"), 2, 0, 3);
+            brilho = Boolean.parseBoolean(p.getProperty("brilho", "true"));
+            pulso = Boolean.parseBoolean(p.getProperty("pulso", "true"));
+            vfxArmadura = Boolean.parseBoolean(p.getProperty("vfxArmadura", "true"));
+            aura = Boolean.parseBoolean(p.getProperty("aura", "false"));
+            shieldHud = Boolean.parseBoolean(p.getProperty("shieldHud", "true"));
+            for (int i = 0; i < volumes.length; i++) volumes[i] = clampInt(p.getProperty("volume" + i), 100, 0, 100) / 100.0F;
         } catch (IOException ignored) { }
     }
 
@@ -61,6 +79,14 @@ public final class GuardianClientOptions {
         p.setProperty("slotAnchor", Integer.toString(slotAnchor));
         p.setProperty("slotOffsetX", Integer.toString(slotOffsetX));
         p.setProperty("slotOffsetY", Integer.toString(slotOffsetY));
+        p.setProperty("preset", Integer.toString(preset));
+        p.setProperty("particulas", Integer.toString(particulas));
+        p.setProperty("brilho", Boolean.toString(brilho));
+        p.setProperty("pulso", Boolean.toString(pulso));
+        p.setProperty("vfxArmadura", Boolean.toString(vfxArmadura));
+        p.setProperty("aura", Boolean.toString(aura));
+        p.setProperty("shieldHud", Boolean.toString(shieldHud));
+        for (int i = 0; i < volumes.length; i++) p.setProperty("volume" + i, Integer.toString(Math.round(volumes[i] * 100)));
         try {
             Files.createDirectories(FILE.getParent());
             try (OutputStream out = Files.newOutputStream(FILE)) { p.store(out, "Amethyst Guardian client options"); }
@@ -80,6 +106,61 @@ public final class GuardianClientOptions {
     public static void toggleMenuSounds() { load(); menuSounds = !menuSounds; save(); }
     public static void togglePreviewAnimation() { load(); previewAnimation = !previewAnimation; save(); }
     public static void toggleDefaultFollow() { load(); defaultFollow = !defaultFollow; save(); }
+
+    // ------------------------------------------------------------------ gráficos e sons (1.9.12)
+    public static int preset() { load(); return preset; }
+    public static int particulas() { load(); return particulas; }
+    public static boolean brilho() { load(); return brilho; }
+    public static boolean pulso() { load(); return pulso; }
+    public static boolean vfxArmadura() { load(); return vfxArmadura; }
+    public static boolean aura() { load(); return aura; }
+    public static boolean shieldHud() { load(); return shieldHud; }
+    public static float volume(int cat) { load(); return volumes[cat]; }
+
+    /** Baixo / Médio / Alto / Fabuloso ajustam tudo de uma vez; mexer num item vira "Personalizado". */
+    public static void aplicarPreset(int p) {
+        load();
+        preset = p;
+        switch (p) {
+            case 0 -> { particulas = 0; brilho = false; pulso = false; vfxArmadura = false; aura = false; vfxLevel = 0; particles = false; }
+            case 1 -> { particulas = 1; brilho = true; pulso = false; vfxArmadura = true; aura = false; vfxLevel = 1; particles = true; }
+            case 2 -> { particulas = 2; brilho = true; pulso = true; vfxArmadura = true; aura = false; vfxLevel = 1; particles = true; }
+            case 3 -> { particulas = 3; brilho = true; pulso = true; vfxArmadura = true; aura = true; vfxLevel = 2; particles = true; }
+            default -> { }
+        }
+        save(); sincronizar();
+    }
+    private static void personalizado() { preset = 4; save(); sincronizar(); }
+    public static void cycleParticulas() { load(); particulas = (particulas + 1) % 4; personalizado(); }
+    public static void toggleBrilho() { load(); brilho = !brilho; personalizado(); }
+    public static void togglePulso() { load(); pulso = !pulso; personalizado(); }
+    public static void toggleVfxArmadura() { load(); vfxArmadura = !vfxArmadura; personalizado(); }
+    public static void toggleAura() { load(); aura = !aura; personalizado(); }
+    public static void cycleVfxGuardiao() { load(); vfxLevel = (vfxLevel + 1) % 3; personalizado(); }
+    public static void toggleShieldHud() { load(); shieldHud = !shieldHud; save(); }
+    public static void cycleVolume(int cat, int passo) {
+        load();
+        int v = Math.round(volumes[cat] * 100) + passo;
+        if (v > 100) v = 0; if (v < 0) v = 100;
+        volumes[cat] = v / 100.0F; save(); sincronizar();
+    }
+    public static void restaurarTudo() {
+        load();
+        java.util.Arrays.fill(volumes, 1.0F); shieldHud = true; skillHud = true; menuSounds = true; previewAnimation = true;
+        aplicarPreset(2);
+    }
+
+    /** Copia as preferências para os efeitos do cliente e manda ao servidor (se conectado). */
+    public static void sincronizar() {
+        load();
+        var c = br.com.amethystguardian.config.EfeitosConfig.CLIENTE;
+        c.particulas = particulas; c.aura = aura;
+        System.arraycopy(volumes, 0, c.volume, 0, Math.min(volumes.length, c.volume.length));
+        try {
+            if (net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.canSend(br.com.amethystguardian.network.PrefsPayload.TYPE))
+                net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new br.com.amethystguardian.network.PrefsPayload(particulas, volumes.clone()));
+        } catch (RuntimeException ignored) { }
+    }
 
     // ------------------------------------------------------------------ slots de acessório
     public static final int ANCHOR_COUNT = 5;

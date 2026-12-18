@@ -64,7 +64,7 @@ public class AmethystSkeletonEntity extends SanctuaryMob {
     void atirar(LivingEntity alvo, float dano, float desvio) {
         AmethystBoltEntity flecha = new AmethystBoltEntity(this.level(), this);
         flecha.setPos(this.getX(), this.getEyeY() - 0.25D, this.getZ());
-        flecha.setPlayerDamage(dano);
+        flecha.setPlayerDamage(br.com.amethystguardian.config.ServerConfig.danoCriatura(dano));
         Vec3 mira = alvo.position().add(0.0D, alvo.getBbHeight() * 0.45D, 0.0D);
         double tempo = Mth.clamp(mira.subtract(flecha.position()).horizontalDistance() / 1.5D, 0.0D, 14.0D);
         Vec3 vel = alvo.getDeltaMovement();

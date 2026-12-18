@@ -1,5 +1,7 @@
 package br.com.amethystguardian.item;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import br.com.amethystguardian.AmethystGuardianFabric;
 import br.com.amethystguardian.entity.GuardianVfx;
 import br.com.amethystguardian.network.AccessorySlotPayload;
@@ -98,9 +100,9 @@ public final class AccessorySlots {
 
     private static void feedback(ServerPlayer p, boolean equipped) {
         ServerLevel level = (ServerLevel) p.level();
-        level.playSound(null, p.getX(), p.getY(), p.getZ(),
+        EfeitosConfig.som(level, null, p.getX(), p.getY(), p.getZ(),
                 equipped ? SoundEvents.AMETHYST_BLOCK_RESONATE : SoundEvents.AMETHYST_BLOCK_CHIME,
-                SoundSource.PLAYERS, 0.8F, equipped ? 1.3F : 0.9F);
+                SoundSource.PLAYERS, 0.8F, equipped ? 1.3F : 0.9F, EfeitosConfig.Cat.ARMAS);
         if (equipped) GuardianVfx.burst(level, GuardianVfx.sparkle(), p.getX(), p.getY() + 1.0D, p.getZ(), 8, 0.08D);
     }
 

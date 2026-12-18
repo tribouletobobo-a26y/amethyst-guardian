@@ -1,5 +1,7 @@
 package br.com.amethystguardian.item;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import br.com.amethystguardian.AmethystGuardianFabric;
 import br.com.amethystguardian.client.AmethystScytheRenderer;
 import br.com.amethystguardian.entity.GuardianVfx;
@@ -106,17 +108,17 @@ public class AmethystScytheItem extends Item implements GeoItem {
         if (level instanceof ServerLevel server) {
             play(player, stack, "spin");
             double x = player.getX(), y = player.getY(), z = player.getZ();
-            server.playSound(null, x, y, z, AmethystSounds.SCYTHE_SPIN, SoundSource.PLAYERS, 1.2F, 1.0F);
+            EfeitosConfig.som(server, null, x, y, z, AmethystSounds.SCYTHE_SPIN, SoundSource.PLAYERS, 1.2F, 1.0F, EfeitosConfig.Cat.ARMAS);
             GuardianVfx.ring(server, GuardianVfx.flare(), x, y + 1.0D, z, 3.5D, 32);
             GuardianVfx.ring(server, GuardianVfx.shard(), x, y + 0.6D, z, 2.5D, 20);
-            server.sendParticles(ParticleTypes.SWEEP_ATTACK, x, y + 1.0D, z, 6, 2.0D, 0.2D, 2.0D, 0.0D);
+            EfeitosConfig.particulas(server, ParticleTypes.SWEEP_ATTACK, x, y + 1.0D, z, 6, 2.0D, 0.2D, 2.0D, 0.0D);
             for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(4.0D, 1.5D, 4.0D),
                     e -> e != player && e.isAlive() && !(e instanceof TamableAnimal t && t.isOwnedBy(player)) && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
                 e.hurtServer(server, server.damageSources().playerAttack(player), 10.0F);
                 br.com.amethystguardian.util.Empurrao.afastar(e, 1.2D, x, z);
                 GuardianVfx.burst(server, GuardianVfx.shard(), e.getX(), e.getY() + 1.0D, e.getZ(), 8, 0.2D);
             }
-            server.playSound(null, x, y, z, AmethystSounds.SCYTHE_IMPACT, SoundSource.PLAYERS, 0.8F, 1.3F);
+            EfeitosConfig.som(server, null, x, y, z, AmethystSounds.SCYTHE_IMPACT, SoundSource.PLAYERS, 0.8F, 1.3F, EfeitosConfig.Cat.ARMAS);
             player.getCooldowns().addCooldown(stack, 120);
             stack.hurtAndBreak(2, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         }
@@ -142,8 +144,8 @@ public class AmethystScytheItem extends Item implements GeoItem {
             ItemStack stack = player.getItemInHand(hand);
             if (level instanceof ServerLevel server && stack.is(AMETHYST_SCYTHE) && !player.isSpectator()) {
                 play(player, stack, "swing");
-                server.playSound(null, player.getX(), player.getY(), player.getZ(), AmethystSounds.SCYTHE_SWING, SoundSource.PLAYERS, 0.9F,
-                        0.9F + player.getRandom().nextFloat() * 0.2F);
+                EfeitosConfig.som(server, null, player.getX(), player.getY(), player.getZ(), AmethystSounds.SCYTHE_SWING, SoundSource.PLAYERS, 0.9F,
+                        0.9F + player.getRandom().nextFloat() * 0.2F, EfeitosConfig.Cat.ARMAS);
                 GuardianVfx.burst(server, GuardianVfx.shard(), target.getX(), target.getY() + target.getBbHeight() * 0.6D, target.getZ(), 6, 0.15D);
             }
             return InteractionResult.PASS;
@@ -155,9 +157,9 @@ public class AmethystScytheItem extends Item implements GeoItem {
                 if (!p.getMainHandItem().is(AMETHYST_SCYTHE)) continue;
                 ServerLevel level = (ServerLevel) p.level();
                 Vec3 tip = bladePos(p, 2.2D, 0.6D, -0.4D);
-                level.sendParticles(GuardianVfx.sparkle(), tip.x, tip.y, tip.z, 2, 0.25D, 0.25D, 0.25D, 0.0D);
+                EfeitosConfig.particulas(level, GuardianVfx.sparkle(), tip.x, tip.y, tip.z, 2, 0.25D, 0.25D, 0.25D, 0.0D);
                 if (server.getTickCount() % 80 == 0)
-                    level.playSound(null, p.getX(), p.getY(), p.getZ(), AmethystSounds.SCYTHE_HUM, SoundSource.PLAYERS, 0.35F, 1.0F);
+                    EfeitosConfig.som(level, null, p.getX(), p.getY(), p.getZ(), AmethystSounds.SCYTHE_HUM, SoundSource.PLAYERS, 0.35F, 1.0F, EfeitosConfig.Cat.ARMAS);
             }
         });
     }

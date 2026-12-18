@@ -1,5 +1,7 @@
 package br.com.amethystguardian.entity;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import br.com.amethystguardian.AmethystGuardianFabric;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
@@ -24,7 +26,7 @@ public final class GuardianVfx {
     public static void ring(ServerLevel s, ParticleOptions p, double x, double y, double z, double r, int n) {
         for (int i = 0; i < n; i++) {
             double a = Math.PI * 2.0D * i / n;
-            s.sendParticles(p, x + Math.cos(a) * r, y, z + Math.sin(a) * r, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            EfeitosConfig.particulas(s, p, x + Math.cos(a) * r, y, z + Math.sin(a) * r, 1, 0.0D, 0.0D, 0.0D, 0.0D);
         }
     }
 
@@ -32,7 +34,7 @@ public final class GuardianVfx {
     public static void shockwave(ServerLevel s, ParticleOptions p, double x, double y, double z, int n, double speed) {
         for (int i = 0; i < n; i++) {
             double a = Math.PI * 2.0D * i / n;
-            s.sendParticles(p, x, y, z, 0, Math.cos(a), 0.02D, Math.sin(a), speed);
+            EfeitosConfig.particulas(s, p, x, y, z, 0, Math.cos(a), 0.02D, Math.sin(a), speed);
         }
     }
 
@@ -42,7 +44,7 @@ public final class GuardianVfx {
         for (int i = 0; i < n; i++) {
             double dx = rnd.nextGaussian(), dy = rnd.nextGaussian(), dz = rnd.nextGaussian();
             double len = Math.max(1.0E-3D, Math.sqrt(dx * dx + dy * dy + dz * dz));
-            s.sendParticles(p, x, y, z, 0, dx / len, dy / len, dz / len, speed);
+            EfeitosConfig.particulas(s, p, x, y, z, 0, dx / len, dy / len, dz / len, speed);
         }
     }
 
@@ -52,7 +54,7 @@ public final class GuardianVfx {
         for (int i = 0; i < n; i++) {
             double t = i / (double) Math.max(1, n - 1);
             double a = phase + t * turns * Math.PI * 2.0D;
-            s.sendParticles(p, x + Math.cos(a) * radius, y + t * height, z + Math.sin(a) * radius,
+            EfeitosConfig.particulas(s, p, x + Math.cos(a) * radius, y + t * height, z + Math.sin(a) * radius,
                     1, 0.0D, 0.0D, 0.0D, 0.0D);
         }
     }
@@ -62,7 +64,7 @@ public final class GuardianVfx {
                               double height, int n, double spread) {
         for (int i = 0; i < n; i++) {
             double t = i / (double) Math.max(1, n - 1);
-            s.sendParticles(p, x, y + t * height, z, 1, spread, 0.0D, spread, 0.0D);
+            EfeitosConfig.particulas(s, p, x, y + t * height, z, 1, spread, 0.0D, spread, 0.0D);
         }
     }
 
@@ -74,7 +76,7 @@ public final class GuardianVfx {
         Vec3 step = d.scale(spacing / len);
         int n = (int) Math.min(80, len / spacing);
         for (int i = 0; i <= n; i++) {
-            s.sendParticles(p, a.x + step.x * i, a.y + step.y * i, a.z + step.z * i, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            EfeitosConfig.particulas(s, p, a.x + step.x * i, a.y + step.y * i, a.z + step.z * i, 1, 0.0D, 0.0D, 0.0D, 0.0D);
         }
     }
 
@@ -85,10 +87,10 @@ public final class GuardianVfx {
             double r = radius * (0.55D + 0.45D * ((i * 37) % 10) / 10.0D);
             double h = height * (0.6D + 0.4D * ((i * 53) % 10) / 10.0D);
             for (int k = 0; k < 4; k++) {
-                s.sendParticles(shard(), x + Math.cos(a) * r, y + h * k / 3.0D, z + Math.sin(a) * r,
+                EfeitosConfig.particulas(s, shard(), x + Math.cos(a) * r, y + h * k / 3.0D, z + Math.sin(a) * r,
                         0, 0.0D, 1.0D, 0.0D, 0.06D);
             }
-            s.sendParticles(flare(), x + Math.cos(a) * r, y + h, z + Math.sin(a) * r, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            EfeitosConfig.particulas(s, flare(), x + Math.cos(a) * r, y + h, z + Math.sin(a) * r, 1, 0.0D, 0.0D, 0.0D, 0.0D);
         }
     }
 }

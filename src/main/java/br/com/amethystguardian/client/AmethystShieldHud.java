@@ -13,6 +13,7 @@ public final class AmethystShieldHud {
     private AmethystShieldHud() {}
 
     public static void render(GuiGraphicsExtractor g) {
+        if (!GuardianClientOptions.shieldHud()) return;
         if (!GuardianClientOptions.skillHud()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;

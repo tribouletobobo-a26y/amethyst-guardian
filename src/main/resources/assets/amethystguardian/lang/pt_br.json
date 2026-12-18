@@ -195,5 +195,6 @@
   "advancements.amethystguardian.sanctuary_guardian.title": "Sob o Martelo",
   "advancements.amethystguardian.sanctuary_guardian.description": "Derrote um Guardião de Geodo",
   "advancements.amethystguardian.sanctuary_hunter.title": "Caçador do Santuário",
-  "advancements.amethystguardian.sanctuary_hunter.description": "Derrote todas as criaturas do Santuário do Geodo"
+  "advancements.amethystguardian.sanctuary_hunter.description": "Derrote todas as criaturas do Santuário do Geodo",
+  "key.amethystguardian.open_config": "Abrir configurações do Amethyst Guardian"
 }

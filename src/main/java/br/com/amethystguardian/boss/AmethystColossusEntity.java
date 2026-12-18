@@ -1,5 +1,7 @@
 package br.com.amethystguardian.boss;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import br.com.amethystguardian.entity.GuardianVfx;
 import br.com.amethystguardian.item.AmethystScytheItem;
 import br.com.amethystguardian.sound.AmethystSounds;
@@ -240,16 +242,16 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
             if (deathTicks == 1) scythe("death");
             if (deathTicks == 34) {                              // a foice racha quando ele desaba
                 Vec3 b = AmethystScytheItem.bladePos(this, 1.6D, 1.2D, 1.4D);
-                s.playSound(null, b.x, b.y, b.z, AmethystSounds.SCYTHE_BREAK, SoundSource.HOSTILE, 1.6F, 0.9F);
+                EfeitosConfig.som(s, null, b.x, b.y, b.z, AmethystSounds.SCYTHE_BREAK, SoundSource.HOSTILE, 1.6F, 0.9F, EfeitosConfig.Cat.CHEFE);
                 GuardianVfx.burst(s, GuardianVfx.shard(), b.x, b.y, b.z, 24, 0.25D);
             }
             if (deathTicks % 4 == 0) GuardianVfx.burst(s, GuardianVfx.shard(), x, y, z, 6, 0.15D);
-            if (deathTicks % 6 == 0) s.sendParticles(AMETHYST_BLOCK, x, y, z, 12, 0.8D, 0.8D, 0.8D, 0.1D);
+            if (deathTicks % 6 == 0) EfeitosConfig.particulas(s, AMETHYST_BLOCK, x, y, z, 12, 0.8D, 0.8D, 0.8D, 0.1D);
             if (deathTicks >= DEATH_TICKS && !this.isRemoved()) {
                 GuardianVfx.shockwave(s, GuardianVfx.flare(), x, getY() + 0.3D, z, 48, 0.45D);
                 GuardianVfx.burst(s, GuardianVfx.shard(), x, y, z, 60, 0.4D);
-                s.sendParticles(ParticleTypes.EXPLOSION, x, y, z, 3, 0.8D, 0.8D, 0.8D, 0.0D);
-                s.playSound(null, x, y, z, AmethystSounds.COLOSSUS_SHATTER, SoundSource.HOSTILE, 2.0F, 0.8F);
+                EfeitosConfig.particulas(s, ParticleTypes.EXPLOSION, x, y, z, 3, 0.8D, 0.8D, 0.8D, 0.0D);
+                EfeitosConfig.som(s, null, x, y, z, AmethystSounds.COLOSSUS_SHATTER, SoundSource.HOSTILE, 2.0F, 0.8F, EfeitosConfig.Cat.CHEFE);
                 this.level().broadcastEntityEvent(this, (byte) 60);
                 this.remove(Entity.RemovalReason.KILLED);
             }
@@ -258,7 +260,27 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
 
     // ------------------------------------------------------------------ IA
     @Override
+    private boolean configAplicado;
+    /** (1.9.12) vida e dano corpo a corpo pelo config/amethystguardian.json (uma vez, quando o Colosso aparece) */
+    private void aplicarConfig() {
+        configAplicado = true;
+        var cfg = br.com.amethystguardian.config.ServerConfig.ATUAL;
+        var id = net.minecraft.resources.Identifier.fromNamespaceAndPath("amethystguardian", "config");
+        var vida = this.getAttribute(Attributes.MAX_HEALTH);
+        if (vida != null && vida.getModifier(id) == null && cfg.vidaColosso != 100) {
+            boolean cheio = this.getHealth() >= this.getMaxHealth() - 0.01F;
+            vida.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, cfg.vidaColosso / 100.0D - 1.0D,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+            if (cheio) this.setHealth(this.getMaxHealth());
+        }
+        var dano = this.getAttribute(Attributes.ATTACK_DAMAGE);
+        if (dano != null && dano.getModifier(id) == null && cfg.danoColosso != 100)
+            dano.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, cfg.danoColosso / 100.0D - 1.0D,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+    }
+
     public void tick() {
+        if (!configAplicado && !this.level().isClientSide()) aplicarConfig();
         super.tick();
         if (!(this.level() instanceof ServerLevel level) || this.isDeadOrDying()) return;
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
@@ -269,21 +291,21 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
             emergeTick++;
             this.getNavigation().stop();
             this.setDeltaMovement(Vec3.ZERO);
-            if (emergeTick == 1) level.playSound(null, getX(), getY(), getZ(), AmethystSounds.COLOSSUS_EMERGE, SoundSource.HOSTILE, 2.5F, 1.0F);
+            if (emergeTick == 1) EfeitosConfig.som(level, null, getX(), getY(), getZ(), AmethystSounds.COLOSSUS_EMERGE, SoundSource.HOSTILE, 2.5F, 1.0F, EfeitosConfig.Cat.CHEFE);
             if (emergeTick == 2) scythe("emerge");                  // a foice se monta sozinha enquanto ele sai do chão
             if (emergeTick == 44) {
                 Vec3 b = AmethystScytheItem.bladePos(this, 3.0D, 0.8D, 1.4D);
-                level.playSound(null, b.x, b.y, b.z, AmethystSounds.SCYTHE_ASSEMBLE, SoundSource.HOSTILE, 1.6F, 1.0F);
+                EfeitosConfig.som(level, null, b.x, b.y, b.z, AmethystSounds.SCYTHE_ASSEMBLE, SoundSource.HOSTILE, 1.6F, 1.0F, EfeitosConfig.Cat.CHEFE);
                 GuardianVfx.burst(level, GuardianVfx.flare(), b.x, b.y, b.z, 20, 0.15D);
             }
             if (emergeTick % 3 == 0) {
-                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(blockPosition().below())), getX(), getY() + 0.2D, getZ(), 10, 1.0D, 0.1D, 1.0D, 0.15D);
+                EfeitosConfig.particulas(level, new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(blockPosition().below())), getX(), getY() + 0.2D, getZ(), 10, 1.0D, 0.1D, 1.0D, 0.15D);
                 GuardianVfx.burst(level, GuardianVfx.shard(), getX(), getY() + 0.2D, getZ(), 6, 0.2D);
             }
             if (emergeTick >= EMERGE_TICKS) {
                 this.entityData.set(EMERGED, true);
                 GuardianVfx.shockwave(level, GuardianVfx.flare(), getX(), getY() + 0.2D, getZ(), 36, 0.4D);
-                level.playSound(null, getX(), getY(), getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.5F, 0.7F);
+                EfeitosConfig.som(level, null, getX(), getY(), getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.5F, 0.7F, EfeitosConfig.Cat.CHEFE);
             }
             return;
         }
@@ -299,13 +321,13 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
         // ambiente: núcleo pulsando e estilhaços caindo das costas
         if (this.tickCount % 4 == 0) {                                 // a lâmina da foice cintila
             Vec3 b = AmethystScytheItem.bladePos(this, 3.0D, 0.9D, 1.4D);
-            level.sendParticles(GuardianVfx.sparkle(), b.x, b.y, b.z, 1, 0.3D, 0.3D, 0.3D, 0.0D);
+            EfeitosConfig.particulas(level, GuardianVfx.sparkle(), b.x, b.y, b.z, 1, 0.3D, 0.3D, 0.3D, 0.0D);
         }
         if (this.tickCount % 120 == 0 && !busy())
-            level.playSound(null, getX(), getY() + 2.0D, getZ(), AmethystSounds.SCYTHE_HUM, SoundSource.HOSTILE, 0.8F, 0.8F);
+            EfeitosConfig.som(level, null, getX(), getY() + 2.0D, getZ(), AmethystSounds.SCYTHE_HUM, SoundSource.HOSTILE, 0.8F, 0.8F, EfeitosConfig.Cat.CHEFE);
         if (this.tickCount % 6 == 0) {
-            level.sendParticles(GuardianVfx.sparkle(), getX(), getY() + 2.6D, getZ(), 2, 0.5D, 0.4D, 0.5D, 0.0D);
-            if (getPhase() >= 3) level.sendParticles(GuardianVfx.flare(), getX(), getY() + 1.8D, getZ(), 3, 0.7D, 0.9D, 0.7D, 0.02D);
+            EfeitosConfig.particulas(level, GuardianVfx.sparkle(), getX(), getY() + 2.6D, getZ(), 2, 0.5D, 0.4D, 0.5D, 0.0D);
+            if (getPhase() >= 3) EfeitosConfig.particulas(level, GuardianVfx.flare(), getX(), getY() + 1.8D, getZ(), 3, 0.7D, 0.9D, 0.7D, 0.02D);
         }
 
         // mudança de fase -> rugido
@@ -354,9 +376,9 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
         this.setDeltaMovement(0.0D, this.getDeltaMovement().y, 0.0D);
         this.setTarget(null);
         if (this.tickCount % 20 == 0)
-            level.sendParticles(GuardianVfx.sparkle(), getX(), getY() + 1.6D, getZ(), 3, 0.8D, 0.6D, 0.8D, 0.0D);
+            EfeitosConfig.particulas(level, GuardianVfx.sparkle(), getX(), getY() + 1.6D, getZ(), 3, 0.8D, 0.6D, 0.8D, 0.0D);
         if (this.tickCount % 100 == 0)
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 1.0F, 0.4F);
+            EfeitosConfig.som(level, null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 1.0F, 0.4F, EfeitosConfig.Cat.CHEFE);
         if (this.tickCount % 10 != 0) return;
         Player p = level.getNearestPlayer(getX(), getY(), getZ(), 11.0D,
                 e -> e instanceof Player pl && !pl.isCreative() && !pl.isSpectator());
@@ -423,7 +445,7 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
         this.cooldown = phase == 1 ? baseCooldown : phase == 2 ? (baseCooldown * 3) / 4 : baseCooldown / 2;
     }
 
-    private float dmg(float base) { return base * (getPhase() == 3 ? 1.25F : 1.0F); }
+    private float dmg(float base) { return br.com.amethystguardian.config.ServerConfig.danoChefe(base * (getPhase() == 3 ? 1.25F : 1.0F)); }
 
     private void runMove(ServerLevel level, LivingEntity target) {
         moveTick++;
@@ -431,14 +453,14 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
         Vec3 fwd = Vec3.directionFromRotation(0.0F, this.getYRot());
         switch (move) {
             case UPPERCUT -> {                               // 26 t: arma o punho, impacto em 10, lança para o alto
-                if (moveTick == 4) level.playSound(null, x, y, z, AmethystSounds.COLOSSUS_SWIPE, SoundSource.HOSTILE, 1.6F, 0.7F);
-                if (moveTick == 9) level.playSound(null, x, y, z, AmethystSounds.SCYTHE_SWING, SoundSource.HOSTILE, 1.2F, 0.8F);
+                if (moveTick == 4) EfeitosConfig.som(level, null, x, y, z, AmethystSounds.COLOSSUS_SWIPE, SoundSource.HOSTILE, 1.6F, 0.7F, EfeitosConfig.Cat.CHEFE);
+                if (moveTick == 9) EfeitosConfig.som(level, null, x, y, z, AmethystSounds.SCYTHE_SWING, SoundSource.HOSTILE, 1.2F, 0.8F, EfeitosConfig.Cat.CHEFE);
                 if (moveTick == 10) {
                     Vec3 c = position().add(fwd.scale(2.2D)).add(0, 1.2D, 0);
                     GuardianVfx.burst(level, GuardianVfx.shard(), c.x, c.y, c.z, 24, 0.35D);
                     GuardianVfx.column(level, GuardianVfx.flare(), c.x, y, c.z, 3.5D, 16, 0.3D);
-                    level.sendParticles(AMETHYST_BLOCK, c.x, c.y, c.z, 20, 0.6D, 0.6D, 0.6D, 0.2D);
-                    level.playSound(null, c.x, c.y, c.z, AmethystSounds.COLOSSUS_SLAM, SoundSource.HOSTILE, 1.8F, 1.3F);
+                    EfeitosConfig.particulas(level, AMETHYST_BLOCK, c.x, c.y, c.z, 20, 0.6D, 0.6D, 0.6D, 0.2D);
+                    EfeitosConfig.som(level, null, c.x, c.y, c.z, AmethystSounds.COLOSSUS_SLAM, SoundSource.HOSTILE, 1.8F, 1.3F, EfeitosConfig.Cat.CHEFE);
                     for (LivingEntity e : victims(level, c, 2.8D)) {
                         e.hurtServer(level, this.damageSources().mobAttack(this), dmg(13.0F));
                         e.setDeltaMovement(e.getDeltaMovement().add(fwd.scale(0.4D)).add(0, 1.15D, 0));
@@ -448,15 +470,15 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                 if (moveTick >= 26) finish(26);
             }
             case SPIN -> {                                   // 40 t: dois giros, acertos em 13 e 23, depois tonto até 40
-                if (moveTick == 8 || moveTick == 18) level.playSound(null, x, y, z, AmethystSounds.COLOSSUS_SWIPE, SoundSource.HOSTILE, 2.0F, 0.85F + moveTick * 0.01F);
-                if (moveTick == 8) level.playSound(null, x, y, z, AmethystSounds.SCYTHE_SPIN, SoundSource.HOSTILE, 2.0F, 0.7F);
+                if (moveTick == 8 || moveTick == 18) EfeitosConfig.som(level, null, x, y, z, AmethystSounds.COLOSSUS_SWIPE, SoundSource.HOSTILE, 2.0F, 0.85F + moveTick * 0.01F, EfeitosConfig.Cat.CHEFE);
+                if (moveTick == 8) EfeitosConfig.som(level, null, x, y, z, AmethystSounds.SCYTHE_SPIN, SoundSource.HOSTILE, 2.0F, 0.7F, EfeitosConfig.Cat.CHEFE);
                 if (moveTick >= 8 && moveTick <= 28) {                 // rastro da lâmina girando
                     double a2 = moveTick * 0.62D + Math.toRadians(this.getYRot()) + Math.PI;
-                    level.sendParticles(GuardianVfx.flare(), x + Math.cos(a2) * 3.6D, y + 2.2D, z + Math.sin(a2) * 3.6D, 2, 0.1D, 0.3D, 0.1D, 0.0D);
+                    EfeitosConfig.particulas(level, GuardianVfx.flare(), x + Math.cos(a2) * 3.6D, y + 2.2D, z + Math.sin(a2) * 3.6D, 2, 0.1D, 0.3D, 0.1D, 0.0D);
                 }
                 if (moveTick >= 8 && moveTick <= 28 && moveTick % 2 == 0) {
                     double a = moveTick * 0.62D + Math.toRadians(this.getYRot());
-                    level.sendParticles(GuardianVfx.shard(), x + Math.cos(a) * 3.2D, y + 1.3D, z + Math.sin(a) * 3.2D, 4, 0.2D, 0.2D, 0.2D, 0.02D);
+                    EfeitosConfig.particulas(level, GuardianVfx.shard(), x + Math.cos(a) * 3.2D, y + 1.3D, z + Math.sin(a) * 3.2D, 4, 0.2D, 0.2D, 0.2D, 0.02D);
                 }
                 if (moveTick == 13 || moveTick == 23) {
                     GuardianVfx.ring(level, GuardianVfx.flare(), x, y + 1.2D, z, 4.0D, 28);
@@ -466,23 +488,23 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                         Empurrao.sincronizar(e);
                     }
                 }
-                if (moveTick == 29) level.sendParticles(ParticleTypes.CRIT, x, y + 3.0D, z, 10, 0.5D, 0.2D, 0.5D, 0.0D);  // tonto: janela de contra-ataque
+                if (moveTick == 29) EfeitosConfig.particulas(level, ParticleTypes.CRIT, x, y + 3.0D, z, 10, 0.5D, 0.2D, 0.5D, 0.0D);  // tonto: janela de contra-ataque
                 if (moveTick >= 40) finish(34);
             }
             case CHARGE -> {                                 // 44 t: prepara até 12, corre de 12 a 28, freia até 44
                 if (moveTick == 1 && target != null) {
                     Vec3 d = target.position().subtract(position());
                     dashDir = new Vec3(d.x, 0, d.z).normalize();
-                    level.playSound(null, x, y, z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.0F, 0.9F);
+                    EfeitosConfig.som(level, null, x, y, z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.0F, 0.9F, EfeitosConfig.Cat.CHEFE);
                 }
                 if (moveTick < 12) {
                     if (dashDir.lengthSqr() > 0) this.setYRot((float) Math.toDegrees(Math.atan2(-dashDir.x, dashDir.z)));
-                    level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(blockPosition().below())), x, y + 0.1D, z, 4, 0.8D, 0.0D, 0.8D, 0.1D);
+                    EfeitosConfig.particulas(level, new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(blockPosition().below())), x, y + 0.1D, z, 4, 0.8D, 0.0D, 0.8D, 0.1D);
                 }
-                if (moveTick == 6) level.playSound(null, x, y, z, AmethystSounds.SCYTHE_RESONANCE, SoundSource.HOSTILE, 1.4F, 1.4F);
+                if (moveTick == 6) EfeitosConfig.som(level, null, x, y, z, AmethystSounds.SCYTHE_RESONANCE, SoundSource.HOSTILE, 1.4F, 1.4F, EfeitosConfig.Cat.CHEFE);
                 if (moveTick >= 12 && moveTick <= 28 && moveTick % 2 == 0) {   // a lâmina esticada deixa um rastro
                     Vec3 b = AmethystScytheItem.bladePos(this, 2.4D, 1.6D, 1.2D);
-                    level.sendParticles(GuardianVfx.flare(), b.x, b.y, b.z, 3, 0.2D, 0.2D, 0.2D, 0.0D);
+                    EfeitosConfig.particulas(level, GuardianVfx.flare(), b.x, b.y, b.z, 3, 0.2D, 0.2D, 0.2D, 0.0D);
                 }
                 if (moveTick >= 12 && moveTick <= 28 && !wallStun) {
                     double speed = getPhase() >= 3 ? 1.0D : 0.85D;
@@ -490,7 +512,7 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                     this.setYRot((float) Math.toDegrees(Math.atan2(-dashDir.x, dashDir.z)));
                     this.yBodyRot = this.getYRot();
                     if (moveTick % 2 == 0) {
-                        level.sendParticles(AMETHYST_BLOCK, x, y + 0.2D, z, 6, 0.8D, 0.1D, 0.8D, 0.1D);
+                        EfeitosConfig.particulas(level, AMETHYST_BLOCK, x, y + 0.2D, z, 6, 0.8D, 0.1D, 0.8D, 0.1D);
                         this.playStepSound(blockPosition(), level.getBlockState(blockPosition().below()));
                     }
                     for (LivingEntity e : victims(level, position().add(dashDir.scale(1.2D)).add(0, 1, 0), 1.9D)) {
@@ -498,18 +520,18 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                         e.hurtServer(level, this.damageSources().mobAttack(this), dmg(14.0F));
                         e.setDeltaMovement(dashDir.scale(1.6D).add(0, 0.6D, 0));
                         Empurrao.sincronizar(e);
-                        level.playSound(null, e.getX(), e.getY(), e.getZ(), AmethystSounds.COLOSSUS_SLAM, SoundSource.HOSTILE, 1.6F, 1.1F);
+                        EfeitosConfig.som(level, null, e.getX(), e.getY(), e.getZ(), AmethystSounds.COLOSSUS_SLAM, SoundSource.HOSTILE, 1.6F, 1.1F, EfeitosConfig.Cat.CHEFE);
                     }
                     if (moveTick > 14 && this.horizontalCollision) {      // bateu na parede: fica atordoado
                         wallStun = true;
                         this.setDeltaMovement(Vec3.ZERO);
                         GuardianVfx.burst(level, GuardianVfx.shard(), x, y + 1.5D, z, 30, 0.35D);
-                        level.playSound(null, x, y, z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.5F, 0.5F);
+                        EfeitosConfig.som(level, null, x, y, z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.5F, 0.5F, EfeitosConfig.Cat.CHEFE);
                         this.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 4));
                         moveTick = Math.max(moveTick, 28) - 20;           // estende a freada (mais tempo vulnerável)
                     }
                 }
-                if (wallStun && moveTick % 4 == 0) level.sendParticles(ParticleTypes.CRIT, x, y + 3.0D, z, 6, 0.5D, 0.2D, 0.5D, 0.0D);
+                if (wallStun && moveTick % 4 == 0) EfeitosConfig.particulas(level, ParticleTypes.CRIT, x, y + 3.0D, z, 6, 0.5D, 0.2D, 0.5D, 0.0D);
                 if (moveTick > 28) this.setDeltaMovement(this.getDeltaMovement().multiply(0.5D, 1.0D, 0.5D));
                 if (moveTick >= 44) { chargeCd = wallStun ? 240 : 180; finish(28); }
             }
@@ -520,28 +542,28 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                     double reach = 8.5D;                                    // no ar o atrito horizontal é 0,91 por tick: ~17 ticks de voo
                     this.setDeltaMovement(d.x / reach, 0.78D, d.z / reach);
                     this.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
-                    level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(blockPosition().below())), x, y + 0.1D, z, 30, 1.2D, 0.1D, 1.2D, 0.2D);
-                    level.playSound(null, x, y, z, SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 2.0F, 0.6F);
+                    EfeitosConfig.particulas(level, new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(blockPosition().below())), x, y + 0.1D, z, 30, 1.2D, 0.1D, 1.2D, 0.2D);
+                    EfeitosConfig.som(level, null, x, y, z, SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 2.0F, 0.6F, EfeitosConfig.Cat.CHEFE);
                 }
                 if (moveTick > 10 && !landed) {
-                    if (moveTick % 2 == 0) level.sendParticles(GuardianVfx.shard(), x, y + 1.5D, z, 3, 0.6D, 0.6D, 0.6D, 0.0D);
+                    if (moveTick % 2 == 0) EfeitosConfig.particulas(level, GuardianVfx.shard(), x, y + 1.5D, z, 3, 0.6D, 0.6D, 0.6D, 0.0D);
                     if ((moveTick > 14 && this.onGround()) || moveTick >= 36) {
                         landed = true;
                         if (moveTick < 27) moveTick = 27;                 // casa com o quadro da aterrissagem na animação
                         landShock(level, getX(), getY(), getZ(), 5.0D, dmg(15.0F));
-                        level.playSound(null, getX(), getY(), getZ(), AmethystSounds.SCYTHE_IMPACT, SoundSource.HOSTILE, 2.2F, 0.8F);
+                        EfeitosConfig.som(level, null, getX(), getY(), getZ(), AmethystSounds.SCYTHE_IMPACT, SoundSource.HOSTILE, 2.2F, 0.8F, EfeitosConfig.Cat.CHEFE);
                     }
                 }
                 if (landed && getPhase() >= 3 && moveTick == 35) landShock(level, getX(), getY(), getZ(), 8.0D, dmg(8.0F));  // fúria: segunda onda
                 if (moveTick >= 48) { leapCd = 200; finish(30); }
             }
             case SPIKES -> {                                 // 36 t: crava a foice em 14
-                if (moveTick == 4) level.playSound(null, x, y, z, AmethystSounds.COLOSSUS_CAST, SoundSource.HOSTILE, 1.8F, 0.8F);
+                if (moveTick == 4) EfeitosConfig.som(level, null, x, y, z, AmethystSounds.COLOSSUS_CAST, SoundSource.HOSTILE, 1.8F, 0.8F, EfeitosConfig.Cat.CHEFE);
                 if (moveTick >= 4 && moveTick < 14) {                   // a gema sobe e acumula energia
                     Vec3 b = AmethystScytheItem.bladePos(this, 3.6D + moveTick * 0.05D, 0.6D, 1.4D);
-                    level.sendParticles(GuardianVfx.glow(), b.x, b.y, b.z, 2, 0.15D, 0.15D, 0.15D, 0.0D);
+                    EfeitosConfig.particulas(level, GuardianVfx.glow(), b.x, b.y, b.z, 2, 0.15D, 0.15D, 0.15D, 0.0D);
                 }
-                if (moveTick == 14) level.playSound(null, x, y, z, AmethystSounds.SCYTHE_RESONANCE, SoundSource.HOSTILE, 2.0F, 0.9F);
+                if (moveTick == 14) EfeitosConfig.som(level, null, x, y, z, AmethystSounds.SCYTHE_RESONANCE, SoundSource.HOSTILE, 2.0F, 0.9F, EfeitosConfig.Cat.CHEFE);
                 if (moveTick == 14) {
                     Vec3 to = target != null ? target.position().subtract(position()) : fwd;
                     Vec3 dir = new Vec3(to.x, 0, to.z).normalize();
@@ -552,15 +574,15 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                         trails.add(new SpikeTrail(position().add(d.scale(2.0D)), d, 16));
                     }
                     GuardianVfx.shockwave(level, GuardianVfx.shard(), x, y + 0.2D, z, 20, 0.25D);
-                    level.playSound(null, x, y, z, AmethystSounds.COLOSSUS_SLAM, SoundSource.HOSTILE, 1.8F, 0.8F);
+                    EfeitosConfig.som(level, null, x, y, z, AmethystSounds.COLOSSUS_SLAM, SoundSource.HOSTILE, 1.8F, 0.8F, EfeitosConfig.Cat.CHEFE);
                 }
                 if (moveTick >= 36) { spikesCd = getPhase() >= 2 ? 90 : 120; finish(24); }
             }
             case SUMMON -> {                                 // 44 t: soca o chão com os dois punhos em 20, espíritos sobem
-                if (moveTick == 6) level.playSound(null, x, y, z, AmethystSounds.COLOSSUS_SUMMON, SoundSource.HOSTILE, 2.0F, 1.0F);
+                if (moveTick == 6) EfeitosConfig.som(level, null, x, y, z, AmethystSounds.COLOSSUS_SUMMON, SoundSource.HOSTILE, 2.0F, 1.0F, EfeitosConfig.Cat.CHEFE);
                 if (moveTick == 20) {
                     GuardianVfx.shockwave(level, GuardianVfx.shard(), x, y + 0.2D, z, 30, 0.3D);
-                    level.playSound(null, x, y, z, AmethystSounds.COLOSSUS_SLAM, SoundSource.HOSTILE, 2.0F, 0.6F);
+                    EfeitosConfig.som(level, null, x, y, z, AmethystSounds.COLOSSUS_SLAM, SoundSource.HOSTILE, 2.0F, 0.6F, EfeitosConfig.Cat.CHEFE);
                     Vec3 b = AmethystScytheItem.bladePos(this, 3.2D, 0.8D, 1.4D);  // os estilhaços da foice sobem como espíritos
                     GuardianVfx.column(level, GuardianVfx.flare(), b.x, b.y, b.z, 3.0D, 18, 0.25D);
                     for (int i = 0; i < 2 + getPhase(); i++) {
@@ -573,7 +595,7 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
                         vex.setCustomName(Component.translatable("entity.amethystguardian.amethyst_spirit"));
                         level.addFreshEntity(vex);
                         GuardianVfx.burst(level, GuardianVfx.shard(), vex.getX(), vex.getY(), vex.getZ(), 10, 0.15D);
-                        level.sendParticles(AMETHYST_BLOCK, vex.getX(), vex.getY(), vex.getZ(), 8, 0.3D, 0.3D, 0.3D, 0.1D);
+                        EfeitosConfig.particulas(level, AMETHYST_BLOCK, vex.getX(), vex.getY(), vex.getZ(), 8, 0.3D, 0.3D, 0.3D, 0.1D);
                     }
                     GuardianVfx.ring(level, GuardianVfx.rune(), x, y + 0.05D, z, 2.0D, 12);
                 }
@@ -581,16 +603,16 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
             }
             case ROAR -> {                                   // 60 t: bate no peito (8/14/20), ruge em 26
                 if (moveTick == 8 || moveTick == 14 || moveTick == 20) {
-                    level.playSound(null, x, y, z, SoundEvents.IRON_GOLEM_HURT, SoundSource.HOSTILE, 1.8F, 0.5F + moveTick * 0.01F);
-                    level.sendParticles(AMETHYST_BLOCK, x + fwd.x, y + 2.0D, z + fwd.z, 10, 0.4D, 0.4D, 0.4D, 0.15D);
+                    EfeitosConfig.som(level, null, x, y, z, SoundEvents.IRON_GOLEM_HURT, SoundSource.HOSTILE, 1.8F, 0.5F + moveTick * 0.01F, EfeitosConfig.Cat.CHEFE);
+                    EfeitosConfig.particulas(level, AMETHYST_BLOCK, x + fwd.x, y + 2.0D, z + fwd.z, 10, 0.4D, 0.4D, 0.4D, 0.15D);
                 }
-                if (moveTick == 26) level.playSound(null, x, y, z, AmethystSounds.SCYTHE_RESONANCE, SoundSource.HOSTILE, 2.2F, 0.6F);
-                if (moveTick == 24) level.playSound(null, x, y, z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0F, getPhase() == 3 ? 0.8F : 0.65F);
+                if (moveTick == 26) EfeitosConfig.som(level, null, x, y, z, AmethystSounds.SCYTHE_RESONANCE, SoundSource.HOSTILE, 2.2F, 0.6F, EfeitosConfig.Cat.CHEFE);
+                if (moveTick == 24) EfeitosConfig.som(level, null, x, y, z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0F, getPhase() == 3 ? 0.8F : 0.65F, EfeitosConfig.Cat.CHEFE);
                 if (moveTick == 26 || moveTick == 36 || moveTick == 46) {
                     Vec3 head = position().add(fwd.scale(1.2D)).add(0, 2.8D, 0);
                     for (int i = 0; i < 6; i++) {
                         Vec3 p = head.add(fwd.scale(i * 1.2D));
-                        level.sendParticles(AMETHYST_BLOCK, p.x, p.y, p.z, 6, 0.3D, 0.3D, 0.3D, 0.15D);
+                        EfeitosConfig.particulas(level, AMETHYST_BLOCK, p.x, p.y, p.z, 6, 0.3D, 0.3D, 0.3D, 0.15D);
                     }
                     GuardianVfx.shockwave(level, GuardianVfx.flare(), x, y + 0.3D, z, 32, 0.45D);
                 }
@@ -606,26 +628,26 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
             }
             case AWAKEN -> {                                 // 52 t: abre os olhos (6), levanta (24), ruge (34)
                 if (moveTick == 6) {
-                    level.playSound(null, x, y, z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3.0F, 0.5F);
-                    level.sendParticles(GuardianVfx.flare(), x, y + 2.6D, z, 12, 0.4D, 0.2D, 0.4D, 0.02D);
+                    EfeitosConfig.som(level, null, x, y, z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3.0F, 0.5F, EfeitosConfig.Cat.CHEFE);
+                    EfeitosConfig.particulas(level, GuardianVfx.flare(), x, y + 2.6D, z, 12, 0.4D, 0.2D, 0.4D, 0.02D);
                 }
-                if (moveTick == 16 || moveTick == 22) level.playSound(null, x, y, z, SoundEvents.DEEPSLATE_BREAK, SoundSource.HOSTILE, 2.0F, 0.6F);
+                if (moveTick == 16 || moveTick == 22) EfeitosConfig.som(level, null, x, y, z, SoundEvents.DEEPSLATE_BREAK, SoundSource.HOSTILE, 2.0F, 0.6F, EfeitosConfig.Cat.CHEFE);
                 if (moveTick == 24) {
-                    level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DEEPSLATE.defaultBlockState()), x, y + 1.5D, z, 60, 1.0D, 1.0D, 1.0D, 0.15D);
+                    EfeitosConfig.particulas(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DEEPSLATE.defaultBlockState()), x, y + 1.5D, z, 60, 1.0D, 1.0D, 1.0D, 0.15D);
                     GuardianVfx.shockwave(level, GuardianVfx.shard(), x, y + 0.2D, z, 36, 0.4D);
                 }
                 if (moveTick == 34) {
-                    level.playSound(null, x, y, z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0F, 0.6F);
+                    EfeitosConfig.som(level, null, x, y, z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0F, 0.6F, EfeitosConfig.Cat.CHEFE);
                     GuardianVfx.shockwave(level, GuardianVfx.flare(), x, y + 0.3D, z, 40, 0.45D);
                 }
                 if (moveTick >= 52) finish(30);
             }
             case INTRO -> {                                  // bate no peito e ruge ao avistar o jogador (sem invulnerabilidade), 60 t
                 if (moveTick == 8 || moveTick == 14 || moveTick == 20)
-                    level.playSound(null, x, y, z, SoundEvents.IRON_GOLEM_HURT, SoundSource.HOSTILE, 1.8F, 0.5F + moveTick * 0.01F);
+                    EfeitosConfig.som(level, null, x, y, z, SoundEvents.IRON_GOLEM_HURT, SoundSource.HOSTILE, 1.8F, 0.5F + moveTick * 0.01F, EfeitosConfig.Cat.CHEFE);
                 if (moveTick == 24) {
-                    level.playSound(null, x, y, z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0F, 0.65F);
-                    level.playSound(null, x, y, z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 2.0F, 0.5F);
+                    EfeitosConfig.som(level, null, x, y, z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0F, 0.65F, EfeitosConfig.Cat.CHEFE);
+                    EfeitosConfig.som(level, null, x, y, z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 2.0F, 0.5F, EfeitosConfig.Cat.CHEFE);
                     GuardianVfx.shockwave(level, GuardianVfx.flare(), x, y + 0.3D, z, 24, 0.35D);
                 }
                 if (moveTick >= 60) finish(20);
@@ -646,13 +668,13 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
     private void landShock(ServerLevel level, double x, double y, double z, double r, float damage) {
         GuardianVfx.shockwave(level, GuardianVfx.flare(), x, y + 0.2D, z, 48, 0.5D);
         GuardianVfx.spikes(level, x, y, z, r * 0.7D, 14, 1.8D);
-        level.sendParticles(ParticleTypes.EXPLOSION, x, y + 0.5D, z, 2, 0.6D, 0.2D, 0.6D, 0.0D);
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(BlockPos.containing(x, y - 0.5D, z))), x, y + 0.2D, z, 50, r * 0.5D, 0.1D, r * 0.5D, 0.25D);
-        level.playSound(null, x, y, z, AmethystSounds.COLOSSUS_SLAM, SoundSource.HOSTILE, 2.5F, 0.7F);
+        EfeitosConfig.particulas(level, ParticleTypes.EXPLOSION, x, y + 0.5D, z, 2, 0.6D, 0.2D, 0.6D, 0.0D);
+        EfeitosConfig.particulas(level, new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(BlockPos.containing(x, y - 0.5D, z))), x, y + 0.2D, z, 50, r * 0.5D, 0.1D, r * 0.5D, 0.25D);
+        EfeitosConfig.som(level, null, x, y, z, AmethystSounds.COLOSSUS_SLAM, SoundSource.HOSTILE, 2.5F, 0.7F, EfeitosConfig.Cat.CHEFE);
         for (LivingEntity e : victims(level, new Vec3(x, y, z), r)) {
             double d = Math.max(0.5D, e.distanceToSqr(x, y, z));
             float scale = (float) Math.max(0.4D, 1.0D - Math.sqrt(d) / (r + 1.0D));
-            e.hurtServer(level, this.damageSources().mobAttack(this), damage * scale);
+            e.hurtServer(level, this.damageSources().mobAttack(this), br.com.amethystguardian.config.ServerConfig.danoChefe(damage * scale));
             Empurrao.afastar(e, 1.8D * scale, x, z);
             e.push(0.0D, 0.5D * scale, 0.0D);
             Empurrao.sincronizar(e);
@@ -672,8 +694,8 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
             }
             if (!level.getBlockState(BlockPos.containing(t.pos)).isAir()) { it.remove(); continue; }   // bateu numa parede
             GuardianVfx.spikes(level, t.pos.x, t.pos.y, t.pos.z, 0.6D, 3, 1.6D);
-            level.sendParticles(AMETHYST_BLOCK, t.pos.x, t.pos.y + 0.3D, t.pos.z, 8, 0.3D, 0.3D, 0.3D, 0.1D);
-            if (t.left % 3 == 0) level.playSound(null, t.pos.x, t.pos.y, t.pos.z, SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.HOSTILE, 1.2F, 0.6F + this.random.nextFloat() * 0.3F);
+            EfeitosConfig.particulas(level, AMETHYST_BLOCK, t.pos.x, t.pos.y + 0.3D, t.pos.z, 8, 0.3D, 0.3D, 0.3D, 0.1D);
+            if (t.left % 3 == 0) EfeitosConfig.som(level, null, t.pos.x, t.pos.y, t.pos.z, SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.HOSTILE, 1.2F, 0.6F + this.random.nextFloat() * 0.3F, EfeitosConfig.Cat.CHEFE);
             for (LivingEntity e : victims(level, t.pos, 1.1D)) {
                 Integer ultimo = espinhoAcerto.get(e.getId());
                 if (ultimo != null && this.tickCount - ultimo < 10) continue;
@@ -715,4 +737,11 @@ public class AmethystColossusEntity extends Monster implements GeoEntity {
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() { return this.geoCache; }
+
+    /** (1.9.12) cada jogador ouve esta criatura com o volume da categoria dele (Configurações → Sons). */
+    @Override
+    public void playSound(net.minecraft.sounds.SoundEvent som, float volume, float tom) {
+        if (!this.isSilent()) br.com.amethystguardian.config.EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                som, this.getSoundSource(), volume, tom, br.com.amethystguardian.config.EfeitosConfig.Cat.CHEFE);
+    }
 }

@@ -1,5 +1,7 @@
 package br.com.amethystguardian.criatura;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import java.util.EnumSet;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -186,7 +188,7 @@ public class CrystalSpiderEntity extends SanctuaryMob {
             if (getTarget() != null) getLookControl().setLookAt(getTarget(), 30.0F, 30.0F);
             if (!(level() instanceof ServerLevel sl)) return;
             Vec3 saco = position().add(Vec3.directionFromRotation(0, getYRot()).scale(-0.5D)).add(0, 1.2D, 0);
-            if (tempo % 3 == 0) sl.sendParticles(ParticleTypes.WAX_OFF, saco.x, saco.y, saco.z, 3, 0.25, 0.15, 0.25, 0.02);
+            if (tempo % 3 == 0) EfeitosConfig.particulas(sl, ParticleTypes.WAX_OFF, saco.x, saco.y, saco.z, 3, 0.25, 0.15, 0.25, 0.02);
             if (tempo == 13) {   // a animação abre o saco em 0,65 s
                 int n = 2 + getRandom().nextInt(2);
                 for (int i = 0; i < n; i++) {
@@ -199,7 +201,7 @@ public class CrystalSpiderEntity extends SanctuaryMob {
                     if (getTarget() != null) traca.setTarget(getTarget());
                     sl.addFreshEntity(traca);
                 }
-                sl.sendParticles(ParticleTypes.END_ROD, saco.x, saco.y, saco.z, 12, 0.3, 0.3, 0.3, 0.08);
+                EfeitosConfig.particulas(sl, ParticleTypes.END_ROD, saco.x, saco.y, saco.z, 12, 0.3, 0.3, 0.3, 0.08);
                 playSound(SoundEvents.AMETHYST_CLUSTER_BREAK, 1.2F, 0.8F);
             }
         }

@@ -1,5 +1,7 @@
 package br.com.amethystguardian.item;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import br.com.amethystguardian.AmethystGuardianFabric;
 import br.com.amethystguardian.entity.GuardianVfx;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -233,22 +235,22 @@ public final class AmethystItems {
                     double a = t * 0.12D;
                     switch (s) {
                         case 0 -> { // Ametista: brilhos subindo em volta
-                            level.sendParticles(GuardianVfx.sparkle(), x + Math.cos(a) * 0.55D, y + 0.2D + (t % 40) * 0.04D, z + Math.sin(a) * 0.55D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                            EfeitosConfig.particulas(level, GuardianVfx.sparkle(), x + Math.cos(a) * 0.55D, y + 0.2D + (t % 40) * 0.04D, z + Math.sin(a) * 0.55D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
                         }
                         case 1 -> { // Prismática: duas faíscas girando em alturas diferentes
-                            level.sendParticles(GuardianVfx.flare(), x + Math.cos(a) * 0.6D, y + 1.6D, z + Math.sin(a) * 0.6D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
-                            level.sendParticles(GuardianVfx.sparkle(), x + Math.cos(a + Math.PI) * 0.6D, y + 0.5D, z + Math.sin(a + Math.PI) * 0.6D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                            EfeitosConfig.particulas(level, GuardianVfx.flare(), x + Math.cos(a) * 0.6D, y + 1.6D, z + Math.sin(a) * 0.6D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                            EfeitosConfig.particulas(level, GuardianVfx.sparkle(), x + Math.cos(a + Math.PI) * 0.6D, y + 0.5D, z + Math.sin(a + Math.PI) * 0.6D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
                         }
                         case REGALIA -> { // Regalia: auréola dourada girando sobre a coroa + brilhos caindo das asas
-                            level.sendParticles(GuardianVfx.flare(), x + Math.cos(a * 1.6D) * 0.45D, y + 2.35D, z + Math.sin(a * 1.6D) * 0.45D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                            EfeitosConfig.particulas(level, GuardianVfx.flare(), x + Math.cos(a * 1.6D) * 0.45D, y + 2.35D, z + Math.sin(a * 1.6D) * 0.45D, 1, 0.0D, 0.0D, 0.0D, 0.0D);
                             double back = Math.toRadians(player.getYRot());
                             double bx = x + Math.sin(back) * 0.35D, bz = z - Math.cos(back) * 0.35D;
-                            level.sendParticles(GuardianVfx.sparkle(), bx, y + 1.9D, bz, 1, 0.45D, 0.25D, 0.15D, 0.0D);
-                            if (t % 20 == 0) level.sendParticles(GuardianVfx.rune(), x, y + 0.05D, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                            EfeitosConfig.particulas(level, GuardianVfx.sparkle(), bx, y + 1.9D, bz, 1, 0.45D, 0.25D, 0.15D, 0.0D);
+                            if (t % 20 == 0) EfeitosConfig.particulas(level, GuardianVfx.rune(), x, y + 0.05D, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
                         }
                         default -> { // Abissal: runas no chão e fumaça de cristal
-                            level.sendParticles(GuardianVfx.glow(), x, y + 0.05D, z, 1, 0.3D, 0.0D, 0.3D, 0.0D);
-                            if (t % 20 == 0) level.sendParticles(GuardianVfx.rune(), x, y + 0.05D, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                            EfeitosConfig.particulas(level, GuardianVfx.glow(), x, y + 0.05D, z, 1, 0.3D, 0.0D, 0.3D, 0.0D);
+                            if (t % 20 == 0) EfeitosConfig.particulas(level, GuardianVfx.rune(), x, y + 0.05D, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
                         }
                     }
                 }
@@ -316,8 +318,8 @@ public final class AmethystItems {
         }
         Vec3 tip = player.getEyePosition().add(look.scale(0.8D));
         GuardianVfx.burst(level, scepter ? GuardianVfx.flare() : GuardianVfx.sparkle(), tip.x, tip.y, tip.z, scepter ? 10 : 5, 0.12D);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.9F, scepter ? 0.9F : 1.5F);
+        EfeitosConfig.som(level, null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.9F, scepter ? 0.9F : 1.5F, EfeitosConfig.Cat.ARMAS);
         player.getCooldowns().addCooldown(stack, scepter ? 50 : 16);
         if (!player.getAbilities().instabuild) stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         return InteractionResult.SUCCESS;
@@ -349,8 +351,8 @@ public final class AmethystItems {
             }
             t.last = a.position();
             Vec3 v = a.getDeltaMovement();
-            level.sendParticles(GuardianVfx.sparkle(), t.last.x, t.last.y, t.last.z, 0, -v.x * 0.1D, -v.y * 0.1D, -v.z * 0.1D, 0.4D);
-            level.sendParticles(GuardianVfx.glow(), t.last.x, t.last.y, t.last.z, 1, 0.04D, 0.04D, 0.04D, 0.0D);
+            EfeitosConfig.particulas(level, GuardianVfx.sparkle(), t.last.x, t.last.y, t.last.z, 0, -v.x * 0.1D, -v.y * 0.1D, -v.z * 0.1D, 0.4D);
+            EfeitosConfig.particulas(level, GuardianVfx.glow(), t.last.x, t.last.y, t.last.z, 1, 0.04D, 0.04D, 0.04D, 0.0D);
         }
     }
 }

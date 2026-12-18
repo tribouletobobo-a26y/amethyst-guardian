@@ -1,5 +1,7 @@
 package br.com.amethystguardian.block;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import br.com.amethystguardian.AmethystGuardianFabric;
 import br.com.amethystguardian.entity.GuardianVfx;
 import br.com.amethystguardian.sound.AmethystSounds;
@@ -171,23 +173,23 @@ public final class WardenAmethystBlocks {
         switch (fx) {
             case ALTAR -> {
                 if (r.nextInt(2) == 0)
-                    level.addParticle(AmethystGuardianFabric.AMETHYST_SPARKLE, cx + (r.nextDouble() - 0.5D) * 0.5D,
+                    EfeitosConfig.particula(level, AmethystGuardianFabric.AMETHYST_SPARKLE, cx + (r.nextDouble() - 0.5D) * 0.5D,
                             cy + 1.0D + r.nextDouble() * 0.4D, cz + (r.nextDouble() - 0.5D) * 0.5D, 0.0D, 0.03D, 0.0D);
                 double a = t * 0.08D;
-                level.addParticle(AmethystGuardianFabric.AMETHYST_FLARE, cx + Math.cos(a) * 0.75D, cy + 1.1D, cz + Math.sin(a) * 0.75D, 0, 0, 0);
-                if (t % 30 == 0) level.addParticle(AmethystGuardianFabric.AMETHYST_RUNE, cx, cy + 0.9D, cz, 0, 0, 0);
+                EfeitosConfig.particula(level, AmethystGuardianFabric.AMETHYST_FLARE, cx + Math.cos(a) * 0.75D, cy + 1.1D, cz + Math.sin(a) * 0.75D, 0, 0, 0);
+                if (t % 30 == 0) EfeitosConfig.particula(level, AmethystGuardianFabric.AMETHYST_RUNE, cx, cy + 0.9D, cz, 0, 0, 0);
             }
             case PILLAR -> {
                 if (r.nextInt(6) == 0)
-                    level.addParticle(AmethystGuardianFabric.AMETHYST_GLOW, cx + (r.nextDouble() - 0.5D) * 0.7D,
+                    EfeitosConfig.particula(level, AmethystGuardianFabric.AMETHYST_GLOW, cx + (r.nextDouble() - 0.5D) * 0.7D,
                             cy + r.nextDouble(), cz + (r.nextDouble() - 0.5D) * 0.7D, 0.0D, 0.015D, 0.0D);
             }
             case BRAZIER -> {
                 for (int i = 0; i < 2; i++)
-                    level.addParticle(AmethystGuardianFabric.AMETHYST_FLARE, cx + (r.nextDouble() - 0.5D) * 0.4D,
+                    EfeitosConfig.particula(level, AmethystGuardianFabric.AMETHYST_FLARE, cx + (r.nextDouble() - 0.5D) * 0.4D,
                             cy + 0.85D, cz + (r.nextDouble() - 0.5D) * 0.4D, 0.0D, 0.05D + r.nextDouble() * 0.04D, 0.0D);
                 if (r.nextInt(3) == 0)
-                    level.addParticle(AmethystGuardianFabric.AMETHYST_SPARKLE, cx, cy + 1.3D, cz,
+                    EfeitosConfig.particula(level, AmethystGuardianFabric.AMETHYST_SPARKLE, cx, cy + 1.3D, cz,
                             (r.nextDouble() - 0.5D) * 0.04D, 0.08D, (r.nextDouble() - 0.5D) * 0.04D);
                 if (r.nextInt(50) == 0)
                     level.playLocalSound(cx, cy + 0.7D, cz, AmethystSounds.BRAZIER_AMBIENT, SoundSource.BLOCKS,
@@ -195,12 +197,12 @@ public final class WardenAmethystBlocks {
             }
             case BANNER -> {
                 if (r.nextInt(5) == 0)
-                    level.addParticle(AmethystGuardianFabric.AMETHYST_SPARKLE, cx + (r.nextDouble() - 0.5D) * 0.8D,
+                    EfeitosConfig.particula(level, AmethystGuardianFabric.AMETHYST_SPARKLE, cx + (r.nextDouble() - 0.5D) * 0.8D,
                             cy + 0.5D + r.nextDouble() * 1.2D, cz + (r.nextDouble() - 0.5D) * 0.3D, 0.0D, -0.01D, 0.0D);
             }
             case THRONE -> {
                 if (r.nextInt(3) == 0)
-                    level.addParticle(AmethystGuardianFabric.AMETHYST_SPARKLE, cx + (r.nextDouble() - 0.5D) * 0.8D,
+                    EfeitosConfig.particula(level, AmethystGuardianFabric.AMETHYST_SPARKLE, cx + (r.nextDouble() - 0.5D) * 0.8D,
                             cy + 1.8D + r.nextDouble() * 0.2D, cz + (r.nextDouble() - 0.5D) * 0.8D, 0.0D, 0.02D, 0.0D);
             }
         }
@@ -233,7 +235,7 @@ public final class WardenAmethystBlocks {
         }
         SEATS.add(seat);
         if (player instanceof net.minecraft.server.level.ServerPlayer sp) br.com.amethystguardian.boss.ColossusBoss.award(sp, "throne");
-        server.playSound(null, pos, AmethystSounds.THRONE_SIT, SoundSource.BLOCKS, 1.0F, 1.0F);
+        EfeitosConfig.som(server, null, pos, AmethystSounds.THRONE_SIT, SoundSource.BLOCKS, 1.0F, 1.0F, EfeitosConfig.Cat.RITUAL);
         GuardianVfx.ring(server, GuardianVfx.flare(), pos.getX() + 0.5D, pos.getY() + 1.8D, pos.getZ() + 0.5D, 0.6D, 12);
         player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0, true, true, true));
         return InteractionResult.SUCCESS;
@@ -249,7 +251,7 @@ public final class WardenAmethystBlocks {
                 seat.discard();
                 it.remove();
             } else if (seat.level() instanceof ServerLevel s && s.getGameTime() % 20 == 0) {
-                s.sendParticles(GuardianVfx.sparkle(), seat.getX(), seat.getY() + 1.6D, seat.getZ(), 2, 0.3D, 0.2D, 0.3D, 0.0D);
+                EfeitosConfig.particulas(s, GuardianVfx.sparkle(), seat.getX(), seat.getY() + 1.6D, seat.getZ(), 2, 0.3D, 0.2D, 0.3D, 0.0D);
             }
         }
     }
@@ -274,7 +276,7 @@ public final class WardenAmethystBlocks {
         GuardianVfx.shockwave(server, GuardianVfx.flare(), x, y, z, 24, 0.25D);
         GuardianVfx.burst(server, GuardianVfx.shard(), x, y + 0.5D, z, 20, 0.2D);
         GuardianVfx.ring(server, GuardianVfx.rune(), x, pos.getY() + 0.05D, z, 1.4D, 10);
-        server.playSound(null, pos, AmethystSounds.ARCANE_CAST, SoundSource.BLOCKS, 1.0F, 0.8F);
+        EfeitosConfig.som(server, null, pos, AmethystSounds.ARCANE_CAST, SoundSource.BLOCKS, 1.0F, 0.8F, EfeitosConfig.Cat.RITUAL);
         player.sendSystemMessage(Component.literal("§dO altar aceita sua oferenda: §fForça II §de §fRegeneração§d por 60 s."));
         return InteractionResult.SUCCESS;
     }

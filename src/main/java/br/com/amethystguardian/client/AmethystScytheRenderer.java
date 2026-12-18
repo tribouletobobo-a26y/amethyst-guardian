@@ -12,6 +12,6 @@ import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 public final class AmethystScytheRenderer extends GeoItemRenderer<AmethystScytheItem> {
     public AmethystScytheRenderer() {
         super((AmethystScytheItem) AmethystScytheItem.AMETHYST_SCYTHE);
-        withRenderLayer(new AutoGlowingGeoLayer<>(this));
+        withRenderLayer(new BrilhoGeoLayer<>(this));
     }
 }

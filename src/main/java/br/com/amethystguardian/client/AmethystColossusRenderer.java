@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 public final class AmethystColossusRenderer extends GeoEntityRenderer<AmethystColossusEntity, LivingEntityRenderState> {
     public AmethystColossusRenderer(EntityRendererProvider.Context context) {
         super(context, new AmethystColossusModel());
-        withRenderLayer(new AutoGlowingGeoLayer<>(this));
+        withRenderLayer(new BrilhoGeoLayer<>(this));
         withRenderLayer(new ScytheInHandLayer(context, this));     // a Foice de Ametista (item independente) na mão esquerda
         this.shadowRadius = 1.4F;
     }

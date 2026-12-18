@@ -1,5 +1,7 @@
 package br.com.amethystguardian.entity;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
@@ -48,14 +50,14 @@ public final class AmethystBoltEntity extends ThrowableItemProjectile {
     public void tick() {
         super.tick();
         if (level().isClientSide()) {
-            level().addParticle(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_FLARE,
+            EfeitosConfig.particula(level(), br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_FLARE,
                     getX(), getY(), getZ(), 0.0D, 0.008D, 0.0D);
             if (tickCount % 2 == 0) {
-                level().addParticle(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
+                EfeitosConfig.particula(level(), br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
                         getX(), getY(), getZ(), 0.0D, 0.0D, 0.0D);
             }
             net.minecraft.world.phys.Vec3 back = getDeltaMovement().scale(-0.35D);
-            level().addParticle(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_GLOW,
+            EfeitosConfig.particula(level(), br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_GLOW,
                     getX() + back.x, getY() + back.y, getZ() + back.z, 0.0D, 0.0D, 0.0D);
         }
         // Teleguiamento suave: corrige a trajetória em direção ao alvo, sem mudar a velocidade.
@@ -108,15 +110,15 @@ public final class AmethystBoltEntity extends ThrowableItemProjectile {
         if (level().isClientSide()) return;
 
         if (level() instanceof ServerLevel server) {
-            server.sendParticles(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_FLARE,
+            EfeitosConfig.particulas(server, br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_FLARE,
                     getX(), getY(), getZ(), 5, 0.12D, 0.12D, 0.12D, 0.025D);
-            server.sendParticles(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SHARD,
+            EfeitosConfig.particulas(server, br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SHARD,
                     getX(), getY(), getZ(), 9, 0.20D, 0.20D, 0.20D, 0.09D);
-            server.sendParticles(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
+            EfeitosConfig.particulas(server, br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
                     getX(), getY(), getZ(), 7, 0.16D, 0.16D, 0.16D, 0.025D);
         }
-        level().playSound(null, getX(), getY(), getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.55F, 1.55F);
+        EfeitosConfig.som(level(), null, getX(), getY(), getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.55F, 1.55F, EfeitosConfig.Cat.ARMAS);
         discard();
     }
 }

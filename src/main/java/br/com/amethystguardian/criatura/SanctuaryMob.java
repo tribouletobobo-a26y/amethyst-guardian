@@ -33,6 +33,25 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
         return ferido;
     }
 
+    private boolean configAplicado;
+    /** (1.9.12) vida e dano pelo config/amethystguardian.json, uma vez por criatura (o modificador fica salvo nela) */
+    private void aplicarConfig() {
+        configAplicado = true;
+        var cfg = br.com.amethystguardian.config.ServerConfig.ATUAL;
+        var id = net.minecraft.resources.Identifier.fromNamespaceAndPath("amethystguardian", "config");
+        var vida = this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (vida != null && vida.getModifier(id) == null && cfg.vidaCriaturas != 100) {
+            boolean cheio = this.getHealth() >= this.getMaxHealth() - 0.01F;
+            vida.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, cfg.vidaCriaturas / 100.0D - 1.0D,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+            if (cheio) this.setHealth(this.getMaxHealth());
+        }
+        var dano = this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        if (dano != null && dano.getModifier(id) == null && cfg.danoCriaturas != 100)
+            dano.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, cfg.danoCriaturas / 100.0D - 1.0D,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+    }
+
     /** Desempenho (1.9.9): sem jogador a até 48 blocos (e sem alvo), a criatura "dorme": a IA para até alguém chegar.
      *  O santuário tem dezenas de criaturas e quase todas ficam longe do jogador. */
     private boolean dormente;
@@ -40,7 +59,8 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
 
     private void verificarSono() {
         if ((this.tickCount + this.getId()) % 20 != 0) return;
-        boolean longe = this.getTarget() == null && this.level().getNearestPlayer(this, 48.0D) == null;
+        var cfg = br.com.amethystguardian.config.ServerConfig.ATUAL;
+        boolean longe = cfg.criaturasDormem && this.getTarget() == null && this.level().getNearestPlayer(this, cfg.raioSono) == null;
         dormente = longe;
         if (longe != this.isNoAi()) this.setNoAi(longe);          // compara com o que está salvo (vale depois de recarregar o mundo)
     }
@@ -48,7 +68,10 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
     /** Cada golpe corpo a corpo que acerta toca a animação de ataque; a GeckoLib sincroniza com o cliente. */
     @Override
     public void tick() {
-        if (!this.level().isClientSide()) verificarSono();
+        if (!this.level().isClientSide()) { if (!configAplicado) aplicarConfig(); verificarSono(); }
+        else if (br.com.amethystguardian.config.EfeitosConfig.CLIENTE.aura && this.random.nextInt(14) == 0 && !this.isNoAi())
+            this.level().addParticle(net.minecraft.core.particles.ParticleTypes.WAX_OFF,                    // gráficos Fabuloso: brilhos em volta
+                    this.getRandomX(0.6D), this.getRandomY(), this.getRandomZ(0.6D), 0.0D, 0.02D, 0.0D);
         super.tick();
         if (!this.level().isClientSide()) {
             int golpe = this.getLastHurtMobTimestamp();
@@ -73,4 +96,11 @@ public abstract class SanctuaryMob extends Monster implements GeoEntity {
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() { return geoCache; }
+
+    /** (1.9.12) cada jogador ouve esta criatura com o volume da categoria dele (Configurações → Sons). */
+    @Override
+    public void playSound(net.minecraft.sounds.SoundEvent som, float volume, float tom) {
+        if (!this.isSilent()) br.com.amethystguardian.config.EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                som, this.getSoundSource(), volume, tom, br.com.amethystguardian.config.EfeitosConfig.Cat.CRIATURAS);
+    }
 }

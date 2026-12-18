@@ -11,7 +11,7 @@ import net.minecraft.world.entity.Mob;
 public final class SanctuaryCreatureRenderer<T extends Mob & GeoEntity> extends GeoEntityRenderer<T, LivingEntityRenderState> {
     public SanctuaryCreatureRenderer(EntityRendererProvider.Context context, String nome, float sombra) {
         super(context, new SanctuaryCreatureModel<>(nome));
-        withRenderLayer(new AutoGlowingGeoLayer<>(this));
+        withRenderLayer(new BrilhoGeoLayer<>(this));
         this.shadowRadius = sombra;
     }
 }

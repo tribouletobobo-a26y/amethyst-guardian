@@ -1,5 +1,7 @@
 package br.com.amethystguardian.item;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -39,25 +41,26 @@ public class SanctuaryCompassItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
-        sp.getCooldowns().addCooldown(stack, 60);
+        int espera = br.com.amethystguardian.config.ServerConfig.ATUAL.esperaBussola * 20;
+        if (espera > 0) sp.getCooldowns().addCooldown(stack, espera);
         if (level.dimension() != Level.OVERWORLD) {
             sp.sendSystemMessage(Component.translatable("item.amethystguardian.sanctuary_compass.dimensao").withStyle(ChatFormatting.LIGHT_PURPLE), true);
             return InteractionResult.SUCCESS;
         }
         var holder = sl.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(SANTUARIO);
         if (holder.isEmpty()) return InteractionResult.SUCCESS;
-        var achado = sl.getChunkSource().getGenerator().findNearestMapStructure(sl, HolderSet.direct(holder.get()), player.blockPosition(), 100, false);
+        var achado = sl.getChunkSource().getGenerator().findNearestMapStructure(sl, HolderSet.direct(holder.get()), player.blockPosition(), br.com.amethystguardian.config.ServerConfig.ATUAL.buscaBussola, false);
         if (achado == null) {
             stack.remove(DataComponents.LODESTONE_TRACKER);
             sp.sendSystemMessage(Component.translatable("item.amethystguardian.sanctuary_compass.nada").withStyle(ChatFormatting.LIGHT_PURPLE), true);
-            level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1.0F, 0.6F);
+            EfeitosConfig.som(level, null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1.0F, 0.6F, EfeitosConfig.Cat.ARMAS);
             return InteractionResult.SUCCESS;
         }
         BlockPos alvo = achado.getFirst();
         stack.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(level.dimension(), alvo)), false));
         int dist = (int) Math.sqrt(player.blockPosition().distSqr(new BlockPos(alvo.getX(), player.getBlockY(), alvo.getZ())));
         sp.sendSystemMessage(Component.translatable("item.amethystguardian.sanctuary_compass.achou", dist).withStyle(ChatFormatting.LIGHT_PURPLE), true);
-        level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0F, 1.2F);
+        EfeitosConfig.som(level, null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0F, 1.2F, EfeitosConfig.Cat.ARMAS);
         return InteractionResult.SUCCESS;
     }
 }

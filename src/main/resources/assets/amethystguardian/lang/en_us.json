@@ -195,5 +195,6 @@
   "advancements.amethystguardian.sanctuary_guardian.title": "Under the Hammer",
   "advancements.amethystguardian.sanctuary_guardian.description": "Defeat a Geode Guardian",
   "advancements.amethystguardian.sanctuary_hunter.title": "Sanctuary Hunter",
-  "advancements.amethystguardian.sanctuary_hunter.description": "Defeat every creature of the Geode Sanctuary"
+  "advancements.amethystguardian.sanctuary_hunter.description": "Defeat every creature of the Geode Sanctuary",
+  "key.amethystguardian.open_config": "Open Amethyst Guardian settings"
 }

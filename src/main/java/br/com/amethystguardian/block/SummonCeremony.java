@@ -1,5 +1,7 @@
 package br.com.amethystguardian.block;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import br.com.amethystguardian.AmethystGuardianFabric;
 import br.com.amethystguardian.entity.AmethystGuardianEntity;
 import br.com.amethystguardian.entity.GuardianVfx;
@@ -47,7 +49,7 @@ public final class SummonCeremony {
     public static void start(ServerLevel level, BlockPos pos, ServerPlayer player) {
         if (isActive(pos)) return;
         ACTIVE.add(new SummonCeremony(level, pos, player));
-        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.4F, 0.6F);
+        EfeitosConfig.som(level, null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.4F, 0.6F, EfeitosConfig.Cat.RITUAL);
         player.sendSystemMessage(Component.literal("§dO altar desperta... a Essência de Cristal começa a brilhar."));
     }
 
@@ -82,7 +84,7 @@ public final class SummonCeremony {
         if (tick >= 35 && tick % 3 == 0) GuardianVfx.burst(level, GuardianVfx.shard(), cx, cy + 1.0D, cz, 3 + tick / 12, 0.1D);
 
         if (tick % 10 == 0) {
-            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, (float) (0.5D + p * 1.3D));
+            EfeitosConfig.som(level, null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, (float) (0.5D + p * 1.3D), EfeitosConfig.Cat.RITUAL);
         }
 
         tick++;
@@ -114,8 +116,8 @@ public final class SummonCeremony {
         GuardianVfx.spikes(level, cx, cy, cz, 2.3D, 14, 2.4D);
         GuardianVfx.column(level, GuardianVfx.glow(), cx, cy + 0.2D, cz, 6.0D, 16, 0.2D);
         GuardianVfx.ring(level, GuardianVfx.flare(), cx, cy + 0.1D, cz, 2.6D, 32);
-        level.playSound(null, pos, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.6F, 0.7F);
-        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.6F, 0.6F);
+        EfeitosConfig.som(level, null, pos, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.6F, 0.7F, EfeitosConfig.Cat.RITUAL);
+        EfeitosConfig.som(level, null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.6F, 0.6F, EfeitosConfig.Cat.RITUAL);
         player.sendSystemMessage(Component.literal("§dA Essência de Cristal despertou! Seu Amethyst Guardian foi invocado."));
     }
 }

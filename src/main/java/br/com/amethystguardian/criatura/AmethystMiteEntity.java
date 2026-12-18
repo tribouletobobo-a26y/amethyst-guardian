@@ -1,5 +1,7 @@
 package br.com.amethystguardian.criatura;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -34,7 +36,7 @@ public class AmethystMiteEntity extends SanctuaryMob {
                 .add(Attributes.MOVEMENT_SPEED, 0.3D).add(Attributes.FOLLOW_RANGE, 20.0D);
     }
 
-    void marcarInvocada() { this.vida = 600 + this.getRandom().nextInt(100); this.xpReward = 0; }
+    void marcarInvocada() { this.vida = br.com.amethystguardian.config.ServerConfig.ATUAL.tracasSomem ? 600 + this.getRandom().nextInt(100) : -1; this.xpReward = 0; }
 
     @Override
     protected void registerGoals() {
@@ -50,7 +52,7 @@ public class AmethystMiteEntity extends SanctuaryMob {
     public void tick() {
         super.tick();
         if (vida > 0 && --vida == 0 && this.level() instanceof ServerLevel sl) {
-            sl.sendParticles(ParticleTypes.WAX_OFF, getX(), getY() + 0.2, getZ(), 8, 0.2, 0.15, 0.2, 0.02);
+            EfeitosConfig.particulas(sl, ParticleTypes.WAX_OFF, getX(), getY() + 0.2, getZ(), 8, 0.2, 0.15, 0.2, 0.02);
             this.playSound(SoundEvents.AMETHYST_CLUSTER_BREAK, 0.6F, 1.6F);
             this.discard();
         }

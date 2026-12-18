@@ -1,6 +1,8 @@
 
 package br.com.amethystguardian.entity;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import com.geckolib.animatable.GeoEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -381,8 +383,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
             magicChargeTicks = 18;
             this.lookAt(target, 30.0F, 30.0F);
             this.triggerAnim("attack", "magic_attack");
-            this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.42F, 0.78F);
+            EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.42F, 0.78F, EfeitosConfig.Cat.GUARDIAO);
         }
     }
 
@@ -418,34 +420,34 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
 
         // Brilho no cristal da testa e pulso da gema do peito.
         if (this.tickCount % (23 * div) == 0) {
-            level.addParticle(FLARE, this.getX() + fx * 0.20D + (this.random.nextDouble() - 0.5D) * 0.16D,
+            EfeitosConfig.particula(level, FLARE, this.getX() + fx * 0.20D + (this.random.nextDouble() - 0.5D) * 0.16D,
                     this.getY() + 0.92D + this.random.nextDouble() * 0.2D,
                     this.getZ() + fz * 0.20D + (this.random.nextDouble() - 0.5D) * 0.16D, 0.0D, 0.004D, 0.0D);
         }
         if (this.tickCount % (40 * div) == 0) {
-            level.addParticle(GLOW, this.getX() + fx * 0.30D, this.getY() + 0.36D, this.getZ() + fz * 0.30D,
+            EfeitosConfig.particula(level, GLOW, this.getX() + fx * 0.30D, this.getY() + 0.36D, this.getZ() + fz * 0.30D,
                     fx * 0.01D, 0.008D, fz * 0.01D);
         }
         // Poeira de cristal nas pontas das asas ao voar.
         if (airborne && this.tickCount % (3 * div) == 0) {
             double side = this.random.nextBoolean() ? 1.0D : -1.0D;
-            level.addParticle(SPARK, this.getX() + sx * side * (0.50D + this.random.nextDouble() * 0.28D) - fx * 0.10D,
+            EfeitosConfig.particula(level, SPARK, this.getX() + sx * side * (0.50D + this.random.nextDouble() * 0.28D) - fx * 0.10D,
                     this.getY() + 0.66D + this.random.nextDouble() * 0.22D,
                     this.getZ() + sz * side * (0.50D + this.random.nextDouble() * 0.28D) - fz * 0.10D, 0.0D, -0.012D, 0.0D);
         }
         // Rastro de fragmentos da ponta da cauda em movimento.
         if (speedSq > 0.004D && this.tickCount % (4 * div) == 0) {
-            level.addParticle(SHARD, this.getX() - fx * 0.52D, this.getY() + 0.42D, this.getZ() - fz * 0.52D,
+            EfeitosConfig.particula(level, SHARD, this.getX() - fx * 0.52D, this.getY() + 0.42D, this.getZ() - fz * 0.52D,
                     -fx * 0.010D, 0.006D, -fz * 0.010D);
         }
         // Pouso: explosão de fragmentos + anel de runa.
         if (this.onGround() && !wasOnGroundClient) {
             for (int i = 0; i < 6 + 2 * vfx; i++) {
                 double a = this.random.nextDouble() * Math.PI * 2.0D;
-                level.addParticle(SHARD, this.getX(), this.getY() + 0.05D, this.getZ(),
+                EfeitosConfig.particula(level, SHARD, this.getX(), this.getY() + 0.05D, this.getZ(),
                         Math.cos(a) * 0.04D, 0.02D, Math.sin(a) * 0.04D);
             }
-            level.addParticle(RUNE, this.getX(), this.getY() + 0.05D, this.getZ(), 0.0D, 0.0D, 0.0D);
+            EfeitosConfig.particula(level, RUNE, this.getX(), this.getY() + 0.05D, this.getZ(), 0.0D, 0.0D, 0.0D);
         }
         wasOnGroundClient = this.onGround();
 
@@ -455,37 +457,37 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
             // Dois cristais orbitando o Guardião enquanto o escudo do dono está armado.
             for (int k = 0; k < 2; k++) {
                 double a = t + k * Math.PI;
-                level.addParticle(FLARE, this.getX() + Math.cos(a) * 0.75D, this.getY() + 0.55D + Math.sin(t * 1.7D + k) * 0.15D,
+                EfeitosConfig.particula(level, FLARE, this.getX() + Math.cos(a) * 0.75D, this.getY() + 0.55D + Math.sin(t * 1.7D + k) * 0.15D,
                         this.getZ() + Math.sin(a) * 0.75D, 0.0D, 0.0D, 0.0D);
             }
         }
         if ((flags & FX_AURA) != 0) {
             if (this.tickCount % (6 * div) == 0) {
-                level.addParticle(RUNE, this.getX(), this.getY() + 0.06D, this.getZ(), 0.0D, 0.0D, 0.0D);
+                EfeitosConfig.particula(level, RUNE, this.getX(), this.getY() + 0.06D, this.getZ(), 0.0D, 0.0D, 0.0D);
             }
             if (this.tickCount % (2 * div) == 0) {
                 double a = this.random.nextDouble() * Math.PI * 2.0D;
-                level.addParticle(SPARK, this.getX() + Math.cos(a) * 0.6D, this.getY() + 0.1D, this.getZ() + Math.sin(a) * 0.6D,
+                EfeitosConfig.particula(level, SPARK, this.getX() + Math.cos(a) * 0.6D, this.getY() + 0.1D, this.getZ() + Math.sin(a) * 0.6D,
                         0.0D, 0.05D, 0.0D);
             }
         }
         if ((flags & FX_STORM) != 0) {
             // Coluna de luz subindo da cabeça enquanto canaliza a tempestade.
             if (this.tickCount % div == 0) {
-                level.addParticle(GLOW, this.getX() + (this.random.nextDouble() - 0.5D) * 0.2D, this.getY() + 1.0D,
+                EfeitosConfig.particula(level, GLOW, this.getX() + (this.random.nextDouble() - 0.5D) * 0.2D, this.getY() + 1.0D,
                         this.getZ() + (this.random.nextDouble() - 0.5D) * 0.2D, 0.0D, 0.12D, 0.0D);
                 double a = t * 2.0D;
-                level.addParticle(FLARE, this.getX() + Math.cos(a) * 0.5D, this.getY() + 1.2D + (this.tickCount % 20) * 0.04D,
+                EfeitosConfig.particula(level, FLARE, this.getX() + Math.cos(a) * 0.5D, this.getY() + 1.2D + (this.tickCount % 20) * 0.04D,
                         this.getZ() + Math.sin(a) * 0.5D, 0.0D, 0.03D, 0.0D);
             }
         }
         if ((flags & FX_HEAL) != 0 && this.tickCount % (3 * div) == 0) {
-            level.addParticle(SPARK, this.getX() + (this.random.nextDouble() - 0.5D) * 0.7D, this.getY() + 0.2D,
+            EfeitosConfig.particula(level, SPARK, this.getX() + (this.random.nextDouble() - 0.5D) * 0.7D, this.getY() + 0.2D,
                     this.getZ() + (this.random.nextDouble() - 0.5D) * 0.7D, 0.0D, 0.06D, 0.0D);
         }
         if ((flags & FX_COMBAT) != 0 && vfx > 0 && this.tickCount % 4 == 0) {
             // Em combate os olhos/gema ficam "carregados": faíscas curtas à frente.
-            level.addParticle(SPARK, this.getX() + fx * 0.42D, this.getY() + 0.66D, this.getZ() + fz * 0.42D,
+            EfeitosConfig.particula(level, SPARK, this.getX() + fx * 0.42D, this.getY() + 0.66D, this.getZ() + fz * 0.42D,
                     fx * 0.02D, 0.01D, fz * 0.02D);
         }
     }
@@ -519,20 +521,20 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         // Mini explosão discreta: poucos fragmentos e brilhos próximos ao corpo,
         // sem nuvem grande nem rastro persistente.
         double centerY = owner.getY() + owner.getBbHeight() * 0.52D;
-        server.sendParticles(
+        EfeitosConfig.particulas(server, 
                 br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SHARD,
                 owner.getX(), centerY, owner.getZ(),
                 6, 0.34D, 0.42D, 0.34D, 0.035D
         );
-        server.sendParticles(
+        EfeitosConfig.particulas(server, 
                 br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
                 owner.getX(), centerY, owner.getZ(),
                 7, 0.30D, 0.38D, 0.30D, 0.012D
         );
 
-        this.level().playSound(null, owner.getX(), owner.getY(), owner.getZ(),
+        EfeitosConfig.som(this.level(), null, owner.getX(), owner.getY(), owner.getZ(),
                 SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS,
-                0.75F, chargesLeft == 0 ? 0.70F : 1.30F);
+                0.75F, chargesLeft == 0 ? 0.70F : 1.30F, EfeitosConfig.Cat.GUARDIAO);
     }
 
     private boolean isValidAmethystTarget(LivingEntity target) {
@@ -557,14 +559,14 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         double mouthZ = mouth.z;
 
         if (this.level() instanceof ServerLevel server) {
-            server.sendParticles(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
+            EfeitosConfig.particulas(server, br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
                     mouthX, mouthY, mouthZ, 3, 0.045D, 0.045D, 0.045D, 0.006D);
             if (this.tickCount % 3 == 0) {
-                server.sendParticles(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_FLARE,
+                EfeitosConfig.particulas(server, br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_FLARE,
                         mouthX, mouthY, mouthZ, 1, 0.012D, 0.012D, 0.012D, 0.0D);
             }
             if (this.tickCount % 4 == 0) {
-                server.sendParticles(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SHARD,
+                EfeitosConfig.particulas(server, br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SHARD,
                         mouthX, mouthY, mouthZ, 1, 0.025D, 0.025D, 0.025D, 0.015D);
             }
         }
@@ -586,11 +588,11 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         bolt.shoot(aimPoint.x - mouthX, aimPoint.y - mouthY, aimPoint.z - mouthZ, 1.48F, 0.05F);
         if (!server.addFreshEntity(bolt)) return;
 
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.68F, 1.32F);
-        server.sendParticles(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SHARD,
+        EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.68F, 1.32F, EfeitosConfig.Cat.GUARDIAO);
+        EfeitosConfig.particulas(server, br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SHARD,
                 mouthX, mouthY, mouthZ, 7, 0.10D, 0.10D, 0.10D, 0.035D);
-        server.sendParticles(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_FLARE,
+        EfeitosConfig.particulas(server, br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_FLARE,
                 mouthX, mouthY, mouthZ, 2, 0.045D, 0.045D, 0.045D, 0.01D);
     }
 
@@ -641,10 +643,10 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
                     addGuardianXp(12);
                     this.heal(4.0F);
                     this.triggerAnim("attack", "happy");
-                    this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                            SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.8F, 1.4F);
+                    EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                            SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.8F, 1.4F, EfeitosConfig.Cat.GUARDIAO);
                     if (this.level() instanceof ServerLevel server) {
-                        server.sendParticles(br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
+                        EfeitosConfig.particulas(server, br.com.amethystguardian.AmethystGuardianFabric.AMETHYST_SPARKLE,
                                 this.getX(), this.getY() + 0.7D, this.getZ(), 8, 0.3D, 0.3D, 0.3D, 0.02D);
                     }
                 }
@@ -788,8 +790,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         if (this.level().isClientSide() || !canUpgradeSkill(slot)) return false;
         this.entityData.set(SKILL_RANKS, GuardianSkills.withRank(getSkillRanksPacked(), slot, getSkillRank(slot) + 1));
         syncSkillHudToOwner();
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.7F, 1.6F);
+        EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.7F, 1.6F, EfeitosConfig.Cat.GUARDIAO);
         return true;
     }
     /** Devolve todos os pontos gastos (gratuito). */
@@ -870,8 +872,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
     private void onLevelUp(int oldLevel, int newLevel) {
         this.setHealth(Math.min(this.getMaxHealth(), this.getHealth() + this.getMaxHealth() * 0.25F));
         this.triggerAnim("attack", "levelup");
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                SoundEvents.PLAYER_LEVELUP, SoundSource.NEUTRAL, 0.8F, 1.25F);
+        EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                SoundEvents.PLAYER_LEVELUP, SoundSource.NEUTRAL, 0.8F, 1.25F, EfeitosConfig.Cat.GUARDIAO);
         if (this.level() instanceof ServerLevel server) {
             GuardianVfx.ring(server, GuardianVfx.rune(), this.getX(), this.getY() + 0.1D, this.getZ(), 1.2D, 16);
             GuardianVfx.spiral(server, GuardianVfx.flare(), this.getX(), this.getY(), this.getZ(), 0.9D, 2.6D, 2.0D, 26, 0.0D);
@@ -1185,8 +1187,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         GuardianVfx.shockwave(server, GuardianVfx.glow(), x, y + 0.5D, z, 16, 0.32D);
         GuardianVfx.spikes(server, x, y, z, radius * 0.85D, 12, 1.6D);
         GuardianVfx.burst(server, GuardianVfx.sparkle(), x, y + 0.7D, z, 22, 0.35D);
-        this.level().playSound(null, x, y, z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.NEUTRAL, 1.1F, 0.7F);
-        this.level().playSound(null, x, y, z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0F, 0.55F);
+        EfeitosConfig.som(this.level(), null, x, y, z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.NEUTRAL, 1.1F, 0.7F, EfeitosConfig.Cat.GUARDIAO);
+        EfeitosConfig.som(this.level(), null, x, y, z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0F, 0.55F, EfeitosConfig.Cat.GUARDIAO);
         return true;
     }
 
@@ -1195,8 +1197,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         burstDelay = 6;                        // espera a boca carregar na animação
         burstScale = 0.55F + 0.07F * rank;     // fração do dano do projétil por tiro
         burstAi = ai;
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.8F, 0.9F);
+        EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.8F, 0.9F, EfeitosConfig.Cat.GUARDIAO);
         return true;
     }
 
@@ -1236,8 +1238,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         server.addFreshEntity(bolt);
         GuardianVfx.burst(server, GuardianVfx.shard(), mouth.x, mouth.y, mouth.z, 4, 0.12D);
         GuardianVfx.burst(server, GuardianVfx.flare(), mouth.x, mouth.y, mouth.z, 2, 0.05D);
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.6F, 1.5F + this.random.nextFloat() * 0.3F);
+        EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.6F, 1.5F + this.random.nextFloat() * 0.3F, EfeitosConfig.Cat.GUARDIAO);
     }
 
     private boolean castDash(Player owner, int rank, boolean ai) {
@@ -1271,8 +1273,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
             GuardianVfx.burst(server, GuardianVfx.flare(), this.getX(), this.getY() + 0.5D, this.getZ(), 10, 0.2D);
             GuardianVfx.ring(server, GuardianVfx.rune(), this.getX(), this.getY() + 0.1D, this.getZ(), 0.9D, 10);
         }
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.NEUTRAL, 0.9F, 1.3F);
+        EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.NEUTRAL, 0.9F, 1.3F, EfeitosConfig.Cat.GUARDIAO);
         return true;
     }
 
@@ -1298,16 +1300,16 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
                 t.push(dashDir.x * 0.9D, 0.3D, dashDir.z * 0.9D);
                 GuardianVfx.burst(server, GuardianVfx.shard(), t.getX(), t.getY() + t.getBbHeight() * 0.5D, t.getZ(), 10, 0.2D);
                 GuardianVfx.burst(server, GuardianVfx.flare(), t.getX(), t.getY() + t.getBbHeight() * 0.5D, t.getZ(), 3, 0.05D);
-                this.level().playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.AMETHYST_CLUSTER_BREAK,
-                        SoundSource.NEUTRAL, 0.8F, 1.4F);
+                EfeitosConfig.som(this.level(), null, t.getX(), t.getY(), t.getZ(), SoundEvents.AMETHYST_CLUSTER_BREAK,
+                        SoundSource.NEUTRAL, 0.8F, 1.4F, EfeitosConfig.Cat.GUARDIAO);
             }
             // Rastro: fita luminosa atrás do corpo.
             for (int i = 0; i < 3; i++) {
-                server.sendParticles(GuardianVfx.flare(), this.getX() - dashDir.x * (0.4D + i * 0.45D),
+                EfeitosConfig.particulas(server, GuardianVfx.flare(), this.getX() - dashDir.x * (0.4D + i * 0.45D),
                         this.getY() + 0.55D - dashDir.y * (0.4D + i * 0.45D), this.getZ() - dashDir.z * (0.4D + i * 0.45D),
                         1, 0.04D, 0.04D, 0.04D, 0.0D);
             }
-            server.sendParticles(GuardianVfx.shard(), this.getX(), this.getY() + 0.5D, this.getZ(), 1, 0.2D, 0.2D, 0.2D, 0.02D);
+            EfeitosConfig.particulas(server, GuardianVfx.shard(), this.getX(), this.getY() + 0.5D, this.getZ(), 1, 0.2D, 0.2D, 0.2D, 0.02D);
         }
         if (this.horizontalCollision) dashTicks = 0;
         if (dashTicks <= 0) {
@@ -1330,8 +1332,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         if (rank >= 5) owner.removeEffect(MobEffects.WITHER);
         this.heal(amount * 1.5F);
         healTicks = 50;
-        this.level().playSound(null, owner.getX(), owner.getY(), owner.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.7F);
+        EfeitosConfig.som(this.level(), null, owner.getX(), owner.getY(), owner.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.7F, EfeitosConfig.Cat.GUARDIAO);
         if (this.level() instanceof ServerLevel server) {
             GuardianVfx.burst(server, GuardianVfx.flare(), owner.getX(), owner.getY() + 1.0D, owner.getZ(), 14, 0.12D);
             GuardianVfx.ring(server, GuardianVfx.rune(), owner.getX(), owner.getY() + 0.1D, owner.getZ(), 1.2D, 14);
@@ -1347,7 +1349,7 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         double phase = (50 - healTicks) * 0.35D;
         GuardianVfx.spiral(server, GuardianVfx.sparkle(), owner.getX(), owner.getY() + 0.05D, owner.getZ(),
                 0.75D, 1.9D, 1.25D, 9, phase);
-        server.sendParticles(GuardianVfx.glow(), this.getX(), this.getY() + 0.7D, this.getZ(), 1, 0.25D, 0.15D, 0.25D, 0.01D);
+        EfeitosConfig.particulas(server, GuardianVfx.glow(), this.getX(), this.getY() + 0.7D, this.getZ(), 1, 0.25D, 0.15D, 0.25D, 0.01D);
     }
 
     private boolean castStorm(Player owner, int rank, boolean ai) {
@@ -1365,8 +1367,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         stormTicks = 80 + 10 * rank;
         stormRank = rank;
         this.navigation.stop();
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0F, 0.5F);
+        EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0F, 0.5F, EfeitosConfig.Cat.GUARDIAO);
         return true;
     }
 
@@ -1417,7 +1419,7 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
             }
             double y = stormCenter.y;
             for (int h = 6; h >= 0; h--) {
-                server.sendParticles(GuardianVfx.shard(), x, y + h * 0.85D, z, 0, 0.0D, -1.0D, 0.0D, 0.25D);
+                EfeitosConfig.particulas(server, GuardianVfx.shard(), x, y + h * 0.85D, z, 0, 0.0D, -1.0D, 0.0D, 0.25D);
             }
             GuardianVfx.burst(server, GuardianVfx.flare(), x, y + 0.2D, z, 4, 0.1D);
             GuardianVfx.shockwave(server, GuardianVfx.glow(), x, y + 0.15D, z, 8, 0.18D);
@@ -1425,8 +1427,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
                     new AABB(x - 1.6D, y - 1.0D, z - 1.6D, x + 1.6D, y + 2.6D, z + 1.6D), this::isSkillTarget)) {
                 dealSkillDamage(t, dmg);
             }
-            this.level().playSound(null, x, y, z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.NEUTRAL, 0.6F,
-                    0.9F + this.random.nextFloat() * 0.5F);
+            EfeitosConfig.som(this.level(), null, x, y, z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.NEUTRAL, 0.6F,
+                    0.9F + this.random.nextFloat() * 0.5F, EfeitosConfig.Cat.GUARDIAO);
         }
     }
 
@@ -1443,8 +1445,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
             GuardianVfx.spiral(server, GuardianVfx.flare(), owner.getX(), owner.getY(), owner.getZ(), 1.0D, 2.2D, 1.5D, 18, 0.0D);
             GuardianVfx.shockwave(server, GuardianVfx.glow(), owner.getX(), owner.getY() + 0.9D, owner.getZ(), 14, 0.2D);
         }
-        this.level().playSound(null, owner.getX(), owner.getY(), owner.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.2F);
+        EfeitosConfig.som(this.level(), null, owner.getX(), owner.getY(), owner.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.2F, EfeitosConfig.Cat.GUARDIAO);
         syncShieldHud(owner);
         return true;
     }
@@ -1479,8 +1481,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
             GuardianVfx.ring(server, GuardianVfx.rune(), owner.getX(), owner.getY() + 0.1D, owner.getZ(), 1.6D, 18);
             GuardianVfx.column(server, GuardianVfx.glow(), owner.getX(), owner.getY(), owner.getZ(), 2.6D, 8, 0.2D);
         }
-        this.level().playSound(null, owner.getX(), owner.getY(), owner.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 0.8F);
+        EfeitosConfig.som(this.level(), null, owner.getX(), owner.getY(), owner.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 0.8F, EfeitosConfig.Cat.GUARDIAO);
         return true;
     }
 
@@ -1490,9 +1492,9 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         if (!(this.level() instanceof ServerLevel server) || auraTicks % 6 != 0) return;
         if (this.getOwner() instanceof Player owner) {
             double a = auraTicks * 0.25D;
-            server.sendParticles(GuardianVfx.sparkle(), owner.getX() + Math.cos(a) * 0.7D, owner.getY() + 0.2D,
+            EfeitosConfig.particulas(server, GuardianVfx.sparkle(), owner.getX() + Math.cos(a) * 0.7D, owner.getY() + 0.2D,
                     owner.getZ() + Math.sin(a) * 0.7D, 0, 0.0D, 1.0D, 0.0D, 0.08D);
-            server.sendParticles(GuardianVfx.sparkle(), owner.getX() - Math.cos(a) * 0.7D, owner.getY() + 0.2D,
+            EfeitosConfig.particulas(server, GuardianVfx.sparkle(), owner.getX() - Math.cos(a) * 0.7D, owner.getY() + 0.2D,
                     owner.getZ() - Math.sin(a) * 0.7D, 0, 0.0D, 1.0D, 0.0D, 0.08D);
         }
     }
@@ -1650,5 +1652,12 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.geoCache;
+    }
+
+    /** (1.9.12) cada jogador ouve esta criatura com o volume da categoria dele (Configurações → Sons). */
+    @Override
+    public void playSound(net.minecraft.sounds.SoundEvent som, float volume, float tom) {
+        if (!this.isSilent()) br.com.amethystguardian.config.EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                som, this.getSoundSource(), volume, tom, br.com.amethystguardian.config.EfeitosConfig.Cat.GUARDIAO);
     }
 }

@@ -1,5 +1,7 @@
 package br.com.amethystguardian.criatura;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -177,7 +179,7 @@ public class GeodeGolemEntity extends SanctuaryMob {
             playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.6F, 0.6F);
             for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(1.9D, 1.5D, 1.9D), this::valido)) {
                 double dist = Math.sqrt(e.distanceToSqr(c.x, getY(), c.z));
-                e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), dist < 1.3D ? 14.0F : 7.0F);
+                e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), br.com.amethystguardian.config.ServerConfig.danoCriatura(dist < 1.3D ? 14.0F : 7.0F));
                 e.push(0, 0.3D, 0);
                 sincronizar(e);
             }
@@ -191,12 +193,12 @@ public class GeodeGolemEntity extends SanctuaryMob {
                 Vec3 d = e.position().subtract(position()).multiply(1, 0, 1);
                 if (d.length() - e.getBbWidth() * 0.5D > 3.2D) continue;
                 acertados.add(e);
-                e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), 8.0F);
+                e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), br.com.amethystguardian.config.ServerConfig.danoCriatura(8.0F));
                 if (d.lengthSqr() > 1.0E-4) d = d.normalize().scale(1.0D);
                 e.push(d.x, 0.35D, d.z);
                 sincronizar(e);
             }
-            if (golpe % 2 == 0) sl.sendParticles(ParticleTypes.SWEEP_ATTACK, getX(), getY() + 1.0D, getZ(), 2, 1.6, 0.1, 1.6, 0);
+            if (golpe % 2 == 0) EfeitosConfig.particulas(sl, ParticleTypes.SWEEP_ATTACK, getX(), getY() + 1.0D, getZ(), 2, 1.6, 0.1, 1.6, 0);
         }
 
         /** onda do pisão: um anel que cresce; acerta uma vez quem estiver no chão na faixa do anel */
@@ -205,14 +207,14 @@ public class GeodeGolemEntity extends SanctuaryMob {
             for (int i = 0; i < pontos; i++) {
                 double a = Math.PI * 2 * i / pontos;
                 double x = centroOnda.x + Math.cos(a) * raio, z = centroOnda.z + Math.sin(a) * raio;
-                sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()), x, centroOnda.y + 0.1D, z, 1, 0.05, 0.05, 0.05, 0.05);
+                EfeitosConfig.particulas(sl, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()), x, centroOnda.y + 0.1D, z, 1, 0.05, 0.05, 0.05, 0.05);
             }
             for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(raio + 1.0D, 1.5D, raio + 1.0D), this::valido)) {
                 if (acertados.contains(e) || !e.onGround()) continue;
                 double dist = Math.sqrt(e.distanceToSqr(centroOnda.x, e.getY(), centroOnda.z));
                 if (Math.abs(dist - raio) > 0.9D) continue;
                 acertados.add(e);
-                e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), (float) Math.max(4.0D, 10.0D - raio));
+                e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), br.com.amethystguardian.config.ServerConfig.danoCriatura((float) Math.max(4.0D, 10.0D - raio)));
                 Vec3 d = e.position().subtract(centroOnda).multiply(1, 0, 1);
                 if (d.lengthSqr() > 1.0E-4) d = d.normalize().scale(0.4D);
                 e.push(d.x, 0.6D, d.z);
@@ -221,8 +223,8 @@ public class GeodeGolemEntity extends SanctuaryMob {
         }
 
         private void impacto(ServerLevel sl, Vec3 c, int n) {
-            sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()), c.x, getY() + 0.1D, c.z, n, 1.2, 0.1, 1.2, 0.2);
-            sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, sl.getBlockState(net.minecraft.core.BlockPos.containing(c.x, getY() - 0.5D, c.z))), c.x, getY() + 0.1D, c.z, n / 2, 1.0, 0.1, 1.0, 0.2);
+            EfeitosConfig.particulas(sl, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()), c.x, getY() + 0.1D, c.z, n, 1.2, 0.1, 1.2, 0.2);
+            EfeitosConfig.particulas(sl, new BlockParticleOption(ParticleTypes.BLOCK, sl.getBlockState(net.minecraft.core.BlockPos.containing(c.x, getY() - 0.5D, c.z))), c.x, getY() + 0.1D, c.z, n / 2, 1.0, 0.1, 1.0, 0.2);
             playSound(SoundEvents.AMETHYST_BLOCK_BREAK, 1.6F, 0.6F);
         }
     }

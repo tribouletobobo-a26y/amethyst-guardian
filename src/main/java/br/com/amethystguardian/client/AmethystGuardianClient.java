@@ -40,6 +40,7 @@ public final class AmethystGuardianClient implements ClientModInitializer {
     private static KeyMapping toggleFollowKey;
     private static KeyMapping openGrimoireKey;
     private static KeyMapping openAdvancementsKey;
+    private static KeyMapping openConfigKey;
     /** Uma tecla por habilidade (slot 0..4); todas reconfiguráveis em Controles ou no menu do Guardião. */
     private static final KeyMapping[] SKILL_KEYS = new KeyMapping[GuardianSkills.COUNT];
     private static final int[] SKILL_DEFAULT_KEYS = {
@@ -59,6 +60,9 @@ public final class AmethystGuardianClient implements ClientModInitializer {
         if (toggleFollowKey != null) list.add(toggleFollowKey);
         if (openGuardianMenu != null) list.add(openGuardianMenu);
         if (openGuardianInventory != null) list.add(openGuardianInventory);
+        if (openGrimoireKey != null) list.add(openGrimoireKey);
+        if (openAdvancementsKey != null) list.add(openAdvancementsKey);
+        if (openConfigKey != null) list.add(openConfigKey);
         return list;
     }
 
@@ -173,6 +177,12 @@ public final class AmethystGuardianClient implements ClientModInitializer {
                 InputConstants.KEY_J,
                 CATEGORY
         ));
+        openConfigKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.amethystguardian.open_config",
+                InputConstants.Type.KEYBOARD,
+                InputConstants.UNKNOWN.getValue(),
+                CATEGORY
+        ));
         toggleFollowKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.amethystguardian.toggle_follow",
                 InputConstants.Type.KEYBOARD,
@@ -200,6 +210,10 @@ public final class AmethystGuardianClient implements ClientModInitializer {
             GuardianSkillHudState.reset();
             AmethystShieldHudState.reset();
         });
+        // (1.9.12) manda as preferências de partículas/volume ao entrar no mundo
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.JOIN.register((handler, sender, client) ->
+                client.execute(GuardianClientOptions::sincronizar));
+        GuardianClientOptions.sincronizar();
 
         // Integração oficial da Fabric Screen API: sem mixins ou accessors.
         // O botão é adicionado depois da inicialização do menu de pausa.
@@ -222,7 +236,7 @@ public final class AmethystGuardianClient implements ClientModInitializer {
                 int buttonY = Math.max(8, scaledHeight - 34);
                 Button guardianButton = Button.builder(
                         net.minecraft.network.chat.Component.literal("Amethyst Guardian"),
-                        button -> openGuardianScreen(client)
+                        button -> client.gui.setScreen(new ConfigScreen(screen))
                 ).bounds(buttonX, buttonY, buttonWidth, 20).build();
                 Screens.getWidgets(screen).add(guardianButton);
             }
@@ -234,6 +248,7 @@ public final class AmethystGuardianClient implements ClientModInitializer {
             while (openGuardianInventory.consumeClick()) openGuardianInventory(client);
             while (openGrimoireKey.consumeClick()) client.gui.setScreen(new GrimoireScreen());
             while (openAdvancementsKey.consumeClick()) AdvancementShortcut.open(client);
+            while (openConfigKey.consumeClick()) client.gui.setScreen(new ConfigScreen(null));
             while (toggleFollowKey.consumeClick()) ClientPlayNetworking.send(new GuardianSkillPayload(GuardianSkillPayload.TOGGLE_FOLLOW));
             for (int i = 0; i < SKILL_KEYS.length; i++) {
                 while (SKILL_KEYS[i].consumeClick()) ClientPlayNetworking.send(new GuardianSkillPayload(i));
@@ -259,41 +274,29 @@ public final class AmethystGuardianClient implements ClientModInitializer {
         }
     }
 
+    /** Guardião do jogador carregado no cliente, em qualquer distância (ou, se a posse ainda não sincronizou, o domado mais perto). */
+    public static AmethystGuardianEntity guardiaoCarregado(Minecraft client) {
+        if (client.player == null || client.level == null) return null;
+        var perto = java.util.Comparator.<AmethystGuardianEntity>comparingDouble(e -> e.distanceToSqr(client.player));
+        AmethystGuardianEntity meu = client.level.getEntitiesOfClass(AmethystGuardianEntity.class,
+                client.player.getBoundingBox().inflate(4096.0D),
+                e -> e.isAlive() && e.isOwnedBy(client.player)).stream().min(perto).orElse(null);
+        if (meu != null) return meu;
+        return client.level.getEntitiesOfClass(AmethystGuardianEntity.class,
+                client.player.getBoundingBox().inflate(16.0D),
+                e -> e.isAlive() && e.isTame()).stream().min(perto).orElse(null);
+    }
+
+    /** Pede ao servidor a posição salva do Guardião (funciona com o chunk descarregado). */
+    public static void pedirLocalizacao() {
+        try { ClientPlayNetworking.send(new GuardianCommandPayload(-1, 3)); } catch (RuntimeException ignored) { }
+    }
+
+    /** Abre o menu do Guardião se ele estiver carregado (qualquer distância); senão informa onde ele está. */
     private static void openGuardianScreen(Minecraft client) {
         if (client.player == null || client.level == null) return;
-        // Primeiro procura no raio de interação para abrir a interface normalmente.
-        AmethystGuardianEntity nearby = client.level.getEntitiesOfClass(
-                AmethystGuardianEntity.class,
-                client.player.getBoundingBox().inflate(8.0D),
-                entity -> entity.isAlive() && entity.isOwnedBy(client.player)
-        ).stream().min((a, b) -> Double.compare(
-                a.distanceToSqr(client.player), b.distanceToSqr(client.player)
-        )).orElse(null);
-
-        if (nearby != null) {
-            client.gui.setScreen(new AmethystGuardianScreen(nearby));
-            return;
-        }
-
-        // Se estiver longe, procura entre as entidades atualmente carregadas no mundo.
-        AmethystGuardianEntity distant = client.level.getEntitiesOfClass(
-                AmethystGuardianEntity.class,
-                client.player.getBoundingBox().inflate(4096.0D),
-                entity -> entity.isAlive() && entity.isOwnedBy(client.player)
-        ).stream().min((a, b) -> Double.compare(
-                a.distanceToSqr(client.player), b.distanceToSqr(client.player)
-        )).orElse(null);
-
-        if (distant != null) {
-            var pos = distant.blockPosition();
-            String dimension = client.level.dimension().identifier().toString();
-            client.player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                    "§dAmethyst Guardian localizado (entidade carregada): §f" + dimension
-                    + " §7X: " + pos.getX() + " Y: " + pos.getY() + " Z: " + pos.getZ()
-            ));
-        } else {
-            // Consulta o registro persistente do mundo no servidor; funciona mesmo com o chunk descarregado.
-            ClientPlayNetworking.send(new GuardianCommandPayload(-1, 3));
-        }
+        AmethystGuardianEntity g = guardiaoCarregado(client);
+        if (g != null) { client.gui.setScreen(new AmethystGuardianScreen(g)); return; }
+        pedirLocalizacao();
     }
 }

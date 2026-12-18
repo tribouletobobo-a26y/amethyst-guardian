@@ -257,6 +257,13 @@ public final class AmethystGuardianFabric implements ModInitializer {
                 br.com.amethystguardian.network.AmethystShieldHudPayload.CODEC
         );
         PayloadTypeRegistry.serverboundPlay().register(GuardianSkillPayload.TYPE, GuardianSkillPayload.CODEC);
+        // (1.9.12) preferências de gráficos e sons de cada jogador; regras do jogo em config/amethystguardian.json
+        br.com.amethystguardian.config.ServerConfig.carregar();
+        PayloadTypeRegistry.serverboundPlay().register(br.com.amethystguardian.network.PrefsPayload.TYPE, br.com.amethystguardian.network.PrefsPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(br.com.amethystguardian.network.PrefsPayload.TYPE, (payload, context) ->
+                br.com.amethystguardian.config.EfeitosConfig.definir(context.player().getUUID(), payload.particulas(), payload.volumes()));
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
+                br.com.amethystguardian.config.EfeitosConfig.esquecer(handler.getPlayer().getUUID()));
         PayloadTypeRegistry.clientboundPlay().register(GuardianSkillHudPayload.TYPE, GuardianSkillHudPayload.CODEC);
 
         // Habilidades e atalho de seguir/ficar: o servidor localiza o Guardião do jogador (até 64 blocos).

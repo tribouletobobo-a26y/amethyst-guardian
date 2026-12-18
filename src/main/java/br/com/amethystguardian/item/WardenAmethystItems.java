@@ -1,5 +1,7 @@
 package br.com.amethystguardian.item;
 
+import br.com.amethystguardian.config.EfeitosConfig;
+
 import br.com.amethystguardian.AmethystGuardianFabric;
 import br.com.amethystguardian.block.WardenAmethystBlocks;
 import br.com.amethystguardian.entity.AmethystBoltEntity;
@@ -185,8 +187,8 @@ public final class WardenAmethystItems {
                         if (entity instanceof Player p) p.giveExperiencePoints(4);
                     }
                 }
-                server.playSound(null, entity.getX(), entity.getY(), entity.getZ(), AmethystSounds.AMETHYST_CONSUME,
-                        SoundSource.PLAYERS, 0.9F, kind == Kind.FRAGMENT ? 1.4F : 1.0F);
+                EfeitosConfig.som(server, null, entity.getX(), entity.getY(), entity.getZ(), AmethystSounds.AMETHYST_CONSUME,
+                        SoundSource.PLAYERS, 0.9F, kind == Kind.FRAGMENT ? 1.4F : 1.0F, EfeitosConfig.Cat.ARMAS);
             }
             return super.finishUsingItem(stack, level, entity);
         }
@@ -264,7 +266,7 @@ public final class WardenAmethystItems {
                 GuardianVfx.shockwave(server, GuardianVfx.flare(), x, entity.getY() + 0.2D, z, 32, 0.35D);
                 GuardianVfx.burst(server, GuardianVfx.shard(), x, y, z, 30, 0.3D);
                 GuardianVfx.ring(server, GuardianVfx.rune(), x, entity.getY() + 0.05D, z, 1.6D, 12);
-                server.playSound(null, x, y, z, AmethystSounds.TOTEM_SHATTER, SoundSource.PLAYERS, 1.2F, 1.0F);
+                EfeitosConfig.som(server, null, x, y, z, AmethystSounds.TOTEM_SHATTER, SoundSource.PLAYERS, 1.2F, 1.0F, EfeitosConfig.Cat.ARMAS);
             }
             return true; // o componente de proteção contra a morte faz o resto
         });
@@ -287,7 +289,7 @@ public final class WardenAmethystItems {
     }
 
     private static void sound(ServerLevel level, LivingEntity at, SoundEvent s, float volume, float pitch) {
-        level.playSound(null, at.getX(), at.getY(), at.getZ(), s, SoundSource.PLAYERS, volume, pitch);
+        EfeitosConfig.som(level, null, at.getX(), at.getY(), at.getZ(), s, SoundSource.PLAYERS, volume, pitch, EfeitosConfig.Cat.ARMAS);
     }
 
     // ------------------------------------------------------------------ clique direito: cajado, orbe, varinha, livro
@@ -429,7 +431,7 @@ public final class WardenAmethystItems {
                         p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 0, true, false, true));
                     any = true;
                 }
-                if (any) level.sendParticles(GuardianVfx.sparkle(), p.getX(), p.getY() + 1.0D, p.getZ(), 2, 0.3D, 0.4D, 0.3D, 0.0D);
+                if (any) EfeitosConfig.particulas(level, GuardianVfx.sparkle(), p.getX(), p.getY() + 1.0D, p.getZ(), 2, 0.3D, 0.4D, 0.3D, 0.0D);
             }
         }
         tickArrows();
@@ -463,14 +465,14 @@ public final class WardenAmethystItems {
                 Vec3 at = a.isRemoved() ? tr.last : a.position();
                 GuardianVfx.burst(level, GuardianVfx.shard(), at.x, at.y, at.z, 10, 0.14D);
                 GuardianVfx.shockwave(level, GuardianVfx.sparkle(), at.x, at.y, at.z, 8, 0.15D);
-                level.playSound(null, at.x, at.y, at.z, AmethystSounds.CRYSTAL_HIT, SoundSource.NEUTRAL, 0.7F, 1.2F);
+                EfeitosConfig.som(level, null, at.x, at.y, at.z, AmethystSounds.CRYSTAL_HIT, SoundSource.NEUTRAL, 0.7F, 1.2F, EfeitosConfig.Cat.ARMAS);
                 it.remove();
                 continue;
             }
             tr.last = a.position();
             Vec3 v = a.getDeltaMovement();
-            level.sendParticles(GuardianVfx.sparkle(), tr.last.x, tr.last.y, tr.last.z, 0, -v.x * 0.1D, -v.y * 0.1D, -v.z * 0.1D, 0.4D);
-            level.sendParticles(GuardianVfx.glow(), tr.last.x, tr.last.y, tr.last.z, 1, 0.03D, 0.03D, 0.03D, 0.0D);
+            EfeitosConfig.particulas(level, GuardianVfx.sparkle(), tr.last.x, tr.last.y, tr.last.z, 0, -v.x * 0.1D, -v.y * 0.1D, -v.z * 0.1D, 0.4D);
+            EfeitosConfig.particulas(level, GuardianVfx.glow(), tr.last.x, tr.last.y, tr.last.z, 1, 0.03D, 0.03D, 0.03D, 0.0D);
         }
     }
 }
