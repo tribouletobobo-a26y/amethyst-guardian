@@ -188,3 +188,25 @@ Jäger des Heiligtums
 Besiege jede Kreatur des Geodenheiligtums
 Einstellungen des Amethystwächters öffnen
 Amethystblitz
+Amethystskelett klappert
+Amethystskelett wird verletzt
+Amethystskelett stirbt
+Amethystskelett schießt
+Kristallspinne zischt
+Kristallspinne wird verletzt
+Kristallspinne stirbt
+Kristallspinne beißt
+Kristallspinne springt
+Amethystmilbe klirrt
+Amethystmilbe wird verletzt
+Amethystmilbe stirbt
+Phantomwächterin murmelt
+Phantomwächterin wird verletzt
+Phantomwächterin verblasst
+Phantomwächterin teleportiert sich
+Phantomwächterin zaubert
+Geodenwächter knirscht
+Geodenwächter wird verletzt
+Geodenwächter zerfällt
+Schwere Schritte
+Geodenwächter schmettert

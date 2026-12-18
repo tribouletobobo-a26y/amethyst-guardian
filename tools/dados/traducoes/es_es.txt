@@ -188,3 +188,25 @@ Cazador del Santuario
 Derrota a todas las criaturas del Santuario de Geoda
 Abrir ajustes del Guardián de Amatista
 Rayo de Amatista
+Esqueleto de Amatista traquetea
+Esqueleto de Amatista herido
+Esqueleto de Amatista muere
+Esqueleto de Amatista dispara
+Araña de Cristal sisea
+Araña de Cristal herida
+Araña de Cristal muere
+Araña de Cristal muerde
+Araña de Cristal salta
+Polilla de Amatista tintinea
+Polilla de Amatista herida
+Polilla de Amatista muere
+Centinela Fantasma murmura
+Centinela Fantasma herida
+Centinela Fantasma se desvanece
+Centinela Fantasma se teletransporta
+Centinela Fantasma conjura
+Guardián de Geoda rechina
+Guardián de Geoda herido
+Guardián de Geoda se derrumba
+Pasos pesados
+Guardián de Geoda golpea

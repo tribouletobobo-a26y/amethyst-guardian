@@ -58,7 +58,7 @@ public class AmethystMiteEntity extends SanctuaryMob {
         }
     }
 
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.SILVERFISH_AMBIENT; }
-    @Override protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.SILVERFISH_HURT; }
-    @Override protected SoundEvent getDeathSound() { return SoundEvents.SILVERFISH_DEATH; }
+    @Override protected SoundEvent getAmbientSound() { return br.com.amethystguardian.sound.AmethystSounds.MITE_AMBIENT; }
+    @Override protected SoundEvent getHurtSound(DamageSource source) { return br.com.amethystguardian.sound.AmethystSounds.MITE_HURT; }
+    @Override protected SoundEvent getDeathSound() { return br.com.amethystguardian.sound.AmethystSounds.MITE_DEATH; }
 }

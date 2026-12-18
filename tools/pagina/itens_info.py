@@ -13,7 +13,7 @@ ARM_BASE = {'helmet': 11, 'chestplate': 16, 'leggings': 15, 'boots': 13}
 ARM_SLOT = {'helmet': 'Cabeça', 'chestplate': 'Peito', 'leggings': 'Pernas', 'boots': 'Pés'}
 ARM_SETS = {
     # conjunto: (nome, defesa por peça, resistência, repulsão, multiplicador, encantabilidade, bônus, reparo, descrição do visual)
-    'amethyst': ('Ametista', {'helmet': 2, 'chestplate': 6, 'leggings': 5, 'boots': 2}, '0,5', '—', 20, 18, 'Pressa I',
+    'amethyst': ('Ametista', {'helmet': 2, 'chestplate': 6, 'leggings': 5, 'boots': 2}, '0,5', '—', 20, 18, 'Espinhos de Cristal (quem bate em você leva 2 de dano)',
                  'Barra de Ametista Refinada', 'Placas de ametista lapidada com cristais saindo dos ombros. A primeira armadura do mod, feita só de fragmentos: um pouco melhor que a de ferro.'),
     'prismatic': ('Prismática', {'helmet': 3, 'chestplate': 7, 'leggings': 5, 'boots': 3}, '1', '—', 25, 24, 'Velocidade I',
                   'Barra de Ametista Refinada', 'Armadura leve de vidro e cristal que reflete a luz. Menos defesa, mais mobilidade e encantabilidade.'),

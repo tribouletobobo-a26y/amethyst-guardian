@@ -188,3 +188,25 @@ Cacciatore del Santuario
 Sconfiggi ogni creatura del Santuario di geode
 Apri le impostazioni del Guardiano d'ametista
 Dardo d'ametista
+Lo scheletro d'ametista sferraglia
+Lo scheletro d'ametista è ferito
+Lo scheletro d'ametista muore
+Lo scheletro d'ametista scocca
+Il ragno di cristallo sibila
+Il ragno di cristallo è ferito
+Il ragno di cristallo muore
+Il ragno di cristallo morde
+Il ragno di cristallo salta
+La tarma d'ametista tintinna
+La tarma d'ametista è ferita
+La tarma d'ametista muore
+La sentinella fantasma mormora
+La sentinella fantasma è ferita
+La sentinella fantasma svanisce
+La sentinella fantasma si teletrasporta
+La sentinella fantasma lancia un incantesimo
+Il guardiano di geode stride
+Il guardiano di geode è ferito
+Il guardiano di geode crolla
+Passi pesanti
+Il guardiano di geode martella

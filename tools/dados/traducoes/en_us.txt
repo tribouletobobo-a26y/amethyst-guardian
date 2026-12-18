@@ -188,3 +188,25 @@ Sanctuary Hunter
 Defeat every creature of the Geode Sanctuary
 Open Amethyst Guardian settings
 Amethyst Bolt
+Amethyst Skeleton rattles
+Amethyst Skeleton hurts
+Amethyst Skeleton dies
+Amethyst Skeleton shoots
+Crystal Spider hisses
+Crystal Spider hurts
+Crystal Spider dies
+Crystal Spider bites
+Crystal Spider leaps
+Amethyst Mite tinkles
+Amethyst Mite hurts
+Amethyst Mite dies
+Phantom Sentinel murmurs
+Phantom Sentinel hurts
+Phantom Sentinel fades
+Phantom Sentinel blinks
+Phantom Sentinel casts
+Geode Guardian grinds
+Geode Guardian hurts
+Geode Guardian crumbles
+Heavy footsteps
+Geode Guardian smashes

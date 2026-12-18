@@ -188,3 +188,25 @@ Heiligdomjager
 Versla elk wezen van het Geodeheiligdom
 Instellingen van de Amethistwachter openen
 Amethistschicht
+Amethistskelet rammelt
+Amethistskelet raakt gewond
+Amethistskelet sterft
+Amethistskelet schiet
+Kristalspin sist
+Kristalspin raakt gewond
+Kristalspin sterft
+Kristalspin bijt
+Kristalspin springt
+Amethistmot rinkelt
+Amethistmot raakt gewond
+Amethistmot sterft
+Spookschildwacht mompelt
+Spookschildwacht raakt gewond
+Spookschildwacht vervaagt
+Spookschildwacht teleporteert
+Spookschildwacht spreekt een spreuk uit
+Geodewachter knarst
+Geodewachter raakt gewond
+Geodewachter brokkelt af
+Zware voetstappen
+Geodewachter beukt

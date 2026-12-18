@@ -176,7 +176,7 @@ public class GeodeGolemEntity extends SanctuaryMob {
             Vec3 f = frente(); Vec3 dir = new Vec3(-f.z, 0, f.x);           // direita de quem olha
             Vec3 c = position().add(f.scale(1.6D)).add(dir.scale(0.9D));
             impacto(sl, c, 30);
-            playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.6F, 0.6F);
+            playSound(br.com.amethystguardian.sound.AmethystSounds.GOLEM_SMASH, 1.6F, 0.95F + getRandom().nextFloat() * 0.1F);
             for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(1.9D, 1.5D, 1.9D), this::valido)) {
                 double dist = Math.sqrt(e.distanceToSqr(c.x, getY(), c.z));
                 e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), br.com.amethystguardian.config.ServerConfig.danoCriatura(dist < 1.3D ? 14.0F : 7.0F));
@@ -230,10 +230,13 @@ public class GeodeGolemEntity extends SanctuaryMob {
     }
 
     @Override public boolean isPushable() { return false; }
+    @Override protected void playStepSound(net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+        this.playSound(br.com.amethystguardian.sound.AmethystSounds.GOLEM_STEP, 0.9F, 0.9F + this.random.nextFloat() * 0.2F);
+    }
     @Override protected void doPush(Entity entity) { }
     @Override public boolean causeFallDamage(double dist, float mult, DamageSource source) { return false; }
 
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.AMETHYST_BLOCK_CHIME; }
-    @Override protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.IRON_GOLEM_HURT; }
-    @Override protected SoundEvent getDeathSound() { return SoundEvents.IRON_GOLEM_DEATH; }
+    @Override protected SoundEvent getAmbientSound() { return br.com.amethystguardian.sound.AmethystSounds.GOLEM_AMBIENT; }
+    @Override protected SoundEvent getHurtSound(DamageSource source) { return br.com.amethystguardian.sound.AmethystSounds.GOLEM_HURT; }
+    @Override protected SoundEvent getDeathSound() { return br.com.amethystguardian.sound.AmethystSounds.GOLEM_DEATH; }
 }

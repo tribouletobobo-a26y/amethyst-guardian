@@ -188,3 +188,25 @@ Chasseur du Sanctuaire
 Vainquez toutes les créatures du Sanctuaire de géode
 Ouvrir les réglages du Gardien d'améthyste
 Éclair d'améthyste
+Le squelette d'améthyste cliquette
+Le squelette d'améthyste est blessé
+Le squelette d'améthyste meurt
+Le squelette d'améthyste tire
+L'araignée de cristal siffle
+L'araignée de cristal est blessée
+L'araignée de cristal meurt
+L'araignée de cristal mord
+L'araignée de cristal bondit
+La mite d'améthyste tinte
+La mite d'améthyste est blessée
+La mite d'améthyste meurt
+La sentinelle fantôme murmure
+La sentinelle fantôme est blessée
+La sentinelle fantôme s'efface
+La sentinelle fantôme se téléporte
+La sentinelle fantôme lance un sort
+Le gardien de géode grince
+Le gardien de géode est blessé
+Le gardien de géode s'effondre
+Pas lourds
+Le gardien de géode frappe

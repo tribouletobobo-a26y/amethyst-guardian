@@ -214,5 +214,275 @@
         "stream": false
       }
     ]
+  },
+  "skeleton_ambient": {
+    "subtitle": "subtitles.amethystguardian.skeleton_ambient",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/skeleton_ambient1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/skeleton_ambient2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/skeleton_ambient3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "skeleton_hurt": {
+    "subtitle": "subtitles.amethystguardian.skeleton_hurt",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/skeleton_hurt1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/skeleton_hurt2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "skeleton_death": {
+    "subtitle": "subtitles.amethystguardian.skeleton_death",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/skeleton_death",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "skeleton_shoot": {
+    "subtitle": "subtitles.amethystguardian.skeleton_shoot",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/skeleton_shoot1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/skeleton_shoot2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "spider_ambient": {
+    "subtitle": "subtitles.amethystguardian.spider_ambient",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/spider_ambient1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/spider_ambient2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/spider_ambient3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "spider_hurt": {
+    "subtitle": "subtitles.amethystguardian.spider_hurt",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/spider_hurt1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/spider_hurt2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "spider_death": {
+    "subtitle": "subtitles.amethystguardian.spider_death",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/spider_death",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "spider_bite": {
+    "subtitle": "subtitles.amethystguardian.spider_bite",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/spider_bite1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/spider_bite2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "spider_leap": {
+    "subtitle": "subtitles.amethystguardian.spider_leap",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/spider_leap",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "mite_ambient": {
+    "subtitle": "subtitles.amethystguardian.mite_ambient",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/mite_ambient1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/mite_ambient2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/mite_ambient3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "mite_hurt": {
+    "subtitle": "subtitles.amethystguardian.mite_hurt",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/mite_hurt",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "mite_death": {
+    "subtitle": "subtitles.amethystguardian.mite_death",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/mite_death",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "sentinel_ambient": {
+    "subtitle": "subtitles.amethystguardian.sentinel_ambient",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/sentinel_ambient1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/sentinel_ambient2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/sentinel_ambient3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "sentinel_hurt": {
+    "subtitle": "subtitles.amethystguardian.sentinel_hurt",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/sentinel_hurt1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/sentinel_hurt2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "sentinel_death": {
+    "subtitle": "subtitles.amethystguardian.sentinel_death",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/sentinel_death",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "sentinel_blink": {
+    "subtitle": "subtitles.amethystguardian.sentinel_blink",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/sentinel_blink",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "sentinel_cast": {
+    "subtitle": "subtitles.amethystguardian.sentinel_cast",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/sentinel_cast",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "golem_ambient": {
+    "subtitle": "subtitles.amethystguardian.golem_ambient",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/golem_ambient1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/golem_ambient2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/golem_ambient3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "golem_hurt": {
+    "subtitle": "subtitles.amethystguardian.golem_hurt",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/golem_hurt1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "amethystguardian:criaturas/golem_hurt2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "golem_death": {
+    "subtitle": "subtitles.amethystguardian.golem_death",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/golem_death",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "golem_step": {
+    "subtitle": "subtitles.amethystguardian.golem_step",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/golem_step1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "amethystguardian:criaturas/golem_step2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "amethystguardian:criaturas/golem_step3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "golem_smash": {
+    "subtitle": "subtitles.amethystguardian.golem_smash",
+    "sounds": [
+      {
+        "name": "amethystguardian:criaturas/golem_smash",
+        "attenuation_distance": 24
+      }
+    ]
   }
 }

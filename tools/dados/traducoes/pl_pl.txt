@@ -188,3 +188,25 @@ Pokonaj strażnika geody
 Pokonaj każde stworzenie Sanktuarium geody
 Otwórz ustawienia Ametystowego strażnika
 Ametystowy pocisk
+Ametystowy szkielet grzechocze
+Ametystowy szkielet obrywa
+Ametystowy szkielet umiera
+Ametystowy szkielet strzela
+Kryształowy pająk syczy
+Kryształowy pająk obrywa
+Kryształowy pająk umiera
+Kryształowy pająk gryzie
+Kryształowy pająk skacze
+Ametystowy mól dzwoni
+Ametystowy mól obrywa
+Ametystowy mól umiera
+Widmowa wartowniczka szepcze
+Widmowa wartowniczka obrywa
+Widmowa wartowniczka znika
+Widmowa wartowniczka się teleportuje
+Widmowa wartowniczka rzuca zaklęcie
+Strażnik geody zgrzyta
+Strażnik geody obrywa
+Strażnik geody rozpada się
+Ciężkie kroki
+Strażnik geody uderza

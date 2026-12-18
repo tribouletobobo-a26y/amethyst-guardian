@@ -188,3 +188,25 @@ Tapınak Avcısı
 Jeot Tapınağı'nın her yaratığını yen
 Ametist Muhafız ayarlarını aç
 Ametist Şimşeği
+Ametist İskelet takırdar
+Ametist İskelet yaralanır
+Ametist İskelet ölür
+Ametist İskelet ok atar
+Kristal Örümcek tıslar
+Kristal Örümcek yaralanır
+Kristal Örümcek ölür
+Kristal Örümcek ısırır
+Kristal Örümcek sıçrar
+Ametist Güvesi çınlar
+Ametist Güvesi yaralanır
+Ametist Güvesi ölür
+Hayalet Nöbetçi mırıldanır
+Hayalet Nöbetçi yaralanır
+Hayalet Nöbetçi kaybolur
+Hayalet Nöbetçi ışınlanır
+Hayalet Nöbetçi büyü yapar
+Jeot Muhafızı gıcırdar
+Jeot Muhafızı yaralanır
+Jeot Muhafızı ufalanır
+Ağır ayak sesleri
+Jeot Muhafızı çekiçler

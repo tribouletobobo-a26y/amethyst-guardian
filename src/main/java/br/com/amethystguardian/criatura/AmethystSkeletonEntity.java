@@ -149,7 +149,7 @@ public class AmethystSkeletonEntity extends SanctuaryMob {
                     if (vendo) {
                         if (ehRajada) { for (float g : new float[] {-9.0F, 0.0F, 9.0F}) mob.atirar(alvo, 4.0F, g); }
                         else mob.atirar(alvo, 5.0F, 0.0F);
-                        mob.playSound(SoundEvents.SKELETON_SHOOT, 1.0F, ehRajada ? 0.9F : 1.2F);
+                        mob.playSound(br.com.amethystguardian.sound.AmethystSounds.SKELETON_SHOOT, 1.0F, ehRajada ? 0.85F : 1.0F + mob.getRandom().nextFloat() * 0.15F);
                     }
                     puxando = -1;
                     recarga = 28 + mob.getRandom().nextInt(16);
@@ -164,7 +164,7 @@ public class AmethystSkeletonEntity extends SanctuaryMob {
         }
     }
 
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.SKELETON_AMBIENT; }
-    @Override protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.SKELETON_HURT; }
-    @Override protected SoundEvent getDeathSound() { return SoundEvents.SKELETON_DEATH; }
+    @Override protected SoundEvent getAmbientSound() { return br.com.amethystguardian.sound.AmethystSounds.SKELETON_AMBIENT; }
+    @Override protected SoundEvent getHurtSound(DamageSource source) { return br.com.amethystguardian.sound.AmethystSounds.SKELETON_HURT; }
+    @Override protected SoundEvent getDeathSound() { return br.com.amethystguardian.sound.AmethystSounds.SKELETON_DEATH; }
 }

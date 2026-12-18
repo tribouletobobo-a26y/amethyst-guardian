@@ -44,6 +44,31 @@ public final class AmethystSounds {
     public static final SoundEvent SCYTHE_ASSEMBLE = register("scythe_assemble");
     public static final SoundEvent SCYTHE_BREAK = register("scythe_break");
 
+
+    // Criaturas do Santuário do Geodo (1.9.15): sons sintetizados em tools/sons/gerar.py
+    public static final SoundEvent SKELETON_AMBIENT = register("skeleton_ambient");
+    public static final SoundEvent SKELETON_HURT = register("skeleton_hurt");
+    public static final SoundEvent SKELETON_DEATH = register("skeleton_death");
+    public static final SoundEvent SKELETON_SHOOT = register("skeleton_shoot");
+    public static final SoundEvent SPIDER_AMBIENT = register("spider_ambient");
+    public static final SoundEvent SPIDER_HURT = register("spider_hurt");
+    public static final SoundEvent SPIDER_DEATH = register("spider_death");
+    public static final SoundEvent SPIDER_BITE = register("spider_bite");
+    public static final SoundEvent SPIDER_LEAP = register("spider_leap");
+    public static final SoundEvent MITE_AMBIENT = register("mite_ambient");
+    public static final SoundEvent MITE_HURT = register("mite_hurt");
+    public static final SoundEvent MITE_DEATH = register("mite_death");
+    public static final SoundEvent SENTINEL_AMBIENT = register("sentinel_ambient");
+    public static final SoundEvent SENTINEL_HURT = register("sentinel_hurt");
+    public static final SoundEvent SENTINEL_DEATH = register("sentinel_death");
+    public static final SoundEvent SENTINEL_BLINK = register("sentinel_blink");
+    public static final SoundEvent SENTINEL_CAST = register("sentinel_cast");
+    public static final SoundEvent GOLEM_AMBIENT = register("golem_ambient");
+    public static final SoundEvent GOLEM_HURT = register("golem_hurt");
+    public static final SoundEvent GOLEM_DEATH = register("golem_death");
+    public static final SoundEvent GOLEM_STEP = register("golem_step");
+    public static final SoundEvent GOLEM_SMASH = register("golem_smash");
+
     /** Carrega a classe (registra os sons). */
     public static void init() {}
 }

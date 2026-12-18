@@ -30,6 +30,14 @@ for k in sorted(precisa):
 for l, d in langs.items():
     for k in en:
         if k not in d: falta.append(f'{l}: {k}')
+# sons: todo arquivo do sounds.json existe e toda legenda tem tradução
+sons = json.load(open(os.path.join(A, 'sounds.json'), encoding='utf-8'))
+for nome, d in sons.items():
+    for som in d.get('sounds', []):
+        n = som['name'] if isinstance(som, dict) else som
+        if n.startswith('amethystguardian:') and not os.path.exists(os.path.join(A, 'sounds', n.split(':', 1)[1] + '.ogg')):
+            falta.append('arquivo de som não existe: ' + n)
+    if 'subtitle' in d and d['subtitle'] not in en: falta.append('en_us: ' + d['subtitle'])
 for x in falta: print('SEM NOME', x)
 print(f'{len(precisa)} nomes conferidos em {len(langs)} idiomas')
 sys.exit(1 if falta else 0)

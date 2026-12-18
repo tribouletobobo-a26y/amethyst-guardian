@@ -99,7 +99,7 @@ public final class AmethystItems {
     }
 
     // Balanceamento (1.9.11), pelo custo da receita:
-    // 0 = Ametista (só fragmentos): nível ferro, um pouco melhor; bônus Pressa I
+    // 0 = Ametista (só fragmentos): nível ferro, um pouco melhor; bônus Espinhos de Cristal (devolve 2 de dano a quem bate corpo a corpo)
     // 1 = Prismática (fragmentos + 1 diamante por peça): entre ferro e diamante, leve; bônus Velocidade I
     // 2 = Abissal (fragmentos + obsidiana chorona): nível diamante, pesada (resistência a repulsão); bônus Força I
     // 3 = Regalia (materiais do chefe): acima da netherite; bônus Regeneração I + Resistência I
@@ -222,9 +222,8 @@ public final class AmethystItems {
                     if (!fullSet(player, s)) continue;
                     ServerLevel level = (ServerLevel) player.level();
                     double x = player.getX(), y = player.getY(), z = player.getZ();
-                    if (t % 40 == 0) {
+                    if (t % 40 == 0 && s != 0) {            // Ametista: Espinhos de Cristal (em afterDamage), sem efeito de poção
                         Holder<net.minecraft.world.effect.MobEffect> effect = switch (s) {
-                            case 0 -> MobEffects.HASTE;
                             case 1 -> MobEffects.SPEED;
                             case 2 -> MobEffects.STRENGTH;
                             default -> MobEffects.REGENERATION;
@@ -265,6 +264,16 @@ public final class AmethystItems {
         if (blocked || damageTaken <= 0.0F) return;
         if (!(source.getEntity() instanceof LivingEntity attacker) || source.getDirectEntity() != attacker) return;
         if (!(victim.level() instanceof ServerLevel level)) return;
+        // (1.9.15) bônus do conjunto de Ametista: Espinhos de Cristal (quem bate corpo a corpo leva 2 de dano e é empurrado)
+        if (victim != attacker && fullSet(victim, 0) && !source.is(net.minecraft.tags.DamageTypeTags.AVOIDS_GUARDIAN_THORNS)
+                && !source.is(net.minecraft.world.damagesource.DamageTypes.THORNS)) {
+            if (attacker.hurtServer(level, level.damageSources().thorns(victim), 2.0F)) {
+                double dx = attacker.getX() - victim.getX(), dz = attacker.getZ() - victim.getZ();
+                attacker.knockback(0.35D, -dx, -dz);
+                GuardianVfx.burst(level, GuardianVfx.shard(), attacker.getX(), attacker.getY() + attacker.getBbHeight() * 0.5D, attacker.getZ(), 6, 0.14D);
+                EfeitosConfig.som(level, null, victim.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.4F, EfeitosConfig.Cat.ARMAS);
+            }
+        }
         ItemStack hand = attacker.getMainHandItem();
         double x = victim.getX(), y = victim.getY() + victim.getBbHeight() * 0.5D, z = victim.getZ();
         if (hand.is(AMETHYST_BLADE)) {

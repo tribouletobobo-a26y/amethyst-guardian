@@ -129,7 +129,7 @@ public class CrystalSpiderEntity extends SanctuaryMob {
                         double dist = dir.length();
                         dir = dir.normalize().scale(Mth.clamp(dist * 0.16D, 0.6D, 1.15D));
                         setDeltaMovement(dir.x, 0.38D + Math.min(0.2D, dist * 0.02D), dir.z);
-                        playSound(SoundEvents.SPIDER_AMBIENT, 1.0F, 1.4F);
+                        playSound(br.com.amethystguardian.sound.AmethystSounds.SPIDER_LEAP, 1.0F, 0.95F + getRandom().nextFloat() * 0.15F);
                         fase = Fase.NO_AR; tempo = 0; esperaBote = 80 + getRandom().nextInt(40);
                     }
                 }
@@ -147,6 +147,7 @@ public class CrystalSpiderEntity extends SanctuaryMob {
 
         private void morder(LivingEntity alvo) {
             if (level() instanceof ServerLevel sl && doHurtTarget(sl, alvo)) {
+                playSound(br.com.amethystguardian.sound.AmethystSounds.SPIDER_BITE, 1.0F, 0.9F + getRandom().nextFloat() * 0.2F);
                 recarga = 16;
                 lado = getRandom().nextBoolean() ? 1 : -1;
                 fase = Fase.RECUAR; tempo = 0;
@@ -209,7 +210,7 @@ public class CrystalSpiderEntity extends SanctuaryMob {
         @Override public void stop() { esperaInvocar = 260 + getRandom().nextInt(100); }
     }
 
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.SPIDER_AMBIENT; }
-    @Override protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.SPIDER_HURT; }
-    @Override protected SoundEvent getDeathSound() { return SoundEvents.SPIDER_DEATH; }
+    @Override protected SoundEvent getAmbientSound() { return br.com.amethystguardian.sound.AmethystSounds.SPIDER_AMBIENT; }
+    @Override protected SoundEvent getHurtSound(DamageSource source) { return br.com.amethystguardian.sound.AmethystSounds.SPIDER_HURT; }
+    @Override protected SoundEvent getDeathSound() { return br.com.amethystguardian.sound.AmethystSounds.SPIDER_DEATH; }
 }

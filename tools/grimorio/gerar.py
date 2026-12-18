@@ -48,7 +48,7 @@ page(c,'Habilidades',[],
 
 c=chapter('Armaduras','regalia_chestplate')
 page(c,'Quatro conjuntos',['amethyst_chestplate','prismatic_chestplate','abyssal_chestplate','regalia_chestplate'],
- "Cada conjunto tem um modelo 3D próprio e um bônus quando você veste as 4 peças:\n\n§dAmetista§r: Pressa I, nível ferro (só fragmentos)\n§dPrismática§r: Velocidade I, leve\n§dAbissal§r: Força I, nível diamante, pesada\n§dRegalia§r: Regeneração I + Resistência I, acima da netherite, com coroa, manto e asas de cristal")
+ "Cada conjunto tem um modelo 3D próprio e um bônus quando você veste as 4 peças:\n\n§dAmetista§r: Espinhos de Cristal (quem bate em você leva 2 de dano), nível ferro\n§dPrismática§r: Velocidade I, leve\n§dAbissal§r: Força I, nível diamante, pesada\n§dRegalia§r: Regeneração I + Resistência I, acima da netherite, com coroa, manto e asas de cristal")
 page(c,'Regalia de Ametista',['regalia_helmet','golden_filigree','cut_amethyst_cluster','shadow_silk','regal_core'],
  "A Regalia usa materiais próprios: §dFiligrana Dourada§r, §dAglomerado de Ametista Lapidado§r, §dSeda Sombria§r e o §dNúcleo Régio§r, que leva uma Essência de Cristal.\n\nO conserto na bigorna é feito com Filigrana ou Aglomerado.")
 

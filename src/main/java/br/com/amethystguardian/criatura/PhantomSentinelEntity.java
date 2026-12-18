@@ -100,7 +100,7 @@ public class PhantomSentinelEntity extends SanctuaryMob {
                 case 2 -> {
                     if (acao == SOME) {
                         EfeitosConfig.particulas(sl, ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.2D, getZ(), 30, 0.4, 0.8, 0.4, 0.05);
-                        this.playSound(SoundEvents.ENDERMAN_TELEPORT, 0.8F, 1.4F);
+                        this.playSound(br.com.amethystguardian.sound.AmethystSounds.SENTINEL_BLINK, 1.0F, 1.0F);
                     }
                     if (acao == REAPARECE && destino != null) {
                         this.teleportTo(destino.x, destino.y, destino.z);
@@ -148,8 +148,8 @@ public class PhantomSentinelEntity extends SanctuaryMob {
     private void comecar(int tipo, String anim) {
         tipoAcao = tipo; acao = 0;
         this.triggerAnim("attack", anim);
-        if (tipo == 0) this.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.8F, 1.6F);
-        if (tipo == 1) this.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 1.2F, 0.8F);
+        if (tipo == 0) this.playSound(br.com.amethystguardian.sound.AmethystSounds.SENTINEL_CAST, 0.8F, 1.2F);
+        if (tipo == 1) this.playSound(br.com.amethystguardian.sound.AmethystSounds.SENTINEL_CAST, 1.2F, 0.85F);
     }
 
     private void atirar(LivingEntity alvo, float dano, float desvio) {
@@ -180,7 +180,7 @@ public class PhantomSentinelEntity extends SanctuaryMob {
         return null;
     }
 
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.VEX_AMBIENT; }
-    @Override protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.VEX_HURT; }
-    @Override protected SoundEvent getDeathSound() { return SoundEvents.VEX_DEATH; }
+    @Override protected SoundEvent getAmbientSound() { return br.com.amethystguardian.sound.AmethystSounds.SENTINEL_AMBIENT; }
+    @Override protected SoundEvent getHurtSound(DamageSource source) { return br.com.amethystguardian.sound.AmethystSounds.SENTINEL_HURT; }
+    @Override protected SoundEvent getDeathSound() { return br.com.amethystguardian.sound.AmethystSounds.SENTINEL_DEATH; }
 }

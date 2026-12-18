@@ -25,3 +25,5 @@ if __name__ == '__main__':
 # quadros do arco e da besta por cima do desenho do autor
 import subprocess as _sp, sys as _sys
 _sp.run([_sys.executable, os.path.join(AQUI, 'arcos.py')], check=True)
+# (1.9.15) os 4 ícones que eram simples foram redesenhados: substituem os de v3
+_sp.run([_sys.executable, os.path.join(AQUI, 'detalhes', 'desenhar.py')], check=True)

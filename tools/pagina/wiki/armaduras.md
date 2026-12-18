@@ -11,7 +11,7 @@ O mod tem **4 conjuntos de armadura**, todos **modelados em 3D** (desde a 1.8.8)
 
 | Conjunto | Defesa (elmo/peito/calça/bota) | Resistência | Durabilidade | Bônus com o conjunto completo | Nível |
 |---|---|:-:|---|---|:-:|
-| **Ametista** (só fragmentos) | 2 / 6 / 5 / 2 | 0,5 | 220 / 320 / 300 / 260 | Pressa I | ferro+ |
+| **Ametista** (só fragmentos) | 2 / 6 / 5 / 2 | 0,5 | 220 / 320 / 300 / 260 | Espinhos de Cristal: quem bate em você corpo a corpo leva 2 de dano e é empurrado | ferro+ |
 | **Prismática** (leve e veloz) | 3 / 7 / 5 / 3 | 1 | 275 / 400 / 375 / 325 | Velocidade I | entre ferro e diamante |
 | **Abissal** (pesada) | 3 / 8 / 6 / 3 | 2 · repulsão 0,1 | 407 / 592 / 555 / 481 | Força I | diamante |
 | **Regalia** (material do chefe) | 3 / 8 / 6 / 3 | 4 · repulsão 0,15 | 495 / 720 / 675 / 585 | Regeneração I + Resistência I | acima da netherite |

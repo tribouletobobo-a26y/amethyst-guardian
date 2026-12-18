@@ -75,18 +75,22 @@ public final class AmethystArmorRenderLayer<M extends EntityModel<AvatarRenderSt
             // faces das peças deste conjunto, agrupadas por osso
             List<List<ArmorModels.Face>> byPart = new ArrayList<>();
             for (int i = 0; i < 6; i++) byPart.add(new ArrayList<>());
+            List<List<ArmorModels.Face>> encantadas = new ArrayList<>();   // (1.9.15) peças encantadas brilham como a armadura do jogo
+            for (int i = 0; i < 6; i++) encantadas.add(new ArrayList<>());
             boolean any = false;
             ArmorModels.Set model = null;
             for (int slot = 0; slot < 4; slot++) {
                 if (wornSet(player, slot) != set) continue;
                 if (model == null) model = ArmorModels.get(set);
-                for (ArmorModels.Face f : model.slots.get(slot)) byPart.get(f.part).add(f);
+                boolean foil = player.getItemBySlot(equipmentSlot(slot)).hasFoil();
+                for (ArmorModels.Face f : model.slots.get(slot)) { byPart.get(f.part).add(f); if (foil) encantadas.get(f.part).add(f); }
                 any = true;
             }
             if (!any) continue;
 
             RenderType base = RenderTypes.entityTranslucent(model.texture);
             RenderType glow = RenderTypes.entityTranslucentEmissive(model.texture);
+            RenderType brilhoEncanto = RenderTypes.armorEntityGlint();
             float pulse = !GuardianClientOptions.brilho() ? 0.0F : GuardianClientOptions.pulso() ? 0.78F + 0.22F * (float) Math.sin(state.ageInTicks * 0.12F) : 0.9F;
             ModelPart root = getParentModel().root();
             for (int p = 0; p < 6; p++) {
@@ -102,6 +106,10 @@ public final class AmethystArmorRenderLayer<M extends EntityModel<AvatarRenderSt
                 part.translateAndRotate(poseStack);
                 collector.submitCustomGeometry(poseStack, base, (pose, buffer) -> {
                     for (ArmorModels.Face f : faces) emit(buffer, pose, f, lightCoords, 1.0F);
+                });
+                List<ArmorModels.Face> foil = encantadas.get(p);
+                if (!foil.isEmpty()) collector.submitCustomGeometry(poseStack, brilhoEncanto, (pose, buffer) -> {
+                    for (ArmorModels.Face f : foil) emit(buffer, pose, f, lightCoords, 1.0F);
                 });
                 collector.submitCustomGeometry(poseStack, glow, (pose, buffer) -> {
                     if (pulse > 0) for (ArmorModels.Face f : faces) if (f.glow) emit(buffer, pose, f, LightCoordsUtil.FULL_BRIGHT, pulse);
