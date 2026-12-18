@@ -90,7 +90,7 @@ public final class AmethystArmorRenderLayer<M extends EntityModel<AvatarRenderSt
 
             RenderType base = RenderTypes.entityTranslucent(model.texture);
             RenderType glow = RenderTypes.entityTranslucentEmissive(model.texture);
-            RenderType brilhoEncanto = RenderTypes.armorEntityGlint();
+            RenderType brilhoEncanto = RenderTypes.armorCutoutNoCullGlint(model.texture);   // textura + brilho de encantamento
             float pulse = !GuardianClientOptions.brilho() ? 0.0F : GuardianClientOptions.pulso() ? 0.78F + 0.22F * (float) Math.sin(state.ageInTicks * 0.12F) : 0.9F;
             ModelPart root = getParentModel().root();
             for (int p = 0; p < 6; p++) {
@@ -104,10 +104,10 @@ public final class AmethystArmorRenderLayer<M extends EntityModel<AvatarRenderSt
                 }
                 poseStack.pushPose();
                 part.translateAndRotate(poseStack);
-                collector.submitCustomGeometry(poseStack, base, (pose, buffer) -> {
-                    for (ArmorModels.Face f : faces) emit(buffer, pose, f, lightCoords, 1.0F);
-                });
                 List<ArmorModels.Face> foil = encantadas.get(p);
+                collector.submitCustomGeometry(poseStack, base, (pose, buffer) -> {
+                    for (ArmorModels.Face f : faces) if (!foil.contains(f)) emit(buffer, pose, f, lightCoords, 1.0F);
+                });
                 if (!foil.isEmpty()) collector.submitCustomGeometry(poseStack, brilhoEncanto, (pose, buffer) -> {
                     for (ArmorModels.Face f : foil) emit(buffer, pose, f, lightCoords, 1.0F);
                 });

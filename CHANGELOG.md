@@ -21,7 +21,7 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 - Antes era **Pressa I**, o mesmo efeito do Anel de Ametista: com os dois, um bônus anulava o outro.
 - Agora é **Espinhos de Cristal**: quem bater em você corpo a corpo leva **2 de dano**, é empurrado e solta cacos de cristal. Não reage a espinhos (nada de ping-pong entre duas armaduras).
 ### Armadura 3D encantada
-- As peças **encantadas** agora mostram o brilho roxo de encantamento no modelo 3D, como as armaduras do jogo.
+- As peças **encantadas** agora mostram o brilho de encantamento no modelo 3D, como as armaduras do jogo.
 ### Build
 - O build também confere se todo arquivo de som do sounds.json existe e se toda legenda tem tradução.
 

@@ -47,12 +47,6 @@ jobs:
           set -o pipefail
           ./gradlew build --stacktrace 2>&1 | tee build.log
 
-      - name: (temporário) nomes de brilho de encantamento no RenderTypes
-        if: always()
-        run: |
-          J=$(find ~/.gradle/caches/fabric-loom -name 'minecraft-client*.jar' | head -1); echo "$J"
-          javap -cp "$J" net.minecraft.client.renderer.rendertype.RenderTypes | grep -i -E "glint|foil" || true
-
       - name: Resumo dos erros (anotações)
         if: failure()
         run: |
