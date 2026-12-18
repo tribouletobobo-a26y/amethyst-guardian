@@ -117,6 +117,10 @@ jobs:
           if not any('[TESTE] fim' in g for g in gerais): ruins.append('ERROR: os testes do mod não terminaram')
           if not testes: ruins.append('ERROR: o teste do santuário não rodou')
           for t in sem_arena: ruins.append('ERROR: santuário sem a arena do Colosso -> ' + t)
+          # (1.9.16) toda criatura tem que aparecer em algum santuário (pega criatura que quebra ao nascer)
+          lugares = [t for t in testes if ' lugar ' in t]
+          for nome in ('esqueletos', 'guardioes', 'aranhas', 'sentinelas'):
+              if lugares and all((nome + '=0') in t for t in lugares): ruins.append('ERROR: nenhum(a) ' + nome + ' nasceu nos santuários de teste')
           if testes: print('::notice title=Teste do santuário::' + '%0A'.join(testes))
           print('mundo criado:', ok, '| avisos/erros:', len(ruins))
           for k in range(0, min(len(ruins), 100), 10):
