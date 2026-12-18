@@ -10,7 +10,7 @@
 import math, random
 import numpy as np
 from scipy.optimize import minimize
-from motor import Modelo, Anim, P, hx, ramp, pal, R, M
+from motor import Modelo, Anim, P, hx, ramp, pal, R, M, assar, sample
 
 LADOS = ((-1, 'r'), (1, 'l'))
 def x0(s, x, w): return x - w if s < 0 else x
@@ -253,24 +253,70 @@ def guardiao():
                faces={'east' if s > 0 else 'west': 'escuro_ouro', 'north': 'escuro_ouro'})                        # braçadeira
         m.cube('fore_' + l, s * 9.3 - 2.4, 11.8, -2.4, 4.8, 0.6, 4.8, 'ouro_aba')
         m.cube('fore_' + l, s * 9.3 - 1.9, 8.6, -1.9, 3.8, 3.4, 3.8, 'escuro')                                   # punho
-    # martelo (osso próprio, preso à bacia; as mãos seguem o cabo por IK)
+    # martelo preso no punho esquerdo (mão da ponta do cabo): mão e martelo se movem como uma peça só, sem IK
+    repouso()
+    for b in m.BONES:
+        for l in ('r', 'l'):
+            if b['name'] == 'arm_' + l: b['rot'] = [round(float(x), 3) for x in REPOUSO[l][:3]]
+            if b['name'] == 'fore_' + l: b['rot'] = [round(float(REPOUSO[l][3]), 3), 0, 0]
+    Q, rot_h = martelo_no_punho()
+    P = np.array(MARTELO_PIV); dq = Q - P
     px, py, pz = MARTELO_PIV
-    m.bone('hammer', 'body', MARTELO_PIV, MARTELO_ROT)
-    m.bone('martelo', 'hammer', MARTELO_PIV)
-    m.cube('martelo', px - CABO - 0.5, py - 1.1, pz - 1.1, CABO + 3.5, 2.2, 2.2, 'cabo')
+    m.bone('hammer', 'fore_l', tuple(float(x) for x in Q), tuple(float(x) for x in rot_h))
+    def cubo(x, y, z, w, h, d, mat, **kw): m.cube('hammer', x + dq[0], y + dq[1], z + dq[2], w, h, d, mat, **kw)
+    cubo(px - CABO - 0.5, py - 1.1, pz - 1.1, CABO + 3.5, 2.2, 2.2, 'cabo')
     cw, ch, cd = CAB; hx0 = px - CABO - cw
-    cy0 = 0.0                                                    # cabeça apoiada no chão
-    m.cube('martelo', hx0, cy0, pz - cd / 2, cw, ch, cd, 'escuro',
-           faces={'north': 'martelo_lado', 'south': 'martelo_lado', 'east': 'martelo_lado', 'west': 'martelo_lado', 'up': 'martelo_topo', 'down': 'martelo_topo'})
-    m.cube('martelo', hx0 - 0.3, cy0 - 0.1, pz - cd / 2 - 0.3, cw + 0.6, 1.0, cd + 0.6, 'claro')                  # base clara
+    cubo(hx0, 0.0, pz - cd / 2, cw, ch, cd, 'escuro',
+         faces={'north': 'martelo_lado', 'south': 'martelo_lado', 'east': 'martelo_lado', 'west': 'martelo_lado', 'up': 'martelo_topo', 'down': 'martelo_topo'})
+    cubo(hx0 - 0.3, -0.1, pz - cd / 2 - 0.3, cw + 0.6, 1.0, cd + 0.6, 'claro')                  # base clara
     m.pintar({'escuro': escuro, 'claro': claro, 'osso': osso, 'escuro_ouro': escuro_ouro, 'claro_ouro': claro_ouro,
               'tronco_frente': tronco_frente, 'tronco_lado': tronco_lado, 'tronco_topo': tronco_topo, 'cinto': cinto,
               'fivela': fivela, 'claro_borda': claro_borda, 'ombreira_fora': ombreira_fora, 'focinho_frente': focinho_frente, 'focinho_lado': focinho_lado, 'focinho_olho': focinho_olho, 'aba_topo': aba_topo, 'martelo_lado': martelo_lado, 'martelo_topo': martelo_topo, 'cabo': cabo,
               'ouro_aba': lambda f: [f.S(x, y, ramp(OURO, 3.4 + (0.8 if y == 0 else 0))) for y in range(f.h) for x in range(f.w)]},
              densidade=2)
-    pose_repouso(m)
     anim_guardiao(m)
+    corrigir_chao(m)
     return m
+
+def _matrizes(m, an, t, extra=None):
+    out = {}
+    for b in m.BONES:
+        ch = m.ANIMS[an]['bones'].get(b['name'], {})
+        rot = np.array(b['rot'] if b.get('rot') else (0, 0, 0), float) + (sample(ch['rotation'], t) if 'rotation' in ch else 0)
+        if extra and b['name'] in extra: rot = rot + np.array(extra[b['name']])
+        p = np.array(b['pivot'], float); ps = sample(ch['position'], t) if 'position' in ch else np.zeros(3)
+        mm = M(p + ps) @ M(A=R(*rot)) @ M(-p)
+        if b['parent']: mm = out[b['parent']] @ mm
+        out[b['name']] = mm
+    return out
+
+def corrigir_chao(m, folga=0.15):
+    """se o corpo abaixa e a cabeça do martelo entraria no chão, levanta o braço do martelo só o necessário naquele
+    quadro (suavizado), para a cabeça parar em cima do chão"""
+    assar(m)
+    hb = [b for b in m.BONES if b['name'] == 'hammer'][0]
+    c = max(hb['cubes'], key=lambda c: c['s'][1])
+    o = np.array(c['f'], float); sz = np.array(c['s'], float)
+    cantos = [np.array([*(o + sz * np.array([i, j, k])), 1.0]) for i in (0, 1) for j in (0, 1) for k in (0, 1)]
+    def piso(an, t, d):
+        mm = _matrizes(m, an, t, {'arm_l': (d, 0, 0)})['hammer']
+        return min(float((mm @ q)[1]) for q in cantos)
+    for an, obj in m._anims_obj.items():
+        L = obj.length; n = max(2, int(round(L * 30))); ts = [L * i / n for i in range(n + 1)]; corr = []
+        for t in ts:
+            if piso(an, t, 0.0) >= folga: corr.append(0.0); continue
+            lo, hi = 0.0, 80.0
+            for _ in range(18):
+                mid = (lo + hi) / 2
+                if piso(an, t, mid) >= folga: hi = mid
+                else: lo = mid
+            corr.append(hi)
+        if max(corr) <= 0: continue
+        cs = np.array(corr)                                      # suaviza sem baixar abaixo do necessário
+        sm = np.maximum(cs, np.convolve(np.pad(cs, 2, mode='edge'), np.ones(5) / 5, mode='valid'))
+        if obj.loop: sm[-1] = sm[0] = max(sm[0], sm[-1])
+        obj.add('arm_l', 'rotation', (lambda ts=ts, sm=sm: lambda t: [float(np.interp(t, ts, sm)), 0, 0])())
+    assar(m)
 
 # ---------------------------------------------------------------- IK das mãos no cabo
 def _mat(piv, rot): p = np.array(piv, float); return M(p) @ M(A=R(*rot)) @ M(-p)
@@ -305,6 +351,22 @@ def braco(l, alvo, torso_rot=(0, 0, 0), body_pos=(0, 0, 0), body_rot=(0, 0, 0), 
     return np.array(melhor.x), float(np.sqrt(float(e @ e)))
 
 REPOUSO = {}
+def repouso():
+    alvos = pegada((0, 0, 0), (0, 0, 0))
+    for l in ('r', 'l'): REPOUSO[l] = braco(l, alvos[l])[0]
+
+def cadeia_punho_l():
+    T0 = QUADRIL_Y + 3.4
+    return _mat((0, T0, 0), (INCLINA, 0, 0)) @ _mat(OMBRO['l'], REPOUSO['l'][:3]) @ _mat(COTOVELO['l'], (REPOUSO['l'][3], 0, 0))
+
+def martelo_no_punho():
+    """pivô e rotação do osso do martelo, filho do punho esquerdo, para o martelo ficar no mesmo lugar do repouso"""
+    C = cadeia_punho_l()
+    P = np.array([*MARTELO_PIV, 1.0])
+    Q = (np.linalg.inv(C) @ P)[:3]
+    R_rel = C[:3, :3].T @ R(*MARTELO_ROT)
+    return Q, _euler(R_rel)
+
 def pose_repouso(m):
     """grava nos ossos dos braços a pose segurando o cabo (assim o modelo parado no Blockbench já segura o martelo)"""
     alvos = pegada((0, 0, 0), (0, 0, 0))
@@ -359,50 +421,103 @@ def golpe(a, chaves, torso=None, body=None):
 
 # ---------------------------------------------------------------- animações
 def anim_guardiao(m):
+    """animações v6 (1.9.7): só chaves, sem IK. O martelo é preso ao punho esquerdo; nos golpes a mão direita solta o cabo."""
     W = 2 * math.pi
-    # parado: respira curvado, o peso passa de uma perna para a outra, a cabeça olha em volta, o martelo balança no chão
+    # parado: respira curvado, passa o peso de uma perna para a outra, olha em volta
     T = 4.0
     a = Anim(m, 'idle', T, True)
-    ch = []; tor = []; bod = []
-    for i in range(13):
-        t = T * i / 12; p = W * t / T
-        ch.append((t, (0, 0.15 * math.sin(2 * p), 0.3 * math.sin(p)), (0.6 * math.sin(p), 1.2 * math.sin(p + 0.8), -1.0 * max(0.0, math.sin(2 * p))), None))
-        tor.append((t, (-2.5 * math.sin(2 * p + 0.6) - 1, 3 * math.sin(p), 1.5 * math.sin(p + 0.4))))
-        bod.append((t, (0.35 * math.sin(p), -0.25 + 0.25 * math.cos(2 * p), 0), (0, 2 * math.sin(p), 1.5 * math.sin(p))))
-    golpe(a, ch, torso=tor, body=bod)
+    a.add('torso', 'rotation', lambda t: [-1.5 * math.sin(2 * W * t / T + 0.6), 2 * math.sin(W * t / T), 1.2 * math.sin(W * t / T + 0.4)])
+    a.add('body', 'position', lambda t: [0.3 * math.sin(W * t / T), -0.2 + 0.2 * math.cos(2 * W * t / T), 0])
+    a.add('body', 'rotation', lambda t: [0, 0, 1.2 * math.sin(W * t / T)])
+    a.add('arm_r', 'rotation', lambda t: [1.5 * math.sin(2 * W * t / T + 1.0), 0, 0])
     a.K('head', 'rotation', [(0, (0, 0, 0)), (0.6, (3, 18, 0), 'io'), (1.6, (3, 18, 0)), (2.2, (-2, -14, -2), 'io'), (3.2, (-2, -14, -2)), (4.0, (0, 0, 0), 'io')])
-    a.onda('horn_r', 'rotation', (0, 0, 0), 1)
-    # andando como no GIF: passos pesados com o corpo subindo e descendo, rebolando, e o martelo quicando no chão
+    # andando: passos pesados, sobe e desce, rebola; o martelo arrasta e quica de leve
     T = 1.3
     a = Anim(m, 'walk', T, True)
-    ch = []; tor = []; bod = []
-    for i in range(13):
-        t = T * i / 12; p = W * t / T
-        ch.append((t, (0, 0.5 * max(0.0, math.sin(2 * p)), 0.9 * math.sin(p)), (0, -4 * math.sin(p), -6 * max(0.0, math.sin(2 * p + 0.5))), None))
-        tor.append((t, (-3 + 2.5 * math.cos(2 * p), -7 * math.sin(p + 0.4), -3.5 * math.sin(p + 0.3))))
-        bod.append((t, (0.5 * math.sin(p), 1.0 * abs(math.cos(p)) - 0.8, 0), (0, 6 * math.sin(p), 4 * math.sin(p))))
-    golpe(a, ch, torso=tor, body=bod)
     for s_, l in ((1, 'r'), (-1, 'l')):
         a.add('leg_' + l, 'rotation', (lambda s_=s_: lambda t: [24 * s_ * math.sin(W * t / T), -5 * s_ * math.sin(W * t / T), 0])())
         a.add('shin_' + l, 'rotation', (lambda s_=s_: lambda t: [-36 * max(0.0, s_ * math.cos(W * t / T)) ** 1.3, 0, 0])())
         a.add('foot_' + l, 'rotation', (lambda s_=s_: lambda t: [14 * max(0.0, s_ * math.cos(W * t / T)) - 8 * s_ * math.sin(W * t / T), 0, 0])())
-    a.add('head', 'rotation', lambda t: [3 * math.cos(2 * W * t / T + 0.8), 5 * math.sin(W * t / T + 1.2), 2 * math.sin(W * t / T + 1.0)])
-    a.add('horn_r', 'rotation', lambda t: [0, 0, 0])
-    # ---- golpes: o caminho do martelo é calculado quadro a quadro (ver trajetoria)
-    golpe_de_lado(m); martelada(m); salto(m)
+    a.add('body', 'position', lambda t: [0.4 * math.sin(W * t / T), 0.8 * abs(math.cos(W * t / T)) - 0.6, 0])
+    a.add('body', 'rotation', lambda t: [0, 4 * math.sin(W * t / T), 3 * math.sin(W * t / T)])
+    a.add('torso', 'rotation', lambda t: [-1.5 + 1.5 * math.cos(2 * W * t / T), -4 * math.sin(W * t / T + 0.4), -2 * math.sin(W * t / T + 0.3)])
+    a.add('head', 'rotation', lambda t: [2.5 * math.cos(2 * W * t / T + 0.8), 4 * math.sin(W * t / T + 1.2), 1.5 * math.sin(W * t / T + 1.0)])
+    a.add('arm_l', 'rotation', lambda t: [2.5 + 2.5 * math.sin(2 * W * t / T + 0.5), 0, 0])          # martelo quica no chão
+    a.add('arm_r', 'rotation', lambda t: [2.5 + 2.5 * math.sin(2 * W * t / T + 0.5), 0, 0])
+    golpe_ascendente(m); pancada(m); giro(m); pisao(m)
     a = Anim(m, 'hit', 0.45, False)
-    golpe(a, [(0, (0, 0, 0), (0, 0, 0), None), (0.1, (0, 0.5, 0.5), (0, 0, 0), 'expoout'), (0.45, (0, 0, 0), (0, 0, 0), None)],
-          torso=[(0, (0, 0, 0)), (0.1, (10, 0, 4), 'expoout'), (0.45, (0, 0, 0))])
-    # morte: solta o martelo, cai de joelhos e tomba para a frente; o olho apaga
+    a.K('torso', 'rotation', [(0, (0, 0, 0)), (0.1, (8, -6, 4), 'expoout'), (0.45, (0, 0, 0), 'io')])
+    a.K('head', 'rotation', [(0, (0, 0, 0)), (0.1, (-10, 8, 0), 'expoout'), (0.45, (0, 0, 0), 'io')])
+    a.K('body', 'position', [(0, (0, 0, 0)), (0.1, (0, 0, 1.2), 'expoout'), (0.45, (0, 0, 0), 'io')])
+    # morte: solta o martelo, cai de joelhos e tomba de lado
     a = Anim(m, 'death', 1.6, False)
-    a.K('hammer', 'rotation', [(0, (0, 0, 0)), (0.3, (0, 0, 0)), (0.8, (0, 0, -8), 'in'), (1.6, (0, 0, -8))])
-    a.K('hammer', 'position', [(0, (0, 0, 0)), (0.3, (0, 0, 0)), (0.8, (2, 0, -1), 'in'), (1.6, (2, 0, -1))])
-    a.sym('leg', 'rotation', [(0, (0, 0, 0)), (0.45, (45, 0, 0), 'in'), (1.6, (45, 0, 0))])
-    a.sym('shin', 'rotation', [(0, (0, 0, 0)), (0.45, (-50, 0, 0), 'in'), (1.6, (-50, 0, 0))])
-    a.K('body', 'position', [(0, (0, 0, 0)), (0.45, (0, -4, 0), 'in'), (1.0, (0, -4, 0)), (1.35, (0, -6, -4), 'in'), (1.6, (0, -6.5, -4.5))])
-    a.K('torso', 'rotation', [(0, (0, 0, 0)), (0.5, (-8, 0, 0)), (1.0, (-12, 0, 0)), (1.35, (-70, 0, 0), 'in'), (1.6, (-74, 0, 0))])
-    a.sym('arm', 'rotation', [(0, (0, 0, 0)), (0.5, (-20, 0, -10)), (1.35, (-60, 0, -20), 'in'), (1.6, (-62, 0, -20))])
+    a.K('arm_r', 'rotation', [(0, (0, 0, 0)), (0.3, (-10, 0, 15), 'out'), (1.6, (-15, 0, 20))])
+    a.K('arm_l', 'rotation', [(0, (0, 0, 0)), (0.3, (12, 0, 0), 'out'), (0.6, (10, 0, 0)), (1.6, (10, 0, 0))])
+    a.sym('leg', 'rotation', [(0, (0, 0, 0)), (0.45, (40, 0, 0), 'in'), (1.6, (40, 0, 0))])
+    a.sym('shin', 'rotation', [(0, (0, 0, 0)), (0.45, (-45, 0, 0), 'in'), (1.6, (-45, 0, 0))])
+    a.K('body', 'position', [(0, (0, 0, 0)), (0.45, (0, -3, 0), 'in'), (1.0, (0, -3, 0)), (1.4, (0, -4, 1), 'in'), (1.6, (0, -4.2, 1))])
+    a.K('body', 'rotation', [(0, (0, 0, 0)), (1.0, (0, 0, 0)), (1.4, (0, 0, 30), 'in'), (1.6, (0, 0, 32))])
+    a.K('torso', 'rotation', [(0, (0, 0, 0)), (0.5, (-10, 0, 0), 'out'), (1.0, (-14, 0, 0)), (1.6, (-18, 0, 0))])
+    a.K('head', 'rotation', [(0, (0, 0, 0)), (0.5, (15, 0, 0)), (1.6, (25, 10, 0))])
 
+def golpe_ascendente(m):
+    """golpe ascendente (1,0 s, acerta em 0,45): recolhe o martelo, gira a cintura e varre de baixo para cima na frente,
+    jogando o alvo para o alto; a mão direita solta o cabo e abre para equilibrar"""
+    a = Anim(m, 'attack', 1.0, False)
+    a.K('arm_l', 'rotation', [(0, (0, 0, 0)), (0.3, (-12, 0, 0), 'io'), (0.45, (95, 0, 0), 'in'), (0.6, (108, 0, 0), 'out'), (0.75, (100, 0, 0), 'io'), (1.0, (0, 0, 0), 'io')])
+    a.K('fore_l', 'rotation', [(0, (0, 0, 0)), (0.3, (10, 0, 0), 'io'), (0.45, (-10, 0, 0), 'in'), (0.75, (-6, 0, 0), 'io'), (1.0, (0, 0, 0), 'io')])
+    a.K('arm_r', 'rotation', [(0, (0, 0, 0)), (0.15, (-20, 0, 25), 'out'), (0.45, (-35, 0, 35), 'io'), (0.8, (-25, 0, 25), 'io'), (1.0, (0, 0, 0), 'io')])
+    a.K('fore_r', 'rotation', [(0, (0, 0, 0)), (0.15, (-30, 0, 0), 'out'), (0.8, (-30, 0, 0)), (1.0, (0, 0, 0), 'io')])
+    a.K('torso', 'rotation', [(0, (0, 0, 0)), (0.3, (-6, 22, 0), 'io'), (0.45, (12, -18, 0), 'in'), (0.6, (14, -22, 0), 'out'), (1.0, (0, 0, 0), 'io')])
+    a.K('body', 'position', [(0, (0, 0, 0)), (0.3, (0, -1.2, 0.8), 'io'), (0.45, (0, 0.4, -1.2), 'in'), (0.6, (0, 0.5, -1.4), 'out'), (1.0, (0, 0, 0), 'io')])
+    a.K('leg_r', 'rotation', [(0, (0, 0, 0)), (0.3, (10, 0, 0), 'io'), (0.45, (-14, 0, 0), 'in'), (1.0, (0, 0, 0), 'io')])
+    a.K('leg_l', 'rotation', [(0, (0, 0, 0)), (0.3, (-10, 0, 0), 'io'), (0.45, (14, 0, 0), 'in'), (1.0, (0, 0, 0), 'io')])
+    a.K('head', 'rotation', [(0, (0, 0, 0)), (0.3, (6, -10, 0), 'io'), (0.5, (-10, 8, 0), 'in'), (1.0, (0, 0, 0), 'io')])
+
+def pancada(m):
+    """pancada (1,2 s, acerta em 0,7): ergue o martelo com um braço até em cima, segura um instante e desce com tudo,
+    batendo a cabeça do martelo no chão bem onde ela fica apoiada; o martelo quica e o corpo sente o impacto"""
+    a = Anim(m, 'smash', 1.2, False)
+    a.K('arm_l', 'rotation', [(0, (0, 0, 0)), (0.5, (150, 0, 0), 'out'), (0.58, (154, 0, 0), 'io'), (0.7, (0, 0, 0), 'in'), (0.77, (9, 0, 0), 'out'),
+                              (0.85, (0, 0, 0), 'in'), (0.9, (3, 0, 0), 'out'), (0.95, (0, 0, 0), 'in'), (1.2, (0, 0, 0))])
+    a.K('fore_l', 'rotation', [(0, (0, 0, 0)), (0.5, (-25, 0, 0), 'out'), (0.58, (-28, 0, 0)), (0.7, (0, 0, 0), 'in'), (1.2, (0, 0, 0))])
+    a.K('arm_r', 'rotation', [(0, (0, 0, 0)), (0.2, (-15, 0, 20), 'out'), (0.58, (-25, 0, 30), 'io'), (0.7, (-5, 0, 15), 'in'), (1.2, (0, 0, 0), 'io')])
+    a.K('fore_r', 'rotation', [(0, (0, 0, 0)), (0.2, (-35, 0, 0), 'out'), (0.7, (-35, 0, 0)), (1.2, (0, 0, 0), 'io')])
+    a.K('torso', 'rotation', [(0, (0, 0, 0)), (0.5, (14, -10, 0), 'out'), (0.58, (16, -12, 0), 'io'), (0.7, (-14, 6, 0), 'in'), (0.8, (-11, 4, 0), 'out'), (1.2, (0, 0, 0), 'io')])
+    a.K('body', 'position', [(0, (0, 0, 0)), (0.5, (0, 0.6, 0.8), 'out'), (0.7, (0, -2.2, -0.8), 'in'), (0.78, (0, -1.5, -0.8), 'out'), (0.9, (0, -1.8, -0.8), 'io'), (1.2, (0, 0, 0), 'io')])
+    a.sym('shin', 'rotation', [(0, (0, 0, 0)), (0.7, (-16, 0, 0), 'in'), (0.9, (-14, 0, 0), 'io'), (1.2, (0, 0, 0), 'io')])
+    a.sym('leg', 'rotation', [(0, (0, 0, 0)), (0.7, (10, 0, 0), 'in'), (0.9, (9, 0, 0), 'io'), (1.2, (0, 0, 0), 'io')])
+    a.K('head', 'rotation', [(0, (0, 0, 0)), (0.5, (-10, 0, 0), 'out'), (0.7, (12, 0, 0), 'in'), (1.2, (0, 0, 0), 'io')])
+
+def giro(m):
+    """giro (1,1 s, acerta de 0,35 a 0,75): ergue o martelo do chão e dá uma volta inteira no lugar com ele esticado,
+    acertando tudo em volta; termina na mesma posição de antes (sem desfazer a volta)"""
+    a = Anim(m, 'spin', 1.1, False)
+    a.K('root', 'rotation', [(0, (0, 0, 0)), (0.25, (0, 25, 0), 'io'), (0.8, (0, -360, 0), 'io'), (1.1, (0, -360, 0))])   # -360 = mesma pose (o controle zera sem transição)
+    a.K('arm_l', 'rotation', [(0, (0, 0, 0)), (0.25, (30, 0, 0), 'out'), (0.8, (36, 0, 0)), (1.1, (0, 0, 0), 'io')])
+    a.K('arm_r', 'rotation', [(0, (0, 0, 0)), (0.2, (-20, 0, 30), 'out'), (0.8, (-25, 0, 35)), (1.1, (0, 0, 0), 'io')])
+    a.K('fore_r', 'rotation', [(0, (0, 0, 0)), (0.2, (-30, 0, 0), 'out'), (0.8, (-30, 0, 0)), (1.1, (0, 0, 0), 'io')])
+    a.K('torso', 'rotation', [(0, (0, 0, 0)), (0.25, (-6, 15, 0), 'io'), (0.5, (6, -12, 5), 'io'), (0.8, (4, -8, 0), 'io'), (1.1, (0, 0, 0), 'io')])
+    a.K('body', 'position', [(0, (0, 0, 0)), (0.25, (0, -1.4, 0), 'io'), (0.5, (0, -0.6, 0), 'io'), (0.8, (0, -1.2, 0), 'io'), (1.1, (0, 0, 0), 'io')])
+    a.sym('shin', 'rotation', [(0, (0, 0, 0)), (0.25, (-16, 0, 0), 'io'), (0.8, (-14, 0, 0)), (1.1, (0, 0, 0), 'io')])
+    a.sym('leg', 'rotation', [(0, (0, 0, 0)), (0.25, (10, 0, 0), 'io'), (0.8, (9, 0, 0)), (1.1, (0, 0, 0), 'io')])
+
+def pisao(m):
+    """pisão sísmico (1,2 s, acerta em 0,62): levanta o pé direito bem alto, ergue o martelo um pouco e desce os dois ao
+    mesmo tempo; sai uma onda pelo chão (quem pula na hora escapa)"""
+    a = Anim(m, 'stomp', 1.2, False)
+    a.K('leg_r', 'rotation', [(0, (0, 0, 0)), (0.45, (62, 0, -6), 'out'), (0.52, (64, 0, -6)), (0.62, (-2, 0, 0), 'in'), (0.9, (0, 0, 0)), (1.2, (0, 0, 0))])
+    a.K('shin_r', 'rotation', [(0, (0, 0, 0)), (0.45, (-68, 0, 0), 'out'), (0.52, (-70, 0, 0)), (0.62, (0, 0, 0), 'in'), (1.2, (0, 0, 0))])
+    a.K('foot_r', 'rotation', [(0, (0, 0, 0)), (0.45, (10, 0, 0), 'out'), (0.62, (0, 0, 0), 'in'), (1.2, (0, 0, 0))])
+    a.K('leg_l', 'rotation', [(0, (0, 0, 0)), (0.45, (6, 0, 6), 'out'), (0.62, (14, 0, 0), 'in'), (0.9, (12, 0, 0), 'io'), (1.2, (0, 0, 0), 'io')])
+    a.K('shin_l', 'rotation', [(0, (0, 0, 0)), (0.45, (-8, 0, 0), 'out'), (0.62, (-22, 0, 0), 'in'), (0.9, (-18, 0, 0), 'io'), (1.2, (0, 0, 0), 'io')])
+    a.K('body', 'position', [(0, (0, 0, 0)), (0.45, (1.2, 1.2, 0), 'out'), (0.62, (0, -2.4, 0), 'in'), (0.7, (0, -1.6, 0), 'out'), (0.9, (0, -2, 0), 'io'), (1.2, (0, 0, 0), 'io')])
+    a.K('body', 'rotation', [(0, (0, 0, 0)), (0.45, (0, 0, -7), 'out'), (0.62, (0, 0, 2), 'in'), (1.2, (0, 0, 0), 'io')])
+    a.K('torso', 'rotation', [(0, (0, 0, 0)), (0.45, (8, 0, 4), 'out'), (0.62, (-12, 0, -2), 'in'), (0.72, (-9, 0, 0), 'out'), (1.2, (0, 0, 0), 'io')])
+    a.K('arm_l', 'rotation', [(0, (0, 0, 0)), (0.45, (38, 0, 0), 'out'), (0.62, (0, 0, 0), 'in'), (0.69, (7, 0, 0), 'out'), (0.78, (0, 0, 0), 'in'), (1.2, (0, 0, 0))])
+    a.K('arm_r', 'rotation', [(0, (0, 0, 0)), (0.3, (-15, 0, 25), 'out'), (0.62, (-5, 0, 20), 'in'), (1.2, (0, 0, 0), 'io')])
+    a.K('fore_r', 'rotation', [(0, (0, 0, 0)), (0.3, (-30, 0, 0), 'out'), (0.9, (-30, 0, 0)), (1.2, (0, 0, 0), 'io')])
+    a.K('head', 'rotation', [(0, (0, 0, 0)), (0.45, (-8, 0, 0), 'out'), (0.62, (10, 0, 0), 'in'), (1.2, (0, 0, 0), 'io')])
 
 # ---------------------------------------------------------------- trajetórias dos golpes
 def _Rx(a): a = math.radians(a); return np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])

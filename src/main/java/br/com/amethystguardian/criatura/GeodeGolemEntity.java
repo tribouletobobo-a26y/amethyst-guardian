@@ -28,13 +28,13 @@ import net.minecraft.world.phys.Vec3;
 import java.util.EnumSet;
 
 /**
- * Guardião de Geodo (1.9.5): modelo refeito do zero a partir da referência do autor (cabeça com aba e focinho,
- * ombreiras em placa, martelo de cabeça gigante), em ametista.
+ * Guardião de Geodo (1.9.7): golpes novos, feitos só com chaves de animação (o martelo é preso à mão da ponta do cabo).
  * <ul>
- *   <li><b>golpe de lado</b>: varre a frente com o martelo e acerta todo mundo num arco de ~2,8 blocos, jogando para o lado;</li>
- *   <li><b>martelada</b> (a cada 3º golpe): ergue o martelo sobre a cabeça e desce na frente, muito forte;</li>
- *   <li><b>salto com martelada</b> (a cada ~10 s, de 4 a 10 blocos): pula em você e bate no chão; acerta em volta e joga para cima.
- *       Quem estiver no ar na hora escapa. Serve para alcançar quem foge ou atira de longe;</li>
+ *   <li><b>golpe ascendente</b>: varre de baixo para cima na frente e joga o alvo para o alto;</li>
+ *   <li><b>pancada</b> (a cada 3º golpe): ergue o martelo com um braço e bate no chão na frente, muito forte;</li>
+ *   <li><b>giro</b>: quando tem gente dos lados ou atrás (ou 2+ por perto), dá uma volta inteira com o martelo e acerta tudo em volta;</li>
+ *   <li><b>pisão sísmico</b> (a cada ~10 s, de 4 a 10 blocos): pisa e bate o martelo, e uma onda corre pelo chão até 7 blocos.
+ *       Quem estiver no ar quando a onda passar escapa;</li>
  *   <li>lento, pesado, não é empurrado.</li>
  * </ul>
  */
@@ -52,7 +52,7 @@ public class GeodeGolemEntity extends SanctuaryMob {
     }
 
     @Override protected boolean animaGolpe() { return false; }
-    @Override protected String[] animacoesExtras() { return new String[] {"smash", "slam"}; }
+    @Override protected String[] animacoesExtras() { return new String[] {"smash", "spin", "stomp"}; }
 
     @Override
     protected void registerGoals() {
@@ -78,8 +78,10 @@ public class GeodeGolemEntity extends SanctuaryMob {
     private Vec3 frente() { return Vec3.directionFromRotation(0, this.yBodyRot); }
 
     private final class CombateGoal extends Goal {
-        private static final int SWEEP = 0, SMASH = 1, SLAM = 2;
-        private int golpe = -1, tipo, recarga = 10, salto = 80, repath = 0, contagem = 0;
+        private static final int ASCENDENTE = 0, PANCADA = 1, GIRO = 2, PISAO = 3;
+        private int golpe = -1, tipo, recarga = 10, pisao = 80, giro = 0, repath = 0, contagem = 0;
+        private final java.util.Set<LivingEntity> acertados = new java.util.HashSet<>();
+        private Vec3 centroOnda = Vec3.ZERO;
 
         CombateGoal() { this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP)); }
 
@@ -90,32 +92,40 @@ public class GeodeGolemEntity extends SanctuaryMob {
 
         private double alcance(LivingEntity alvo) { double r = getBbWidth() * 0.5D + alvo.getBbWidth() * 0.5D + 1.9D; return r * r; }
 
+        /** quantos inimigos perto, e se algum está dos lados ou atrás */
+        private boolean cercado(ServerLevel sl, LivingEntity alvo) {
+            Vec3 f = frente(); int n = 0; boolean atras = false;
+            for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(3.0D, 1.0D, 3.0D), e -> e != GeodeGolemEntity.this && e.isAlive() && !(e instanceof SanctuaryMob))) {
+                if (e instanceof Player p && (p.isCreative() || p.isSpectator())) continue;
+                n++;
+                Vec3 d = e.position().subtract(position()).multiply(1, 0, 1);
+                if (d.lengthSqr() > 1.0E-4 && d.normalize().dot(f) < 0.1D) atras = true;
+            }
+            return n >= 2 || atras;
+        }
+
         @Override
         public void tick() {
             LivingEntity alvo = getTarget();
             if (alvo == null) return;
             double d2 = distanceToSqr(alvo);
             if (recarga > 0) recarga--;
-            if (salto > 0) salto--;
+            if (pisao > 0) pisao--;
+            if (giro > 0) giro--;
 
             if (golpe >= 0) {
                 getNavigation().stop();
                 golpe++;
-                if (golpe < (tipo == SLAM ? 8 : 6)) getLookControl().setLookAt(alvo, 30.0F, 30.0F);   // mira até começar a descer
+                if (tipo != GIRO && golpe < 6) getLookControl().setLookAt(alvo, 30.0F, 30.0F);   // mira até começar o golpe
                 if (!(level() instanceof ServerLevel sl)) return;
                 switch (tipo) {
-                    case SWEEP -> { if (golpe == 10) varrer(sl); if (golpe >= 20) fim(14); }
-                    case SMASH -> { if (golpe == 12) martelada(sl); if (golpe >= 24) fim(16); }
-                    case SLAM -> {
-                        if (golpe == 8) {                           // pula na direção do alvo
-                            Vec3 d = alvo.position().subtract(position()).multiply(1, 0, 1);
-                            double dist = d.length();
-                            d = d.normalize().scale(Mth.clamp(dist * 0.105D, 0.3D, 1.0D));
-                            setDeltaMovement(d.x, 0.62D, d.z);
-                            playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.2F, 0.5F);
-                        }
-                        if (golpe == 20) pancada(sl);
-                        if (golpe >= 34) fim(18);
+                    case ASCENDENTE -> { if (golpe == 9) ascendente(sl); if (golpe >= 20) fim(14); }
+                    case PANCADA -> { if (golpe == 14) pancada(sl); if (golpe >= 24) fim(16); }
+                    case GIRO -> { if (golpe >= 7 && golpe <= 16) girar(sl); if (golpe >= 22) fim(14); }
+                    case PISAO -> {
+                        if (golpe == 12) { centroOnda = position(); impacto(sl, position().add(frente().scale(1.0D)), 50); playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.8F, 0.4F); }
+                        if (golpe >= 12 && golpe <= 21) onda(sl, (golpe - 11) * 0.75D);
+                        if (golpe >= 24) fim(18);
                     }
                 }
                 return;
@@ -123,45 +133,49 @@ public class GeodeGolemEntity extends SanctuaryMob {
 
             getLookControl().setLookAt(alvo, 20.0F, 20.0F);
             boolean vendo = getSensing().hasLineOfSight(alvo);
-            if (salto <= 0 && onGround() && vendo && d2 > 4.0D * 4.0D && d2 < 10.0D * 10.0D && Math.abs(alvo.getY() - getY()) < 3.0D) {
-                comecar(SLAM, "slam"); salto = 200 + getRandom().nextInt(60);
+            if (level() instanceof ServerLevel sl && giro <= 0 && d2 < 3.5D * 3.5D && cercado(sl, alvo)) {
+                comecar(GIRO, "spin"); giro = 160;
+                return;
+            }
+            if (pisao <= 0 && onGround() && vendo && d2 > 4.0D * 4.0D && d2 < 10.0D * 10.0D && Math.abs(alvo.getY() - getY()) < 3.0D) {
+                comecar(PISAO, "stomp"); pisao = 200 + getRandom().nextInt(60);
                 return;
             }
             if (d2 <= alcance(alvo) && recarga <= 0) {
-                if (contagem++ % 3 == 2) comecar(SMASH, "smash"); else comecar(SWEEP, "attack");
+                if (contagem++ % 3 == 2) comecar(PANCADA, "smash"); else comecar(ASCENDENTE, "attack");
                 return;
             }
             if (--repath <= 0) { getNavigation().moveTo(alvo, 1.0D); repath = 6 + getRandom().nextInt(6); }
         }
 
-        private void comecar(int t, String anim) { tipo = t; golpe = 0; getNavigation().stop(); triggerAnim("attack", anim); }
+        private void comecar(int t, String anim) { tipo = t; golpe = 0; acertados.clear(); getNavigation().stop(); triggerAnim("attack", anim); }
         private void fim(int espera) { golpe = -1; recarga = espera; }
 
-        /** golpe de lado: arco de ~120° na frente, até 2,8 blocos */
-        private void varrer(ServerLevel sl) {
+        private boolean valido(LivingEntity e) {
+            return e != GeodeGolemEntity.this && e.isAlive() && !(e instanceof SanctuaryMob) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()));
+        }
+
+        /** golpe ascendente: arco de ~120° na frente, até 2,8 blocos; joga para o alto */
+        private void ascendente(ServerLevel sl) {
             Vec3 f = frente();
-            Vec3 lado = new Vec3(f.z, 0, -f.x);                     // para a esquerda de quem olha
-            for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(3.0D, 1.0D, 3.0D), e -> e != GeodeGolemEntity.this && e.isAlive() && !(e instanceof SanctuaryMob))) {
-                if (e instanceof Player p && (p.isCreative() || p.isSpectator())) continue;
+            for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(3.0D, 1.5D, 3.0D), this::valido)) {
                 Vec3 d = e.position().subtract(position()).multiply(1, 0, 1);
                 double dist = d.length() - e.getBbWidth() * 0.5D;
                 if (dist > 2.8D || (d.lengthSqr() > 1.0E-4 && d.normalize().dot(f) < 0.45D)) continue;
                 e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
-                e.push(lado.x * 1.1D + f.x * 0.4D, 0.35D, lado.z * 1.1D + f.z * 0.4D);
+                e.push(f.x * 0.4D, 0.75D, f.z * 0.4D);
                 sincronizar(e);
             }
             playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.4F, 0.6F);
-            Vec3 c = position().add(f.scale(1.8D));
-            sl.sendParticles(ParticleTypes.SWEEP_ATTACK, c.x, getY() + 1.0D, c.z, 1, 0, 0, 0, 0);
         }
 
-        /** martelada de cima: acerta forte na frente e espalha um pouco de dano em volta do ponto */
-        private void martelada(ServerLevel sl) {
-            Vec3 c = position().add(frente().scale(2.3D));
+        /** pancada: acerta forte onde a cabeça do martelo cai (na frente, um pouco para a direita) */
+        private void pancada(ServerLevel sl) {
+            Vec3 f = frente(); Vec3 dir = new Vec3(-f.z, 0, f.x);           // direita de quem olha
+            Vec3 c = position().add(f.scale(1.6D)).add(dir.scale(0.9D));
             impacto(sl, c, 30);
             playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.6F, 0.6F);
-            for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(1.8D, 1.5D, 1.8D), e -> e != GeodeGolemEntity.this && e.isAlive() && !(e instanceof SanctuaryMob))) {
-                if (e instanceof Player p && (p.isCreative() || p.isSpectator())) continue;
+            for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c, c).inflate(1.9D, 1.5D, 1.9D), this::valido)) {
                 double dist = Math.sqrt(e.distanceToSqr(c.x, getY(), c.z));
                 e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), dist < 1.3D ? 14.0F : 7.0F);
                 e.push(0, 0.3D, 0);
@@ -169,20 +183,39 @@ public class GeodeGolemEntity extends SanctuaryMob {
             }
         }
 
-        /** salto com martelada: dano em área de 4,5 blocos, joga para cima; quem está no ar escapa */
-        private void pancada(ServerLevel sl) {
-            Vec3 c = position().add(frente().scale(2.0D));
-            impacto(sl, c, 80);
-            sl.sendParticles(ParticleTypes.EXPLOSION, c.x, getY() + 0.3D, c.z, 3, 0.8, 0.1, 0.8, 0.0);
-            playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.8F, 0.4F);
-            for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(5.0D, 1.5D, 5.0D), e -> e != GeodeGolemEntity.this && e.isAlive() && !(e instanceof SanctuaryMob))) {
-                if (e instanceof Player p && (p.isCreative() || p.isSpectator())) continue;
-                double dist = Math.sqrt(e.distanceToSqr(c.x, getY(), c.z));
-                if (dist > 4.5D || !e.onGround()) continue;
-                e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), (float) (11.0D * (1.0D - dist / 6.5D)));
-                Vec3 d = e.position().subtract(c).multiply(1, 0, 1);
-                if (d.lengthSqr() > 1.0E-4) d = d.normalize().scale(0.55D);
-                e.push(d.x, 0.7D, d.z);
+        /** giro: acerta cada um uma vez, em volta, até 3,2 blocos; empurra para fora */
+        private void girar(ServerLevel sl) {
+            if (golpe == 7) playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.6F, 0.5F);
+            for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(3.4D, 1.0D, 3.4D), this::valido)) {
+                if (acertados.contains(e)) continue;
+                Vec3 d = e.position().subtract(position()).multiply(1, 0, 1);
+                if (d.length() - e.getBbWidth() * 0.5D > 3.2D) continue;
+                acertados.add(e);
+                e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), 8.0F);
+                if (d.lengthSqr() > 1.0E-4) d = d.normalize().scale(1.0D);
+                e.push(d.x, 0.35D, d.z);
+                sincronizar(e);
+            }
+            if (golpe % 2 == 0) sl.sendParticles(ParticleTypes.SWEEP_ATTACK, getX(), getY() + 1.0D, getZ(), 2, 1.6, 0.1, 1.6, 0);
+        }
+
+        /** onda do pisão: um anel que cresce; acerta uma vez quem estiver no chão na faixa do anel */
+        private void onda(ServerLevel sl, double raio) {
+            int pontos = (int) (raio * 10);
+            for (int i = 0; i < pontos; i++) {
+                double a = Math.PI * 2 * i / pontos;
+                double x = centroOnda.x + Math.cos(a) * raio, z = centroOnda.z + Math.sin(a) * raio;
+                sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()), x, centroOnda.y + 0.1D, z, 1, 0.05, 0.05, 0.05, 0.05);
+            }
+            for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(raio + 1.0D, 1.5D, raio + 1.0D), this::valido)) {
+                if (acertados.contains(e) || !e.onGround()) continue;
+                double dist = Math.sqrt(e.distanceToSqr(centroOnda.x, e.getY(), centroOnda.z));
+                if (Math.abs(dist - raio) > 0.9D) continue;
+                acertados.add(e);
+                e.hurtServer(sl, damageSources().mobAttack(GeodeGolemEntity.this), (float) Math.max(4.0D, 10.0D - raio));
+                Vec3 d = e.position().subtract(centroOnda).multiply(1, 0, 1);
+                if (d.lengthSqr() > 1.0E-4) d = d.normalize().scale(0.4D);
+                e.push(d.x, 0.6D, d.z);
                 sincronizar(e);
             }
         }

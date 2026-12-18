@@ -315,19 +315,21 @@ Em todos os andares do [Santuário do Geodo](santuario.html): nas **prisões** e
     'geode_golem': dict(
         nome='Guardião de Geodo', cat='Monstro', icone='geode_golem_icon', img='../img/criatura_geode_golem.png',
         desc='Cavaleiro de pedra **curvado e largo**, de armadura de ametista escura com **frisos de ouro em espiral**. A cabeça tem uma **aba larga** e um **focinho** com um **olho de cristal** na quina, e **chifres de osso**. Tem ombreiras claras enormes e arrasta um **martelo de cabeça gigante**.',
-        attrs=[('Vida', 90), ('Golpe de lado', 9), ('Martelada', 14), ('Salto com martelada', 'até 11, em área'), ('Armadura', 10), ('Resistência a empurrão', 'Total')],
+        attrs=[('Vida', 90), ('Golpe ascendente', 9), ('Pancada', 14), ('Giro', '8, em volta'), ('Pisão sísmico', 'até 9, onda de 7 blocos'), ('Armadura', 10), ('Resistência a empurrão', 'Total')],
         corpo='''## Onde aparece
 Protege as **tesourarias** e às vezes as **encruzilhadas** do [Santuário do Geodo](santuario.html).
 
 ## Como ele luta
-- **Golpe de lado:** varre a frente com o martelo, acerta todo mundo num arco de quase 3 blocos e joga para o lado.
-- **Martelada:** a cada três golpes, ergue o martelo sobre a cabeça e desce na frente. É o golpe mais forte.
-- **Salto com martelada:** quando você está de 4 a 10 blocos, ele **agacha, pula em você** e bate no chão. Acerta em volta e joga para cima. Fugir ou ficar só no arco não adianta.
+- **Golpe ascendente:** varre de baixo para cima na frente e joga você para o alto.
+- **Pancada:** a cada três golpes, ergue o martelo com um braço e bate no chão na frente, um pouco para o lado do martelo. É o golpe mais forte.
+- **Giro:** se tiver gente dos lados, atrás ou mais de um por perto, ele dá **uma volta inteira** com o martelo e acerta tudo em volta.
+- **Pisão sísmico:** quando você está de 4 a 10 blocos, ele **levanta o pé**, pisa e bate o martelo. Uma **onda de cristal** corre pelo chão até 7 blocos.
 
 ## Como lidar
-- O golpe de lado só acerta na frente: fique **atrás ou do lado** dele.
-- Quando ele **erguer o martelo**, saia da frente: a martelada demora meio segundo para descer.
-- Quando ele **agachar para pular**, pule na hora em que ele cair: quem está no ar não leva a pancada.
+- O golpe ascendente e a pancada só acertam **na frente**: fique do lado contrário ao martelo.
+- Quando ele **erguer o martelo** acima da cabeça, saia da frente: a pancada demora meio segundo para descer.
+- Atacar pelas costas faz ele **girar**: dê um passo para trás quando ele começar.
+- Quando ele **levantar o pé**, **pule** na hora em que a onda chegar em você.
 
 ## O que solta
 2 a 5 fragmentos de ametista, 1 a 3 calcitas, 1 a 2 [Fragmentos de Ametista](item-amethyst_fragment.html) e, às vezes, uma [Barra de Ametista Refinada](item-refined_amethyst_ingot.html).''',
