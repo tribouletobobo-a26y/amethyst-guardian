@@ -59,6 +59,7 @@ public class GeodeGolemEntity extends SanctuaryMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        ataque = new CombateGoal();
         this.goalSelector.addGoal(2, ataque);
         this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.6D));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0F));
@@ -78,7 +79,7 @@ public class GeodeGolemEntity extends SanctuaryMob {
     }
 
     /** depois que a martelada começa (tick 6), ele não segue mais o alvo: dá para desviar */
-    private final CombateGoal ataque = new CombateGoal();
+    private CombateGoal ataque;   // criado em registerGoals (que roda dentro do construtor do Mob, antes dos campos)
     @Override protected boolean miraTravada() { return ataque != null && ataque.golpe >= 6; }
     @Override protected float giroMaximo() { return 14.0F; }
 
