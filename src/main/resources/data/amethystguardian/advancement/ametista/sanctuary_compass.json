@@ -1,0 +1,30 @@
+{
+  "parent": "amethystguardian:ametista/geode_seal",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:sanctuary_compass"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.sanctuary_compass.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.sanctuary_compass.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tem": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "amethystguardian:sanctuary_compass"
+          }
+        ]
+      }
+    }
+  }
+}

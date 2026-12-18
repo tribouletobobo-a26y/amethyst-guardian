@@ -1,0 +1,40 @@
+{
+  "parent": "amethystguardian:ametista/sanctuary_found",
+  "display": {
+    "icon": {
+      "id": "amethystguardian:phantom_sentinel_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.sanctuary_sentinel.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.sanctuary_sentinel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "k": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "amethystguardian:phantom_sentinel"
+          }
+        },
+        "killing_blow": {
+          "tags": [
+            {
+              "expected": true,
+              "id": "#minecraft:is_projectile"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

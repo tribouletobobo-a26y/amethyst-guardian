@@ -61,7 +61,10 @@ class Piece:
                  {'id': 'minecraft:jigsaw', 'name': ENTRADA if entry else SAIDA, 'target': 'minecraft:empty' if entry else ENTRADA,
                   'pool': 'minecraft:empty' if entry else POOL + pool, 'final_state': 'minecraft:air', 'joint': 'aligned',
                   'placement_priority': prio, 'selection_priority': prio})
-    def chest(self, x, y, z, facing, loot=LOOT):
+    def chest(self, x, y, z, facing, loot=None):
+        # (1.9.10) cada andar tem o seu saque; a tesouraria do andar de baixo é a mais rica
+        if loot is None: loot = LOOT + '_' + ANDAR
+        elif loot == LOOT_RICH: loot = LOOT_RICH + '_' + ('c' if ANDAR == 'c' else 'b')
         self.set(x, y, z, 'minecraft:chest', {'facing': facing, 'type': 'single', 'waterlogged': 'false'}, {'id': 'minecraft:chest', 'LootTable': loot})
     def cluster(self, x, y, z, facing='up', kind='amethyst_cluster'):
         self.set(x, y, z, 'minecraft:' + kind, {'facing': facing, 'waterlogged': 'false'})
@@ -766,21 +769,44 @@ def item(name, w, lo=1, hi=1, extra=None):
     if f: e['functions'] = f
     return e
 ench = [{'function': 'minecraft:enchant_randomly'}]
-wj('loot_table/chests/geode_sanctuary.json', {'type': 'minecraft:chest', 'pools': [
-    {'rolls': {'type': 'minecraft:uniform', 'min': 4, 'max': 8}, 'entries': [
-        item('minecraft:amethyst_shard', 20, 3, 9), item(NS + ':amethyst_fragment', 12, 1, 4), item('minecraft:calcite', 8, 2, 8),
-        item('minecraft:iron_ingot', 10, 2, 6), item('minecraft:gold_ingot', 6, 1, 4), item('minecraft:redstone', 6, 3, 9),
-        item('minecraft:book', 6, 1, 3), item('minecraft:candle', 5, 1, 3), item('minecraft:bread', 6, 2, 5),
-        item(NS + ':refined_amethyst_ingot', 5, 1, 2), item(NS + ':arcane_crystal', 3), item('minecraft:diamond', 2, 1, 2),
-        item('minecraft:book', 3, 1, 1, ench), item(NS + ':amethyst_apple', 2)]},
-    {'rolls': 1, 'conditions': [{'condition': 'minecraft:random_chance', 'chance': 0.25}], 'entries': [item(NS + ':geode_seal', 1)]}]})
-wj('loot_table/chests/geode_sanctuary_treasury.json', {'type': 'minecraft:chest', 'pools': [
-    {'rolls': {'type': 'minecraft:uniform', 'min': 5, 'max': 9}, 'entries': [
-        item(NS + ':refined_amethyst_ingot', 10, 2, 4), item(NS + ':arcane_crystal', 8, 1, 3), item('minecraft:diamond', 8, 1, 4),
-        item('minecraft:emerald', 8, 2, 6), item('minecraft:golden_apple', 5, 1, 2), item(NS + ':amethyst_apple', 5, 1, 2),
-        item(NS + ':arcane_amethyst_potion', 4), item('minecraft:book', 5, 1, 1, ench), item('minecraft:enchanted_golden_apple', 1),
-        item(NS + ':amethyst_fragment', 10, 2, 5)]},
-    {'rolls': 1, 'entries': [item(NS + ':geode_seal', 1)]}]})
+def baus(nome, rolls, itens, selo):
+    pools = [{'rolls': {'type': 'minecraft:uniform', 'min': rolls[0], 'max': rolls[1]}, 'entries': itens}]
+    if selo: pools.append({'rolls': 1, 'conditions': [{'condition': 'minecraft:random_chance', 'chance': selo}], 'entries': [item(NS + ':geode_seal', 1)]})
+    wj('loot_table/chests/' + nome + '.json', {'type': 'minecraft:chest', 'pools': pools})
+arma = [{'function': 'minecraft:enchant_randomly'}, {'function': 'minecraft:set_damage', 'damage': {'type': 'minecraft:uniform', 'min': 0.4, 'max': 0.9}}]
+# andar de cima (biblioteca, capela, refeitório, jardim): livros, velas, mantimentos e pouco metal
+baus('geode_sanctuary_a', (4, 7), [
+    item('minecraft:amethyst_shard', 20, 3, 9), item(NS + ':amethyst_fragment', 12, 1, 3), item('minecraft:book', 12, 1, 4),
+    item('minecraft:book', 6, 1, 1, ench), item('minecraft:paper', 8, 2, 6), item('minecraft:candle', 8, 1, 4),
+    item('minecraft:bread', 10, 2, 5), item('minecraft:baked_potato', 6, 2, 5), item('minecraft:calcite', 8, 2, 8),
+    item('minecraft:iron_ingot', 5, 1, 3), item('minecraft:experience_bottle', 4, 1, 3), item(NS + ':amethyst_apple', 1)], 0.1)
+# andar do meio (prisão, laboratório, arquivo): metal, redstone, pó de luz, poções e cristais
+baus('geode_sanctuary_b', (4, 8), [
+    item('minecraft:amethyst_shard', 14, 3, 9), item(NS + ':amethyst_fragment', 12, 1, 4), item('minecraft:iron_ingot', 12, 2, 6),
+    item('minecraft:gold_ingot', 8, 1, 4), item('minecraft:redstone', 8, 3, 9), item('minecraft:glowstone_dust', 6, 2, 6),
+    item(NS + ':refined_amethyst_ingot', 6, 1, 2), item(NS + ':arcane_crystal', 4, 1, 1), item(NS + ':arcane_amethyst_potion', 3),
+    item('minecraft:book', 4, 1, 1, ench), item('minecraft:diamond', 2, 1, 2), item('minecraft:iron_sword', 3, 1, 1, arma)], 0.25)
+# andar de baixo (cripta, tesouraria, capela): diamante, esmeralda, cristais arcanos e equipamento encantado
+baus('geode_sanctuary_c', (5, 8), [
+    item('minecraft:amethyst_shard', 10, 4, 10), item(NS + ':amethyst_fragment', 10, 2, 5), item(NS + ':refined_amethyst_ingot', 10, 1, 3),
+    item(NS + ':arcane_crystal', 8, 1, 2), item('minecraft:diamond', 6, 1, 3), item('minecraft:emerald', 6, 2, 5),
+    item('minecraft:gold_ingot', 6, 2, 5), item('minecraft:bone', 6, 2, 6), item(NS + ':amethyst_apple', 4, 1, 2),
+    item('minecraft:book', 5, 1, 1, ench), item('minecraft:diamond_sword', 2, 1, 1, arma), item('minecraft:diamond_chestplate', 1, 1, 1, arma),
+    item('minecraft:golden_apple', 3)], 0.4)
+# a tabela antiga continua existindo (baús de mundos gerados antes desta versão apontam para ela)
+baus('geode_sanctuary', (4, 8), [
+    item('minecraft:amethyst_shard', 20, 3, 9), item(NS + ':amethyst_fragment', 12, 1, 4), item('minecraft:iron_ingot', 10, 2, 6),
+    item('minecraft:gold_ingot', 6, 1, 4), item('minecraft:book', 6, 1, 3), item(NS + ':refined_amethyst_ingot', 5, 1, 2),
+    item(NS + ':arcane_crystal', 3), item('minecraft:diamond', 2, 1, 2), item('minecraft:book', 3, 1, 1, ench), item(NS + ':amethyst_apple', 2)], 0.25)
+tesouro = [item(NS + ':refined_amethyst_ingot', 10, 2, 4), item(NS + ':arcane_crystal', 8, 1, 3), item('minecraft:diamond', 8, 1, 4),
+           item('minecraft:emerald', 8, 2, 6), item('minecraft:golden_apple', 5, 1, 2), item(NS + ':amethyst_apple', 5, 1, 2),
+           item(NS + ':arcane_amethyst_potion', 4), item('minecraft:book', 5, 1, 1, ench), item(NS + ':amethyst_fragment', 10, 2, 5)]
+for nome, extra in (('geode_sanctuary_treasury', [item('minecraft:enchanted_golden_apple', 1)]),
+                    ('geode_sanctuary_treasury_b', [item('minecraft:enchanted_golden_apple', 1)]),
+                    ('geode_sanctuary_treasury_c', [item('minecraft:enchanted_golden_apple', 3), item('minecraft:netherite_scrap', 2), item(NS + ':crystal_essence', 3)])):
+    wj('loot_table/chests/' + nome + '.json', {'type': 'minecraft:chest', 'pools': [
+        {'rolls': {'type': 'minecraft:uniform', 'min': 5, 'max': 9 if nome[-1] != 'c' else 10}, 'entries': tesouro + extra},
+        {'rolls': 1, 'entries': [item(NS + ':geode_seal', 1)]}]})
 print('peças:', ', '.join(p.name for p in PIECES))
 _d = os.path.join(DATA, 'structure', 'geode_sanctuary'); _vivas = {p.name + '.nbt' for p in PIECES}
 for _f in os.listdir(_d):

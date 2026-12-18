@@ -80,13 +80,24 @@ Guardam bibliotecas, tesourarias, criptas, encruzilhadas e o caminho principal. 
 Elas nascem com o santuário e **não somem** sozinhas. Depois de mortas, **outras voltam a nascer** dentro das salas, corredores e escadas (desde a 1.8.7), mesmo com as salas iluminadas e só perto de um jogador. Essas que renascem somem quando você vai para longe, e dentro do santuário não nascem os monstros comuns do jogo. O Colosso não renasce: use o Selo do Geodo no altar.
 
 ## Saque
+Cada andar tem o seu tipo de baú. Quanto mais fundo, melhor o saque.
 
 | Baú | O que pode ter |
 |---|---|
-| **Comum** (salas e finais) | Fragmentos de ametista, Fragmentos de Ametista do mod, calcita, ferro, ouro, redstone, livros (alguns encantados), velas, pão, Barras de Ametista Refinada, Cristal Arcano, diamantes, Maçã de Ametista e **25% de chance de Selo do Geodo** |
-| **Tesouraria** (baú do pedestal) | Barras de Ametista Refinada, Cristais Arcanos, diamantes, esmeraldas, maçãs douradas (às vezes encantadas), Maçã de Ametista, Poção Arcana, livros encantados, Fragmentos de Ametista e **um Selo do Geodo garantido** |
+| **Andar de cima** (biblioteca, capela, refeitório, jardim) | Muitos **livros** (alguns encantados), papel, velas, pão, batata assada, fragmentos de ametista, Fragmentos de Ametista, calcita, frascos de experiência, um pouco de ferro e, raramente, Maçã de Ametista. **10% de chance de Selo do Geodo** |
+| **Andar do meio** (prisão, laboratório, arquivo, refeitório) | **Ferro, ouro, redstone e pó de pedra luminosa**, Barras de Ametista Refinada, Cristal Arcano, Poção Arcana, livros encantados, espada de ferro encantada, às vezes diamante. **25% de chance de Selo do Geodo** |
+| **Andar de baixo** (cripta, capela, jardim) | **Diamantes e esmeraldas**, Barras de Ametista Refinada, Cristais Arcanos, ouro, ossos, Maçã de Ametista, maçã dourada, livros encantados e às vezes **espada ou peitoral de diamante encantados**. **40% de chance de Selo do Geodo** |
+| **Tesouraria do andar do meio** (baú do pedestal) | Barras de Ametista Refinada, Cristais Arcanos, diamantes, esmeraldas, maçãs douradas (às vezes encantadas), Maçã de Ametista, Poção Arcana, livros encantados, Fragmentos de Ametista e **um Selo do Geodo garantido** |
+| **Tesouraria do andar de baixo** (baú do pedestal) | O mesmo da tesouraria do meio, com mais itens, **mais chance de maçã dourada encantada**, às vezes **fragmento de netherita** e **Essência de Cristal**, e **um Selo do Geodo garantido** |
 
-## Conquista
-- **Santuário do Geodo:** entrar num santuário.
+## Conquistas
+- **Santuário do Geodo** ★: entrar num santuário.
+- **Agulha de Cristal:** fabricar uma [Bússola do Santuário](item-sanctuary_compass.html).
+- **Três Andares de Tesouro** ★: saquear baús dos três andares.
+- **Cofre do Geodo:** abrir o baú de uma tesouraria.
+- **Fora, Traças!:** derrotar uma Traça de Ametista.
+- **Pegue o Fantasma:** derrotar uma Sentinela Fantasma com uma flecha ou outro projétil.
+- **Sob o Martelo** ★: derrotar um Guardião de Geodo.
+- **Caçador do Santuário** ✦: derrotar todas as criaturas do santuário (esqueleto, aranha, traça, sentinela e guardião). Dá 150 de experiência.
 
 > O Guardião de Ametista **não** aparece nos santuários: ele só nasce no [ritual de invocação](ritual-de-invocacao.html).

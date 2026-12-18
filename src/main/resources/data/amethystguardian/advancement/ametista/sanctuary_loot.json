@@ -1,0 +1,49 @@
+{
+  "parent": "amethystguardian:ametista/sanctuary_found",
+  "display": {
+    "icon": {
+      "id": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.amethystguardian.sanctuary_loot.title"
+    },
+    "description": {
+      "translate": "advancements.amethystguardian.sanctuary_loot.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "amethystguardian:chests/geode_sanctuary_a"
+      }
+    },
+    "b": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "amethystguardian:chests/geode_sanctuary_b"
+      }
+    },
+    "c": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "amethystguardian:chests/geode_sanctuary_c"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ],
+    [
+      "b"
+    ],
+    [
+      "c"
+    ]
+  ]
+}

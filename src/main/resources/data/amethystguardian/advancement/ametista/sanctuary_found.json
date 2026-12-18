@@ -23,7 +23,7 @@
           "type": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "location": {
+            "minecraft:location": {
               "structures": "amethystguardian:geode_sanctuary"
             }
           }

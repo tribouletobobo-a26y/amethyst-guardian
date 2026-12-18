@@ -181,5 +181,19 @@
   "item.amethystguardian.sanctuary_compass.dimensao": "A bússola só sente santuários no mundo normal",
   "tag.item.amethystguardian.amethyst_repair": "Reparo de ametista",
   "tag.item.amethystguardian.regalia_repair": "Reparo da Regalia",
-  "tag.item.amethystguardian.warden_amethyst_repair": "Reparo do conjunto de ametista"
+  "tag.item.amethystguardian.warden_amethyst_repair": "Reparo do conjunto de ametista",
+  "advancements.amethystguardian.sanctuary_compass.title": "Agulha de Cristal",
+  "advancements.amethystguardian.sanctuary_compass.description": "Fabrique uma Bússola do Santuário",
+  "advancements.amethystguardian.sanctuary_loot.title": "Três Andares de Tesouro",
+  "advancements.amethystguardian.sanctuary_loot.description": "Saqueie baús dos três andares de um Santuário do Geodo",
+  "advancements.amethystguardian.sanctuary_treasury.title": "Cofre do Geodo",
+  "advancements.amethystguardian.sanctuary_treasury.description": "Abra o baú de uma tesouraria do Santuário",
+  "advancements.amethystguardian.sanctuary_mite.title": "Fora, Traças!",
+  "advancements.amethystguardian.sanctuary_mite.description": "Derrote uma Traça de Ametista",
+  "advancements.amethystguardian.sanctuary_sentinel.title": "Pegue o Fantasma",
+  "advancements.amethystguardian.sanctuary_sentinel.description": "Derrote uma Sentinela Fantasma com um projétil",
+  "advancements.amethystguardian.sanctuary_guardian.title": "Sob o Martelo",
+  "advancements.amethystguardian.sanctuary_guardian.description": "Derrote um Guardião de Geodo",
+  "advancements.amethystguardian.sanctuary_hunter.title": "Caçador do Santuário",
+  "advancements.amethystguardian.sanctuary_hunter.description": "Derrote todas as criaturas do Santuário do Geodo"
 }
