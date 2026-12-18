@@ -145,7 +145,7 @@ public final class ModTest {
             a.mob.snapTo(c.getX() - 5 + 0.5, c.getY() + 1, c.getZ() + 0.5, 0, 0);
             a.mob.setPersistenceRequired();
             level.addFreshEntity(a.mob);
-            LivingEntity alvo = EntityType.VILLAGER.create(level, EntitySpawnReason.MOB_SUMMONED);
+            LivingEntity alvo = EntityType.PIG.create(level, EntitySpawnReason.MOB_SUMMONED);
             alvo.snapTo(c.getX() + 5 + 0.5, c.getY() + 1, c.getZ() + 0.5, 0, 0);
             level.addFreshEntity(alvo);
             a.alvo = alvo;
@@ -174,7 +174,6 @@ public final class ModTest {
                 // leva dano e morre
                 try {
                     float antes = a.mob.getHealth();
-                    a.mob.setInvulnerable(false);
                     a.mob.hurtServer(level, level.damageSources().generic(), 5.0F);
                     boolean levouDano = a.mob.getHealth() < antes;
                     a.mob.kill(level);
