@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "Dê ao Guardião: +4 de vida (até 5). Faz o Martelo de Geodo.",
   "tooltip.amethystguardian.guardian_whistle": "Clique direito: chama o seu Guardião para perto (recarga de 30 s).",
   "tooltip.amethystguardian.geode_hammer": "Clique direito no chão: Pisão de Geodo, uma onda que fere e lança para cima (recarga de 8 s).",
-  "tooltip.amethystguardian.phantom_elixir": "Invisibilidade, Visão Noturna e Queda Lenta por 2 minutos."
+  "tooltip.amethystguardian.phantom_elixir": "Invisibilidade, Visão Noturna e Queda Lenta por 2 minutos.",
+  "key.amethystguardian.open_class_tree": "Abrir árvore de classes do Guardião"
 }

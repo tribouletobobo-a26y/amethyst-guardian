@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "À donner à votre Gardien : +4 points de vie (jusqu'à 5). Sert au Marteau de géode.",
   "tooltip.amethystguardian.guardian_whistle": "Clic droit : appelle votre Gardien près de vous (recharge de 30 s).",
   "tooltip.amethystguardian.geode_hammer": "Clic droit au sol : Piétinement de géode, une onde qui blesse et projette en l'air (recharge de 8 s).",
-  "tooltip.amethystguardian.phantom_elixir": "Invisibilité, Vision nocturne et Chute lente pendant 2 minutes."
+  "tooltip.amethystguardian.phantom_elixir": "Invisibilité, Vision nocturne et Chute lente pendant 2 minutes.",
+  "key.amethystguardian.open_class_tree": "Ouvrir l’arbre de classes du Gardien"
 }

@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "Dáselo a tu Guardián: +4 de vida (hasta 5). Crea el Martillo de Geoda.",
   "tooltip.amethystguardian.guardian_whistle": "Clic derecho: llama a tu Guardián a tu lado (30 s de recarga).",
   "tooltip.amethystguardian.geode_hammer": "Clic derecho en el suelo: Pisotón de Geoda, una onda que hiere y lanza hacia arriba (8 s de recarga).",
-  "tooltip.amethystguardian.phantom_elixir": "Invisibilidad, Visión nocturna y Caída lenta durante 2 minutos."
+  "tooltip.amethystguardian.phantom_elixir": "Invisibilidad, Visión nocturna y Caída lenta durante 2 minutos.",
+  "key.amethystguardian.open_class_tree": "Abrir árbol de clases del Guardián"
 }

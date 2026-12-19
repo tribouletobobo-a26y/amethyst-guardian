@@ -319,7 +319,28 @@ public final class AmethystGuardianFabric implements ModInitializer {
                 }
                 var entity = player.level().getEntity(payload.entityId());
                 if (!(entity instanceof AmethystGuardianEntity guardian)) return;
-                if (!guardian.isAlive() || !guardian.isOwnedBy(player) || !guardian.closerThan(player, 8.0D)) return;
+                if (!guardian.isAlive() || !guardian.isOwnedBy(player)) return;
+                // (1.10.0) árvore de classes: 60..74 aprende um talento, 80 redefine. Vale a qualquer distância
+                // (a tela abre sempre que o Guardião estiver carregado).
+                int classe = payload.action() - 60;
+                if (classe >= 0 && classe < br.com.amethystguardian.entity.GuardianClassTree.COUNT) {
+                    String motivo = guardian.classNodeBlockReason(classe);
+                    if (motivo != null || !guardian.tryLearnClassNode(classe)) {
+                        player.sendSystemMessage(Component.literal("§dAmethyst Guardian: §7"
+                                + (motivo != null ? motivo : "não foi possível aprender esse talento agora.")));
+                    } else {
+                        var node = br.com.amethystguardian.entity.GuardianClassTree.get(classe);
+                        player.sendSystemMessage(Component.literal("§dAmethyst Guardian aprendeu §f" + node.displayName()
+                                + "§d. Classe: §f" + guardian.getClassName() + "§d."));
+                    }
+                    return;
+                }
+                if (payload.action() == 80) {
+                    guardian.resetClassTree();
+                    player.sendSystemMessage(Component.literal("§dAmethyst Guardian: pontos de classe redefinidos."));
+                    return;
+                }
+                if (!guardian.closerThan(player, 8.0D)) return;
                 if (payload.action() == 4) {
                     player.openMenu(new SimpleMenuProvider(
                             (syncId, inventory, menuPlayer) -> new GuardianInventoryMenu(syncId, inventory, guardian),

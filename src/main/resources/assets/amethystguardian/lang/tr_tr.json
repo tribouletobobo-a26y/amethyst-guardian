@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "Muhafız'a ver: +4 can (en fazla 5). Jeot Çekici yapımında kullanılır.",
   "tooltip.amethystguardian.guardian_whistle": "Sağ tık: Muhafız'ını yanına çağırır (30 sn bekleme).",
   "tooltip.amethystguardian.geode_hammer": "Yerde sağ tık: Jeot Tepişi, yaralayan ve havaya fırlatan bir dalga (8 sn bekleme).",
-  "tooltip.amethystguardian.phantom_elixir": "2 dakika Görünmezlik, Gece Görüşü ve Yavaş Düşüş."
+  "tooltip.amethystguardian.phantom_elixir": "2 dakika Görünmezlik, Gece Görüşü ve Yavaş Düşüş.",
+  "key.amethystguardian.open_class_tree": "Muhafız sınıf ağacını aç"
 }

@@ -234,3 +234,4 @@ Sert aux Flèches d'améthyste et à l'Élixir fantôme.
 Clic droit : appelle votre Gardien près de vous (recharge de 30 s).
 Clic droit au sol : Piétinement de géode, une onde qui blesse et projette en l'air (recharge de 8 s).
 Invisibilité, Vision nocturne et Chute lente pendant 2 minutes.
+Ouvrir l’arbre de classes du Gardien

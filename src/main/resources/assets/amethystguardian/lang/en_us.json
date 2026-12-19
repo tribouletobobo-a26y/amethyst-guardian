@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "Give to your Guardian: +4 health (up to 5). Makes the Geode Hammer.",
   "tooltip.amethystguardian.guardian_whistle": "Right-click: calls your Guardian to you (30 s cooldown).",
   "tooltip.amethystguardian.geode_hammer": "Right-click on the ground: Geode Stomp, a wave that hurts and launches enemies (8 s cooldown).",
-  "tooltip.amethystguardian.phantom_elixir": "Invisibility, Night Vision and Slow Falling for 2 minutes."
+  "tooltip.amethystguardian.phantom_elixir": "Invisibility, Night Vision and Slow Falling for 2 minutes.",
+  "key.amethystguardian.open_class_tree": "Open Guardian class tree"
 }

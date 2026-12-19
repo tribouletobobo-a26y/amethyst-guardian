@@ -5,6 +5,29 @@ O mod ainda está em **alpha**: as versões marcadas assim ainda precisam ser te
 
 ---
 
+## [1.10.0-alpha] — Árvore de classes do Guardião
+### Árvore de classes (tecla N)
+Uma árvore nova, separada das habilidades. O Guardião ganha **1 ponto de classe a cada 5 níveis** (10 pontos no nível 50).
+Abra pela tecla <kbd>N</kbd> (muda em Opções → Controles → Amethyst Guardian → "Abrir árvore de classes do Guardião")
+ou pelo botão **Árvore de classes** no menu do Guardião (aba Guardião).
+
+Três ramos com cinco talentos cada. Cada talento pede o anterior do mesmo ramo e um nível mínimo (5, 10, 20, 30 e 40).
+O último de cada ramo é a **Maestria**: só uma por Guardião, e ela define a classe dele. Redefinir é grátis.
+
+| Nível | Bastião (proteção) | Arcano (magia) | Caçador (ataque) |
+|:-:|---|---|---|
+| 5 | Pele de Geodo: +4 de armadura | Foco Prismático: +15% de dano das habilidades | Garras Afiadas: +2 de dano |
+| 10 | Coração de Cristal: +20% de vida | Fluxo Arcano: recarga 10% menor | Asas Ligeiras: +12% de velocidade |
+| 20 | Espinhos de Ametista: devolve 25% do golpe corpo a corpo | Projétil Ressonante: +30% no tiro comum | Instinto Predador: 20% de chance de mordida com dano dobrado |
+| 30 | Guarda Fiel: você ganha Resistência I perto dele (8 blocos) | Mente Cristalina: recarga mais 15% menor | Sede de Cristal: recupera 10% do dano que causa |
+| 40 | **Muralha Viva:** sofre 25% menos dano | **Sobrecarga:** +25% de dano das habilidades e projéteis | **Caçada:** +40% de dano em alvos com menos da metade da vida |
+
+- Os talentos ficam salvos no Guardião ("ClassNodes"). Se o nível dele baixar por comando e a árvore ficar inválida, os pontos voltam.
+- A tecla nova também aparece na aba Teclas do menu do Guardião.
+- Para testar rápido: `/ag level <seu nome> 50` dá os 10 pontos.
+
+---
+
 ## [1.9.18-alpha] — Materiais das criaturas, Infusões do Guardião e itens novos
 ### Cada criatura do santuário solta um material próprio
 Só quando abatida por você. **Pilhagem** aumenta a quantidade.

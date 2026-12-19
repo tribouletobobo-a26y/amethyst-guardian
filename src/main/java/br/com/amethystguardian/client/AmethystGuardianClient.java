@@ -41,6 +41,8 @@ public final class AmethystGuardianClient implements ClientModInitializer {
     private static KeyMapping openGrimoireKey;
     private static KeyMapping openAdvancementsKey;
     private static KeyMapping openConfigKey;
+    /** (1.10.0) Abre a árvore de classes do Guardião. Padrão: N (muda em Controles). */
+    private static KeyMapping openClassTreeKey;
     private static final java.util.Set<String> DICAS = java.util.Set.of("crystallized_bone", "crystal_silk", "amethyst_dust",
             "phantom_essence", "geode_core", "guardian_whistle", "geode_hammer", "phantom_elixir");
     /** Uma tecla por habilidade (slot 0..4); todas reconfiguráveis em Controles ou no menu do Guardião. */
@@ -62,6 +64,7 @@ public final class AmethystGuardianClient implements ClientModInitializer {
         if (toggleFollowKey != null) list.add(toggleFollowKey);
         if (openGuardianMenu != null) list.add(openGuardianMenu);
         if (openGuardianInventory != null) list.add(openGuardianInventory);
+        if (openClassTreeKey != null) list.add(openClassTreeKey);
         if (openGrimoireKey != null) list.add(openGrimoireKey);
         if (openAdvancementsKey != null) list.add(openAdvancementsKey);
         if (openConfigKey != null) list.add(openConfigKey);
@@ -70,6 +73,7 @@ public final class AmethystGuardianClient implements ClientModInitializer {
 
     public static KeyMapping getOpenGuardianMenuKey() { return openGuardianMenu; }
     public static KeyMapping getOpenGuardianInventoryKey() { return openGuardianInventory; }
+    public static KeyMapping getOpenClassTreeKey() { return openClassTreeKey; }
 
     @Override
     public void onInitializeClient() {
@@ -185,6 +189,12 @@ public final class AmethystGuardianClient implements ClientModInitializer {
                 InputConstants.UNKNOWN.getValue(),
                 CATEGORY
         ));
+        openClassTreeKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.amethystguardian.open_class_tree",
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_N,
+                CATEGORY
+        ));
         toggleFollowKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.amethystguardian.toggle_follow",
                 InputConstants.Type.KEYBOARD,
@@ -255,6 +265,7 @@ public final class AmethystGuardianClient implements ClientModInitializer {
             if (client.player == null || client.level == null || client.gui.screen() != null) return;
             while (openGuardianMenu.consumeClick()) openGuardianScreen(client);
             while (openGuardianInventory.consumeClick()) openGuardianInventory(client);
+            while (openClassTreeKey.consumeClick()) openClassTree(client);
             while (openGrimoireKey.consumeClick()) client.gui.setScreen(new GrimoireScreen());
             while (openAdvancementsKey.consumeClick()) AdvancementShortcut.open(client);
             while (openConfigKey.consumeClick()) client.gui.setScreen(new ConfigScreen(null));
@@ -299,6 +310,14 @@ public final class AmethystGuardianClient implements ClientModInitializer {
     /** Pede ao servidor a posição salva do Guardião (funciona com o chunk descarregado). */
     public static void pedirLocalizacao() {
         try { ClientPlayNetworking.send(new GuardianCommandPayload(-1, 3)); } catch (RuntimeException ignored) { }
+    }
+
+    /** (1.10.0) Abre a árvore de classes se o Guardião estiver carregado; senão informa onde ele está. */
+    private static void openClassTree(Minecraft client) {
+        if (client.player == null || client.level == null) return;
+        AmethystGuardianEntity g = guardiaoCarregado(client);
+        if (g != null) { client.gui.setScreen(new ClassTreeScreen(g, null)); return; }
+        pedirLocalizacao();
     }
 
     /** Abre o menu do Guardião se ele estiver carregado (qualquer distância); senão informa onde ele está. */

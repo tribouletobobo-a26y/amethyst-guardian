@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "Gib ihn deinem Wächter: +4 Leben (bis 5). Für den Geodenhammer.",
   "tooltip.amethystguardian.guardian_whistle": "Rechtsklick: ruft deinen Wächter zu dir (30 s Abklingzeit).",
   "tooltip.amethystguardian.geode_hammer": "Rechtsklick auf dem Boden: Geodenstampfer, eine Welle, die verletzt und hochschleudert (8 s Abklingzeit).",
-  "tooltip.amethystguardian.phantom_elixir": "Unsichtbarkeit, Nachtsicht und sanfter Fall für 2 Minuten."
+  "tooltip.amethystguardian.phantom_elixir": "Unsichtbarkeit, Nachtsicht und sanfter Fall für 2 Minuten.",
+  "key.amethystguardian.open_class_tree": "Klassenbaum des Wächters öffnen"
 }

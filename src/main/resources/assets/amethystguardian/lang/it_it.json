@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "Dallo al Guardiano: +4 salute (fino a 5). Serve per il Martello di geode.",
   "tooltip.amethystguardian.guardian_whistle": "Clic destro: richiama il Guardiano vicino a te (ricarica di 30 s).",
   "tooltip.amethystguardian.geode_hammer": "Clic destro a terra: Pestone di geode, un'onda che ferisce e lancia in aria (ricarica di 8 s).",
-  "tooltip.amethystguardian.phantom_elixir": "Invisibilità, Visione notturna e Caduta lenta per 2 minuti."
+  "tooltip.amethystguardian.phantom_elixir": "Invisibilità, Visione notturna e Caduta lenta per 2 minuti.",
+  "key.amethystguardian.open_class_tree": "Apri l’albero delle classi del Guardiano"
 }

@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "Дайте вартовому: +4 здоров'я (до 5). Для жеодового молота.",
   "tooltip.amethystguardian.guardian_whistle": "ПКМ: кличе вашого вартового до вас (перезарядка 30 с).",
   "tooltip.amethystguardian.geode_hammer": "ПКМ по землі: жеодовий тупіт, хвиля, що ранить і підкидає (перезарядка 8 с).",
-  "tooltip.amethystguardian.phantom_elixir": "Невидимість, нічний зір і повільне падіння на 2 хвилини."
+  "tooltip.amethystguardian.phantom_elixir": "Невидимість, нічний зір і повільне падіння на 2 хвилини.",
+  "key.amethystguardian.open_class_tree": "Відкрити дерево класів Вартового"
 }

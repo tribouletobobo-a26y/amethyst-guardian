@@ -259,7 +259,7 @@ Os slots ficam ao lado do inventário, numa **posição configurável** para nã
 | <kbd>H</kbd> | Modo da IA | <kbd>C</kbd> | Investida Cristalina |
 | <kbd>K</kbd> | Grimório | <kbd>V</kbd> | Bênção de Ametista |
 | <kbd>J</kbd> | Conquistas | <kbd>B</kbd> | Tempestade de Cristais |
-| | | <kbd>R</kbd> | Escudo de Ametista |
+| <kbd>N</kbd> | Árvore de classes | <kbd>R</kbd> | Escudo de Ametista |
 | | | <kbd>G</kbd> | Aura Prismática |
 
 <sub>Todas podem ser trocadas em Opções → Controles → Amethyst Guardian.</sub>

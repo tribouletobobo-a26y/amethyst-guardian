@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "交給守護者：生命值+4（最多5次）。用於製作晶洞戰錘。",
   "tooltip.amethystguardian.guardian_whistle": "右鍵：將守護者召喚到身邊（冷卻30秒）。",
   "tooltip.amethystguardian.geode_hammer": "對地面右鍵：晶洞踐踏，造成傷害並將敵人擊飛的衝擊波（冷卻8秒）。",
-  "tooltip.amethystguardian.phantom_elixir": "隱形、夜視和緩降，持續2分鐘。"
+  "tooltip.amethystguardian.phantom_elixir": "隱形、夜視和緩降，持續2分鐘。",
+  "key.amethystguardian.open_class_tree": "開啟守護者職業樹"
 }

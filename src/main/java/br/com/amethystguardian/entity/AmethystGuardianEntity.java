@@ -71,6 +71,9 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
     /** Ranks das 5 habilidades, 3 bits por slot. */
     private static final EntityDataAccessor<Integer> SKILL_RANKS =
             SynchedEntityData.defineId(AmethystGuardianEntity.class, EntityDataSerializers.INT);
+    // (1.10.0) talentos aprendidos na árvore de classes (1 bit por talento de GuardianClassTree)
+    private static final EntityDataAccessor<Integer> CLASS_NODES =
+            SynchedEntityData.defineId(AmethystGuardianEntity.class, EntityDataSerializers.INT);
     /** 0 = agressivo, 1 = defensivo (o "ficar" continua em FOLLOW_PROTECT_MODE). */
     private static final EntityDataAccessor<Integer> AI_STYLE =
             SynchedEntityData.defineId(AmethystGuardianEntity.class, EntityDataSerializers.INT);
@@ -208,6 +211,7 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         builder.define(GUARDIAN_XP, 0);
         builder.define(GUARDIAN_LEVEL, 1);
         builder.define(SKILL_RANKS, 0);
+        builder.define(CLASS_NODES, 0);
         builder.define(AI_STYLE, 0);
         builder.define(OPTIONS, 3);
         builder.define(FX_FLAGS, 0);
@@ -298,6 +302,11 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
                 syncSkillHud(shieldHudOwner);
             }
             boolean shieldEffectActive = shieldCharges > 0 && shieldTicks > 0;
+            // (1.10.0) Guarda Fiel: Resistência I para o dono a até 8 blocos (sem partículas de poção).
+            if (this.tickCount % 40 == 0 && hasClassNode(GuardianClassTree.GUARDA_FIEL)
+                    && shieldHudOwner.distanceToSqr(this) <= 8.0D * 8.0D) {
+                shieldHudOwner.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 60, 0, true, false, true));
+            }
 
             // Mantém o ícone no painel de efeitos do inventário (E), sem partículas de poção.
             if (shieldEffectActive && this.tickCount % 10 == 0) {
@@ -549,7 +558,11 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
 
     /** Dano cresce com o nível sem ultrapassar o teto do balanceamento. */
     public float getAmethystBoltDamage() {
-        return (float) GuardianProgression.boltDamage(this.getGuardianLevel());
+        double dano = GuardianProgression.boltDamage(this.getGuardianLevel());
+        // (1.10.0) Projétil Ressonante e Sobrecarga
+        if (hasClassNode(GuardianClassTree.PROJETIL_RESSONANTE)) dano *= 1.30D;
+        if (hasClassNode(GuardianClassTree.SOBRECARGA)) dano *= 1.25D;
+        return (float) dano;
     }
 
     private void spawnMouthChargeParticles() {
@@ -748,6 +761,7 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         output.putInt("GuardianXp", guardianXp);
         output.putInt("GuardianLevel", guardianLevel);
         output.putInt("SkillRanks", getSkillRanksPacked());
+        output.putInt("ClassNodes", getClassNodes());
         output.putBoolean("FollowProtectMode", isFollowProtectMode());
         output.putInt("AiStyle", this.entityData.get(AI_STYLE));
         output.putInt("GuardianOptions", this.entityData.get(OPTIONS));
@@ -776,6 +790,8 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         this.entityData.set(GUARDIAN_XP, guardianXp);
         this.entityData.set(GUARDIAN_LEVEL, guardianLevel);
         this.entityData.set(SKILL_RANKS, input.getInt("SkillRanks").orElse(0));
+        int classNodes = input.getInt("ClassNodes").orElse(0) & GuardianClassTree.ALL_MASK;
+        this.entityData.set(CLASS_NODES, GuardianClassTree.isValid(classNodes, guardianLevel) ? classNodes : 0);
         int inf = input.getInt("Infusoes").orElse(0);
         for (int i = 0; i < 4; i++) infusoes[i] = Math.min(INFUSAO_MAX[i], (inf >> (4 * i)) & 15);
         applyLevelAttributes();
@@ -851,6 +867,57 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         syncSkillHudToOwner();
     }
 
+    // ------------------------------------------------------------------ (1.10.0) árvore de classes
+    public int getClassNodes() { return this.entityData.get(CLASS_NODES); }
+    public boolean hasClassNode(GuardianClassTree node) { return GuardianClassTree.has(getClassNodes(), node); }
+    public int getClassPoints() { return GuardianClassTree.freePoints(getClassNodes(), getGuardianLevel()); }
+    public String getClassName() { return GuardianClassTree.className(getClassNodes()); }
+
+    /** Motivo de não poder aprender agora, ou null se pode. */
+    public String classNodeBlockReason(int index) {
+        if (index < 0 || index >= GuardianClassTree.COUNT) return "Talento desconhecido.";
+        return GuardianClassTree.blockReason(getClassNodes(), getGuardianLevel(), GuardianClassTree.get(index));
+    }
+
+    public boolean tryLearnClassNode(int index) {
+        if (this.level().isClientSide() || classNodeBlockReason(index) != null) return false;
+        GuardianClassTree node = GuardianClassTree.get(index);
+        this.entityData.set(CLASS_NODES, getClassNodes() | node.bit());
+        applyLevelAttributes();
+        this.triggerAnim("attack", node.isMastery() ? "levelup" : "happy");
+        EfeitosConfig.som(this.level(), null, this.getX(), this.getY(), this.getZ(),
+                node.isMastery() ? SoundEvents.PLAYER_LEVELUP : SoundEvents.AMETHYST_BLOCK_RESONATE,
+                SoundSource.NEUTRAL, 0.8F, node.isMastery() ? 1.4F : 1.2F, EfeitosConfig.Cat.GUARDIAO);
+        if (this.level() instanceof ServerLevel server) {
+            GuardianVfx.ring(server, GuardianVfx.rune(), this.getX(), this.getY() + 0.1D, this.getZ(), 1.0D, 12);
+            GuardianVfx.burst(server, GuardianVfx.sparkle(), this.getX(), this.getY() + 1.0D, this.getZ(), node.isMastery() ? 24 : 10, 0.25D);
+        }
+        return true;
+    }
+
+    /** Devolve todos os pontos de classe (gratuito). */
+    public void resetClassTree() {
+        if (this.level().isClientSide()) return;
+        this.entityData.set(CLASS_NODES, 0);
+        applyLevelAttributes();
+    }
+
+    /** Multiplicador de dano das habilidades vindo da árvore (Foco Prismático e Sobrecarga). */
+    private double classSkillDamageFactor() {
+        double f = 1.0D;
+        if (hasClassNode(GuardianClassTree.FOCO_PRISMATICO)) f *= 1.15D;
+        if (hasClassNode(GuardianClassTree.SOBRECARGA)) f *= 1.25D;
+        return f;
+    }
+
+    /** Multiplicador das recargas vindo da árvore (Fluxo Arcano e Mente Cristalina). */
+    private double classCooldownFactor() {
+        double f = 1.0D;
+        if (hasClassNode(GuardianClassTree.FLUXO_ARCANO)) f *= 0.90D;
+        if (hasClassNode(GuardianClassTree.MENTE_CRISTALINA)) f *= 0.85D;
+        return f;
+    }
+
     /** Inventário real do companheiro. Deve ser alterado somente no servidor. */
     public SimpleContainer getGuardianStorage() {
         return guardianStorage;
@@ -898,9 +965,15 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         // infusões: Núcleo de Geodo +4 vida, Essência Fantasma +1 dano, Seda de Cristal +5% velocidade, Osso Cristalizado +1 armadura
         int[] infusoes = this.infusoes != null ? this.infusoes : new int[4];   // pode rodar antes dos campos existirem
         double rapidez = 1.0D + 0.05D * infusoes[2];
-        setBaseAttribute(Attributes.MAX_HEALTH, GuardianProgression.maxHealth(level) + 4.0D * infusoes[0]);
-        setBaseAttribute(Attributes.ATTACK_DAMAGE, GuardianProgression.attackDamage(level) + 1.0D * infusoes[1]);
-        setBaseAttribute(Attributes.ARMOR, GuardianProgression.armor(level) + 1.0D * infusoes[3]);
+        // (1.10.0) talentos da árvore de classes que mexem em atributos
+        int nodes = this.entityData.get(CLASS_NODES);
+        double vidaClasse = GuardianClassTree.has(nodes, GuardianClassTree.CORACAO_DE_CRISTAL) ? 1.20D : 1.0D;
+        double armaduraClasse = GuardianClassTree.has(nodes, GuardianClassTree.PELE_DE_GEODO) ? 4.0D : 0.0D;
+        double ataqueClasse = GuardianClassTree.has(nodes, GuardianClassTree.GARRAS_AFIADAS) ? 2.0D : 0.0D;
+        if (GuardianClassTree.has(nodes, GuardianClassTree.ASAS_LIGEIRAS)) rapidez *= 1.12D;
+        setBaseAttribute(Attributes.MAX_HEALTH, (GuardianProgression.maxHealth(level) + 4.0D * infusoes[0]) * vidaClasse);
+        setBaseAttribute(Attributes.ATTACK_DAMAGE, GuardianProgression.attackDamage(level) + 1.0D * infusoes[1] + ataqueClasse);
+        setBaseAttribute(Attributes.ARMOR, GuardianProgression.armor(level) + 1.0D * infusoes[3] + armaduraClasse);
         setBaseAttribute(Attributes.FLYING_SPEED, GuardianProgression.flyingSpeed(level) * rapidez);
         setBaseAttribute(Attributes.MOVEMENT_SPEED, GuardianProgression.moveSpeed(level) * rapidez);
         this.setHealth(Math.min(this.getHealth(), this.getMaxHealth()));
@@ -939,6 +1012,10 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
                 if (skill.unlockLevel() > oldLevel && skill.unlockLevel() <= newLevel) {
                     msg.append(" §fNova habilidade: ").append(skill.displayName()).append(".");
                 }
+            }
+            int novosPontosClasse = GuardianClassTree.pointsForLevel(newLevel) - GuardianClassTree.pointsForLevel(oldLevel);
+            if (novosPontosClasse > 0) {
+                msg.append(" §f+").append(novosPontosClasse).append(" ponto(s) de classe (árvore de classes).");
             }
             if (GuardianProgression.storageSlots(newLevel) > GuardianProgression.storageSlots(oldLevel)) {
                 msg.append(" §7Mochila: ").append(getUnlockedStorageSlots()).append(" espaços.");
@@ -1088,12 +1165,35 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
     }
 
     private void dealSkillDamage(LivingEntity target, float amount) {
+        // (1.10.0) Caçada: +40% contra alvos com menos da metade da vida.
+        if (hasClassNode(GuardianClassTree.CACADA) && target.getHealth() < target.getMaxHealth() * 0.5F) amount *= 1.4F;
         // Fonte "mobAttack": o Guardião é a causa, então a morte rende XP integral a ele (evento AFTER_DEATH).
-        target.hurt(this.damageSources().mobAttack(this), amount);
+        boolean feriu = false;
+        if (this.level() instanceof ServerLevel serverLevel) {
+            feriu = target.hurtServer(serverLevel, this.damageSources().mobAttack(this), amount);
+        } else {
+            target.hurt(this.damageSources().mobAttack(this), amount);
+        }
+        // (1.10.0) Sede de Cristal: recupera 10% do dano causado.
+        if (feriu && hasClassNode(GuardianClassTree.SEDE_DE_CRISTAL)) this.heal(amount * 0.10F);
     }
 
     private float skillDamage(double multiplier, int rank) {
-        return (float) (this.getAttributeValue(Attributes.ATTACK_DAMAGE) * multiplier * (1.0D + 0.22D * (rank - 1)));
+        return (float) (this.getAttributeValue(Attributes.ATTACK_DAMAGE) * multiplier * (1.0D + 0.22D * (rank - 1))
+                * classSkillDamageFactor());
+    }
+
+    /** (1.10.0) Muralha Viva reduz o dano recebido; Espinhos de Ametista devolve parte do golpe corpo a corpo. */
+    @Override
+    public boolean hurtServer(ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        if (hasClassNode(GuardianClassTree.MURALHA_VIVA)) amount *= 0.75F;
+        boolean ferido = super.hurtServer(level, source, amount);
+        if (ferido && amount > 0.0F && hasClassNode(GuardianClassTree.ESPINHOS_DE_AMETISTA)
+                && source.getEntity() instanceof LivingEntity atacante && source.getDirectEntity() == atacante
+                && atacante != this && atacante != this.getOwner() && atacante.isAlive()) {
+            atacante.hurtServer(level, this.damageSources().mobAttack(this), amount * 0.25F);
+        }
+        return ferido;
     }
 
     // ---- mordida (corpo a corpo) com "wind-up" sincronizado com a animação ----
@@ -1111,7 +1211,14 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         if (--biteWindup > 0) return;
         Entity e = this.level().getEntity(biteTargetId);
         if (e instanceof LivingEntity t && isSkillTarget(t) && this.distanceToSqr(t) <= 9.0D) {
-            dealSkillDamage(t, (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+            float mordida = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+            // (1.10.0) Instinto Predador: 20% de chance de dano dobrado.
+            boolean critico = hasClassNode(GuardianClassTree.INSTINTO_PREDADOR) && this.getRandom().nextFloat() < 0.20F;
+            if (critico) mordida *= 2.0F;
+            dealSkillDamage(t, mordida);
+            if (critico && this.level() instanceof ServerLevel serverCrit) {
+                EfeitosConfig.particulas(serverCrit, ParticleTypes.CRIT, t.getX(), t.getY() + t.getBbHeight() * 0.6D, t.getZ(), 10, 0.3D, 0.3D, 0.3D, 0.2D);
+            }
             Vec3 away = t.position().subtract(this.position());
             away = new Vec3(away.x, 0.0D, away.z);
             if (away.lengthSqr() > 1.0E-4D) { away = away.normalize().scale(0.35D); t.push(away.x, 0.18D, away.z); }
@@ -1129,6 +1236,7 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         this.entityData.set(GUARDIAN_XP, guardianXp);
         recalculateLevel(true);
         if (GuardianSkills.totalRanks(getSkillRanksPacked()) > getGuardianLevel() - 1) resetSkills();
+        if (!GuardianClassTree.isValid(getClassNodes(), getGuardianLevel())) resetClassTree();
         this.setHealth(this.getMaxHealth());
     }
     public void adminSetXp(int xp) {
@@ -1137,6 +1245,7 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
         this.entityData.set(GUARDIAN_XP, guardianXp);
         recalculateLevel(true);
         if (GuardianSkills.totalRanks(getSkillRanksPacked()) > getGuardianLevel() - 1) resetSkills();
+        if (!GuardianClassTree.isValid(getClassNodes(), getGuardianLevel())) resetClassTree();
     }
     public void adminSetSkillRank(int slot, int rank) {
         if (this.level().isClientSide() || slot < 0 || slot >= GuardianSkills.COUNT) return;
@@ -1208,7 +1317,7 @@ public final class AmethystGuardianEntity extends TamableAnimal implements GeoEn
             casterIsAi = false;
         }
         if (!ok) return false;
-        int cd = skill.cooldownFor(rank);
+        int cd = (int) Math.max(40, Math.round(skill.cooldownFor(rank) * classCooldownFactor()));
         skillCooldowns[slot] = cd;
         skillCooldownMax[slot] = cd;
         this.triggerAnim("attack", skill.animationTrigger());

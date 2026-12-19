@@ -234,3 +234,4 @@ Dallo al Guardiano: +4 salute (fino a 5). Serve per il Martello di geode.
 Clic destro: richiama il Guardiano vicino a te (ricarica di 30 s).
 Clic destro a terra: Pestone di geode, un'onda che ferisce e lancia in aria (ricarica di 8 s).
 Invisibilità, Visione notturna e Caduta lenta per 2 minuti.
+Apri l’albero delle classi del Guardiano

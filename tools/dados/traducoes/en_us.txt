@@ -234,3 +234,4 @@ Give to your Guardian: +4 health (up to 5). Makes the Geode Hammer.
 Right-click: calls your Guardian to you (30 s cooldown).
 Right-click on the ground: Geode Stomp, a wave that hurts and launches enemies (8 s cooldown).
 Invisibility, Night Vision and Slow Falling for 2 minutes.
+Open Guardian class tree

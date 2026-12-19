@@ -234,3 +234,4 @@ Daj strażnikowi: +4 zdrowia (do 5). Do młota geody.
 PPM: przywołuje strażnika do ciebie (odnowienie 30 s).
 PPM na ziemi: Tąpnięcie geody, fala, która rani i podrzuca (odnowienie 8 s).
 Niewidzialność, noktowizja i powolne opadanie przez 2 minuty.
+Otwórz drzewo klas Strażnika

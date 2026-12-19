@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "交给守护者：生命值+4（最多5次）。用于制作晶洞战锤。",
   "tooltip.amethystguardian.guardian_whistle": "右键：将守护者召唤到身边（冷却30秒）。",
   "tooltip.amethystguardian.geode_hammer": "对地面右键：晶洞践踏，造成伤害并将敌人击飞的冲击波（冷却8秒）。",
-  "tooltip.amethystguardian.phantom_elixir": "隐身、夜视和缓降，持续2分钟。"
+  "tooltip.amethystguardian.phantom_elixir": "隐身、夜视和缓降，持续2分钟。",
+  "key.amethystguardian.open_class_tree": "打开守护者职业树"
 }

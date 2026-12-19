@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "Daj strażnikowi: +4 zdrowia (do 5). Do młota geody.",
   "tooltip.amethystguardian.guardian_whistle": "PPM: przywołuje strażnika do ciebie (odnowienie 30 s).",
   "tooltip.amethystguardian.geode_hammer": "PPM na ziemi: Tąpnięcie geody, fala, która rani i podrzuca (odnowienie 8 s).",
-  "tooltip.amethystguardian.phantom_elixir": "Niewidzialność, noktowizja i powolne opadanie przez 2 minuty."
+  "tooltip.amethystguardian.phantom_elixir": "Niewidzialność, noktowizja i powolne opadanie przez 2 minuty.",
+  "key.amethystguardian.open_class_tree": "Otwórz drzewo klas Strażnika"
 }

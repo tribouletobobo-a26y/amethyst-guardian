@@ -140,6 +140,11 @@ public final class AmethystGuardianScreen extends Screen {
                 .bounds(cx(), by + 22, hw, 20).build());
         addRenderableWidget(btn("Buffs auto: " + (guardian.isAutoBuffs() ? "Sim" : "Não"), bt -> { playUiChime(0.4F, 1.1F); send(54); })
                 .bounds(cx() + hw + 4, by + 22, hw, 20).build());
+        // (1.10.0) atalho para a árvore de classes (também abre pela tecla, padrão N)
+        int classPts = guardian.getClassPoints();
+        addRenderableWidget(btn("Árvore de classes" + (classPts > 0 ? " (" + classPts + ")" : ""),
+                bt -> Minecraft.getInstance().gui.setScreen(new ClassTreeScreen(guardian, this)))
+                .bounds(px() + 8, footY(), 120, 20).build());
     }
 
     // --- Poderes
@@ -185,6 +190,7 @@ public final class AmethystGuardianScreen extends Screen {
         if (k == AmethystGuardianClient.getToggleFollowKey()) return "Modo da IA";
         if (k == AmethystGuardianClient.getOpenGuardianMenuKey()) return "Abrir menu";
         if (k == AmethystGuardianClient.getOpenGuardianInventoryKey()) return "Mochila do Guardião";
+        if (k == AmethystGuardianClient.getOpenClassTreeKey()) return "Árvore de classes";
         return k.getName();
     }
 
@@ -192,6 +198,7 @@ public final class AmethystGuardianScreen extends Screen {
         for (int i = 0; i < GuardianSkills.COUNT; i++) if (AmethystGuardianClient.getSkillKey(i) == k) return i;
         if (k == AmethystGuardianClient.getToggleFollowKey()) return GuardianIcons.PET;
         if (k == AmethystGuardianClient.getOpenGuardianMenuKey()) return GuardianIcons.GEAR;
+        if (k == AmethystGuardianClient.getOpenClassTreeKey()) return GuardianIcons.PET;
         return GuardianIcons.BAG;
     }
 
@@ -535,7 +542,7 @@ public final class AmethystGuardianScreen extends Screen {
         super.tick();
         visualTicks++;
         int sig = java.util.Objects.hash(guardian.getSkillRanksPacked(), guardian.getGuardianLevel(),
-                guardian.getAiMode(), guardian.isAutoSkills(), guardian.isAutoBuffs());
+                guardian.getAiMode(), guardian.isAutoSkills(), guardian.isAutoBuffs(), guardian.getClassNodes());
         if (sig != lastSignature) {
             lastSignature = sig;
             if (!renaming && rebinding == null) rebuildWidgets();

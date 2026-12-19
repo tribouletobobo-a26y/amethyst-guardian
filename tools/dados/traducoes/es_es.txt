@@ -234,3 +234,4 @@ Dáselo a tu Guardián: +4 de vida (hasta 5). Crea el Martillo de Geoda.
 Clic derecho: llama a tu Guardián a tu lado (30 s de recarga).
 Clic derecho en el suelo: Pisotón de Geoda, una onda que hiere y lanza hacia arriba (8 s de recarga).
 Invisibilidad, Visión nocturna y Caída lenta durante 2 minutos.
+Abrir árbol de clases del Guardián

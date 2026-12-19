@@ -234,3 +234,4 @@ Gib ihn deinem Wächter: +4 Leben (bis 5). Für den Geodenhammer.
 Rechtsklick: ruft deinen Wächter zu dir (30 s Abklingzeit).
 Rechtsklick auf dem Boden: Geodenstampfer, eine Welle, die verletzt und hochschleudert (8 s Abklingzeit).
 Unsichtbarkeit, Nachtsicht und sanfter Fall für 2 Minuten.
+Klassenbaum des Wächters öffnen

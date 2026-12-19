@@ -244,5 +244,6 @@
   "tooltip.amethystguardian.geode_core": "Geef aan je wachter: +4 gezondheid (tot 5). Voor de geodehamer.",
   "tooltip.amethystguardian.guardian_whistle": "Rechtsklik: roept je wachter naar je toe (30 s afkoeltijd).",
   "tooltip.amethystguardian.geode_hammer": "Rechtsklik op de grond: Geodestamp, een golf die verwondt en omhoog slingert (8 s afkoeltijd).",
-  "tooltip.amethystguardian.phantom_elixir": "Onzichtbaarheid, nachtzicht en langzaam vallen voor 2 minuten."
+  "tooltip.amethystguardian.phantom_elixir": "Onzichtbaarheid, nachtzicht en langzaam vallen voor 2 minuten.",
+  "key.amethystguardian.open_class_tree": "Klassenboom van de Wachter openen"
 }
